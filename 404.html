@@ -12,6 +12,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css" integrity="sha384-1vdNCNel6Tx/NQa8IR1mGOGKsbGreCkOPfbtPPnUURJ5Tu2PRVfQ/7KLZC+Pi1p1" crossorigin="anonymous"><link rel="stylesheet" href="/ai-engineering-journey/assets/css/styles.a9fd2be1.css">
 <script src="/ai-engineering-journey/assets/js/runtime~main.475f1c9b.js" defer="defer"></script>
 <script src="/ai-engineering-journey/assets/js/main.59a3a67a.js" defer="defer"></script>
+<script data-app-route-restore="1">
+(function () {
+  var base = "/ai-engineering-journey/app/";
+  var here = location.pathname + location.search + location.hash;
+  if (here.indexOf(base) !== 0) return;
+  var route = location.pathname.slice(base.length - 1) + location.search + location.hash;
+  location.replace(base + '?route=' + encodeURIComponent(route));
+})();
+</script>
 </head>
 <body>
 <svg style="display: none;"><defs>

@@ -74,6 +74,10 @@ if (-not (Test-Path (Join-Path $wt '.nojekyll'))) {
   New-Item -ItemType File -Path (Join-Path $wt '.nojekyll') | Out-Null
 }
 
+# Pages has one fallback for every missing path, and the study reader is a
+# single-page app: without this, a refresh on /app/chapter/x is a dead end.
+node (Join-Path $site 'scripts\inject-app-404.mjs') (Join-Path $wt '404.html')
+
 git add -A
 $changes = (git status --porcelain | Measure-Object).Count
 if ($changes -eq 0) {

@@ -224,6 +224,54 @@ function convert(md) {
 }
 
 const courses = [];
+
+// Course ids are slugs, and slug words are lowercase. A handful of those words
+// are not words at all - they are acronyms - so straight capitalisation turns
+// "bsnl-set-2027" into "Bsnl Set 2027", which reads like a typo in every screen
+// that shows a course name.
+const ACRONYMS = new Map(
+  Object.entries({
+    bsnl: 'BSNL',
+    set: 'SET',
+    jto: 'JTO',
+    ai: 'AI',
+    ml: 'ML',
+    llm: 'LLM',
+    llms: 'LLMs',
+    rag: 'RAG',
+    nlp: 'NLP',
+    api: 'API',
+    sql: 'SQL',
+    dsa: 'DSA',
+    cpp: 'C++',
+    oop: 'OOP',
+    cs: 'CS',
+    os: 'OS',
+    dbms: 'DBMS',
+    cn: 'CN',
+    aws: 'AWS',
+    gcp: 'GCP',
+    iot: 'IoT',
+    sdn: 'SDN',
+    nfv: 'NFV',
+    mpls: 'MPLS',
+    gpon: 'GPON',
+    ftth: 'FTTH',
+    dwdm: 'DWDM',
+    otn: 'OTN',
+    ui: 'UI',
+    ux: 'UX',
+    devops: 'DevOps',
+    gate: 'GATE',
+    cdac: 'CDAC',
+  })
+);
+
+const titleCase = (slug) =>
+  slug
+    .split('-')
+    .map((w) => ACRONYMS.get(w) ?? w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
 let chapterCount = 0;
 let bytes = 0;
 let quizChapters = 0;
@@ -329,10 +377,7 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
 
   courses.push({
     id: courseId,
-    title: courseId
-      .split('-')
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(' '),
+    title: titleCase(courseId),
     chapters,
   });
 }

@@ -83,5 +83,5 @@ Turn the learning-playground repo into a complete, self-contained placement prep
 - `npm run build:web` in `study_apps` writes `web-build/` (about 2.5 MB, gitignored).
 - `app.json` sets `experiments.baseUrl = "/ai-engineering-journey/app"`. Without it the export asks for `/_expo/...` at the domain root and the page renders blank.
 - Published two ways: `web-build/*` copied into `site/static/app/` (tracked, and copied into `site/build` on every deploy), and pushed straight to `gh-pages` so it goes live without a 20-minute rebuild. Live at `https://raushan666java.github.io/ai-engineering-journey/app/`.
-- Deep links (a refresh on `/app/chapter/xyz`) hit the site 404: Pages has no SPA fallback. In-app navigation works.
+- Deep links survive a refresh now: `site/scripts/inject-app-404.mjs` patches the site's `404.html` so a missing path under `/app/` redirects to `/app/?route=<original>`, and `app/_layout.tsx` hands that route back to the router. `deploy-gh-pages.ps1` runs the injector on every deploy, but a gh-pages-only push must patch the pushed `404.html` by hand. In-app navigation always worked.
 - Browser differences handled in code: `src/alert.ts` (RN Web has no `Alert`), `notify.supported` (notifications are Android-only), backup export downloads and import reads through `fetch`.

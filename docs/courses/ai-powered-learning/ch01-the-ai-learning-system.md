@@ -4,6 +4,11 @@ description: "You work a 10-to-6 job, you spend about four hours a day commuting
 
 # Chapter 1: The AI Learning System
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six AI learning techniques as cards, with active recall as the focal card](/img/visual/ai-powered-learning-loop.svg)
+
+
 > **Last Updated:** August 2026 | **Estimated Reading Time:** 60–75 minutes
 
 You work a 10-to-6 job, you spend about four hours a day commuting, and you are preparing for software and AI engineering placements. This chapter builds the complete AI-powered learning system that turns those four hours into your study engine using ChatGPT, Claude, Gemini, NotebookLM, Perplexity, and GitHub Copilot. You will finish with a proven pipeline, a tool map, a daily routine, and a TypeScript velocity tracker that measures your placement preparation like a real sprint.

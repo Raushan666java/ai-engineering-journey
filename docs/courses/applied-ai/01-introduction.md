@@ -4,6 +4,11 @@ description: "Imagine an invisible chef living in your kitchen. Every morning, t
 
 # Chapter 1: Introduction to Applied AI
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Four applied AI parts in sequence: model API, orchestration, retrieval, and generative media](/img/visual/applied-ai-assembly.svg)
+
+
 > **Prerequisite:** None  
 > **Next Chapter:** [02 - LangChain & LLM Orchestration](./02-langchain.md)
 

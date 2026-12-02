@@ -4,6 +4,11 @@ description: "Volume ? The quantity of data. A single dataset can be terabytes o
 
 # Chapter 1: Introduction to Big Data
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages from raw data through HDFS, MapReduce and Spark to MLlib](/img/visual/big-data-pipeline.svg)
+
+
 > **Previous:** None (First Chapter) | **Next:** [Chapter 2: Hadoop ? HDFS, MapReduce & YARN](./02-hadoop.md)
 
 ## Learning Objectives

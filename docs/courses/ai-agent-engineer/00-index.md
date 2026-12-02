@@ -4,6 +4,11 @@ description: "Modern AI Engineering — Covers Genkit, LangGraph, LlamaIndex, MC
 
 # Laravel Backend Developer → AI Agent Engineer
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six phases from backend hardening through Python, RAG, agents, production and portfolio](/img/visual/ai-agent-engineer-phases.svg)
+
+
 > **Prerequisite:** [Modern AI Engineering](../modern-ai-engineering/index.md) — Covers Genkit, LangGraph, LlamaIndex, MCP, and production AI deployment. Complete that first for foundational AI engineering skills before diving into this agent-focused curriculum.
 
 ## Course Overview

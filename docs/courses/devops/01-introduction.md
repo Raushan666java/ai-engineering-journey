@@ -4,6 +4,11 @@ description: "DevOps is not a software tool or a specific job title, but a cultu
 
 # Chapter 1: Introduction to DevOps
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six delivery steps from commit through build, test, package, deploy and monitor](/img/visual/devops-delivery-loop.svg)
+
+
 > **Next:** [Advanced Git](./02-git.md)
 
 ---

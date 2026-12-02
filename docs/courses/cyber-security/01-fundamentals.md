@@ -4,6 +4,11 @@ description: "Prereq: None — this chapter introduces core security concepts. T
 
 # Chapter 1: Security Fundamentals
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five defence layers from perimeter through network, host and application to identity](/img/visual/cyber-security-layers.svg)
+
+
 > **Prereq:** None — this chapter introduces core security concepts.
 > **Next:** Chapter 2 (Cryptography & TLS) — encryption and PKI build on the CIA triad.
 > **Target Audience:** Beginners to intermediate; SOC analysts, penetration testers, developers, system administrators.

@@ -4,6 +4,11 @@ description: "Exam Weightage: 4–6 Qs in IBPS SO IT Officer Mains (Professional
 
 # Chapter 1: Cryptography Fundamentals
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages of a protected message: plaintext, encryption, ciphertext, channel, decryption](/img/visual/information-security-crypto-path.svg)
+
+
 > **Exam Weightage:** 4–6 Qs in IBPS SO IT Officer Mains (Professional Knowledge — Cryptography section)
 >
 > **Key Topics:** Symmetric vs Asymmetric, DES, AES, RSA, Diffie-Hellman, Hash Functions, Block Cipher Modes

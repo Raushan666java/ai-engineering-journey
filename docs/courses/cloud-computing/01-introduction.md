@@ -4,6 +4,11 @@ description: "The National Institute of Standards and Technology (NIST) Special 
 
 # Chapter 1: Introduction to Cloud Computing
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six cloud service families as cards, with virtualization as the focal card](/img/visual/cloud-computing-services.svg)
+
+
 > **Next:** [Chapter 2: Virtualization](./02-virtualization.md)
 
 ## Learning Objectives

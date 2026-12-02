@@ -5,6 +5,11 @@
 > curricula in parallel, and do not add a third resource to a topic that
 > already has one.
 
+The complete link register, with costs and a three-tier rule, is the next
+chapter: `01-resource-library.md`. The phases below name only the primary
+resource for each topic; the register lists everything else and says when not
+to open it.
+
 ## Course information
 
 | Item | Value |

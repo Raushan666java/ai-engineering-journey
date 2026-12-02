@@ -4,6 +4,11 @@ description: "An analog signal is continuous in both time and amplitude. It can 
 
 # Chapter 1: Introduction to Digital Logic
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages from logic gates through Boolean algebra and K-maps to combinational and sequential circuits](/img/visual/digital-logic-abstraction.svg)
+
+
 > **Prereq:** Basic arithmetic (decimal operations).
 > **Next:** Chapter 2 (Boolean Algebra) ? digital circuits operate on binary values manipulated by Boolean logic.
 

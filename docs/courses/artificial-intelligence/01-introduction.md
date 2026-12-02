@@ -4,6 +4,11 @@ description: "Real-World Analogy: AI is the new electricity. Just as electricity
 
 # Chapter 1: Introduction to Artificial Intelligence
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six AI problem families as cards, with search as the focal card](/img/visual/artificial-intelligence-agenda.svg)
+
+
 **Previous:** — | **Next:** [Chapter 2: Intelligent Agents](02-agents.md)
 
 ---

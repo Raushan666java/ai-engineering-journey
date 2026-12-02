@@ -4,6 +4,11 @@ description: 'A set is an unordered collection of distinct objects, called its e
 
 # Chapter 1: Sets
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six discrete mathematics topics as cards, with proof techniques as the focal card](/img/visual/discrete-mathematics-toolkit.svg)
+
+
 > **Previous:** None | **Next:** [Chapter 2: Logic](02-logic.md)
 
 ## Learning Objectives

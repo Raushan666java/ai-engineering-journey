@@ -4,6 +4,11 @@ description: "Basic set operations include union (?), intersection (n), differen
 
 # Chapter 1: Introduction to the Theory of Computation
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![The language hierarchy from regular languages through context-free to recursively enumerable](/img/visual/theory-of-computation-hierarchy.svg)
+
+
 > **Previous:** None | **Next:** [Deterministic Finite Automata](./02-dfa.md)
 
 ## Learning Objectives

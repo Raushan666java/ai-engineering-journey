@@ -4,6 +4,11 @@ description: "A number system defines how numbers are represented using a set of
 
 # Number Systems & Boolean Algebra
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Memory hierarchy from registers through cache and RAM to SSD and network](/img/visual/computer-architecture-memory-hierarchy.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

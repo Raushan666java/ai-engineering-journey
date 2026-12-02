@@ -4,6 +4,11 @@ description: '$A = begin{pmatrix} a_{11} & a_{12} & cdots & a_{1n} a_{21} & a_{2
 
 # Chapter 1: Linear Algebra
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Seven engineering mathematics branches as cards, with linear algebra as the focal card](/img/visual/engineering-mathematics-toolkit.svg)
+
+
 > **Previous:** None | **Next:** [Chapter 2: Single Variable Calculus](02-calculus-i.md)
 
 ## Learning Objectives

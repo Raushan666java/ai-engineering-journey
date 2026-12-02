@@ -4,6 +4,11 @@ description: "After completing this chapter, students will be able to: describe 
 
 # Chapter 1: Introduction to Compiler Design
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six compiler stages from source through lexer, parser, type checker, IR and code generation](/img/visual/compiler-design-passes.svg)
+
+
 **? Prerequisite:** None | **Next:** [Chapter 2: Lexical Analysis](02-lexical.md)
 
 ## Learning Objectives

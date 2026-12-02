@@ -4,6 +4,11 @@ description: "Machine learning is a subset of artificial intelligence that provi
 
 # Chapter 1: Introduction to Machine Learning
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages of a supervised learning run from data through split, model, loss and evaluation](/img/visual/machine-learning-loop.svg)
+
+
 > **Previous:** None | **Next:** [Linear Regression](./02-linear-regression.md)
 
 ---

@@ -79,6 +79,10 @@ Turn the learning-playground repo into a complete, self-contained placement prep
 - Quiz shape is a contract with `site/scripts/build-content-api.mjs`: one option per line as `A) text`, key as `**Answer: B** reason`. Inline `(a) x (b) y` or `A. x  B. y` on one line is silently dropped (the extractor needs 2+ options), and that chapter loses its review deck. 16 chapters carry 5 questions each; the orientation docs carry none by design.
 - `build-content-api.mjs` reads `SRC = "../docs/courses"`; every direct subdirectory becomes a course whose title is the directory name.
 
+### Career course (`docs/courses/network-cloud-ai-2027/`)
+- `00-master-syllabus.md` is the single decision: BSNL SET 2027 sets the calendar (2 h/day), infrastructure fills the rest (3 h/day), 24 weeks, 5 h/day, 6 days/week, start 7 Dec 2026. Phases: Linux+networking, CCNA, Linux ops+Python, AWS+Docker, CI/CD+Terraform+K8s, AI infra+portfolio. From 24 May 2027 infrastructure drops to 1 h/day and the exam takes over.
+- Deliberately excludes a second cloud, CCNP/CKA, multi-agent frameworks and paid bootcamps; the exclusion table is part of the anti-confusion design. Do not add competing resources without a decision.
+
 ### Web build of the study app
 - `npm run build:web` in `study_apps` writes `web-build/` (about 2.5 MB, gitignored).
 - `app.json` sets `experiments.baseUrl = "/ai-engineering-journey/app"`. Without it the export asks for `/_expo/...` at the domain root and the page renders blank.

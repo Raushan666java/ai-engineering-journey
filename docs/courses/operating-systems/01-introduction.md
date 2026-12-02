@@ -4,6 +4,11 @@ description: "Imagine a 50-story office building. Without a building manager, ch
 
 # Chapter 1: Introduction to Operating Systems
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Layer stack from applications through the system call interface and kernel to hardware](/img/visual/operating-systems-kernel.svg)
+
+
 [**Next: Processes**](./02-processes.md) >>
 
 ---

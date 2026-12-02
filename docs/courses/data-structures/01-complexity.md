@@ -4,6 +4,11 @@ description: "Real-World Analogy: Imagine you are building a contact-list app fo
 
 # Chapter 1: Complexity Analysis
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six data structure families as cards, with complexity analysis as the focal card](/img/visual/data-structures-map.svg)
+
+
 ## Learning Objectives
 
 - Define asymptotic notation: Big-O, Omega, Theta.

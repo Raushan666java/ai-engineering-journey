@@ -4,6 +4,11 @@ description: "Pro Tip: Always start tuning with a clear goal — minimize pause 
 
 # JVM Architecture & Memory Management
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Layer stack from Java source through javac and the JVM to the operating system](/img/visual/java-runtime-stack.svg)
+
+
 > **Previous:** None (First Chapter) | **Next:** [Concurrency & Threading](./02-concurrency.md)
 
 ## Learning Objectives

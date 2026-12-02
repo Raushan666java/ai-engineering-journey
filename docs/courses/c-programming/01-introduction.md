@@ -4,6 +4,11 @@ description: "C was developed between 1969 and 1973 by Dennis Ritchie at Bell Te
 
 # Chapter 1: Introduction to C
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six build stages from source file through preprocessor, compiler, assembler, linker to executable](/img/visual/c-programming-build.svg)
+
+
 > **Next:** [Variables and Data Types](./02-variables-datatypes.md)
 
 ## Learning Objectives

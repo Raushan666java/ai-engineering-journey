@@ -4,6 +4,11 @@ description: "One-Sentence Takeaway: OOP is a programming paradigm that organise
 
 # Chapter 1: Introduction to Object-Oriented Programming
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six C++ object-oriented topics as cards, with polymorphism as the focal card](/img/visual/oop-cpp-pillars.svg)
+
+
 > **Previous:** None | **Next:** [Classes and Objects](./02-classes-objects.md)
 
 ## Learning Objectives

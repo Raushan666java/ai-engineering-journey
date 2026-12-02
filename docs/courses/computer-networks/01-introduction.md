@@ -4,6 +4,11 @@ description: "A computer network is an interconnected collection of autonomous c
 
 # Chapter 1: Introduction to Computer Networks
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Layer stack of application, transport, network, data link and physical layers](/img/visual/computer-networks-layers.svg)
+
+
 > **Prerequisites:** None | **Next:** [Chapter 2: Physical Layer](./02-physical-layer.md) → From network models to transmission media
 
 ## Learning Objectives

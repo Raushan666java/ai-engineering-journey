@@ -4,6 +4,11 @@ description: "Imagine choosing a route to work. Walking works for 1 block (linea
 
 # Chapter 1: Fundamentals of Algorithm Analysis
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Four algorithm paradigms in order: brute force, divide and conquer, greedy, dynamic programming](/img/visual/algorithms-paradigms.svg)
+
+
 > **Prerequisites:** None | **Next:** [Chapter 2: Searching](./02-searching.md) — From measuring efficiency to finding elements
 
 ## Learning Objectives

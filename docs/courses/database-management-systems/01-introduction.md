@@ -4,6 +4,11 @@ description: "Imagine a public library with 100,000 books but no catalog system.
 
 # Chapter 1: Introduction to Database Management Systems
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A query path from SQL text through parser, optimizer, executor, buffer pool to disk](/img/visual/database-management-systems-query-path.svg)
+
+
 ## Learning Objectives
 
 - Understand the limitations of file-based data storage and the advantages of DBMS

@@ -25,3 +25,6 @@ automation/out/
 automation/.env
 automation/*.log
 
+
+# One-off debug dump from the mermaid fence work; regenerated, never shipped
+fence-cases.json

@@ -6,6 +6,11 @@ description: Scoring mathematics, the three-pass attempt method, negative-markin
 
 # 00 - Exam Decode: How the SET Paper Is Actually Won
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Map of the SET paper: five topic domains feeding one three-hour paper](/img/visual/bsnl-set-2027-exam-map.svg)
+
+
 ## Learning Objectives
 
 After this chapter you will be able to compute the net score of any attempt pattern before you sit the exam, choose an attempt strategy that maximises expected marks under -0.25 marking, run a three-pass sweep inside a 180-minute budget, and recognise the four difficulty levels the paper uses so that "tough preparation" means something specific.

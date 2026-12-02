@@ -4,6 +4,11 @@ description: "A[Resume Building] --> B[LinkedIn Profile] B --> C[Aptitude Practi
 
 # Resume Building, LinkedIn Optimization & Aptitude Crash Course
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six preparation areas arranged as cards, with placement season as the focal area](/img/visual/placement-preparation-areas.svg)
+
+
 > **Previous:** None (First Chapter) | **Next:** [Chapter 2: DSA Coding Problem Bank](./02-dsa-problem-bank.md)
 
 > **Module 1 of Placement Preparation Series** — Your complete guide to getting shortlisted, impressing on LinkedIn, and cracking aptitude rounds.

@@ -1,5 +1,10 @@
 # Master Syllabus: Network, Cloud and AI Infrastructure (2027)
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Gantt chart of six phases across twenty-four weeks](/img/visual/network-cloud-ai-2027-phases.svg)
+
+
 > One course. One order. One decision. If you are reading this and wondering
 > which path to take, this document has already made the call. Do not run two
 > curricula in parallel, and do not add a third resource to a topic that

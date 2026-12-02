@@ -4,6 +4,11 @@ description: "AI engineering is the discipline of building production-ready appl
 
 # Chapter 1: Introduction to AI Engineering
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Eight stages from data to production AI, arranged in two rows](/img/visual/modern-ai-engineering-stack.svg)
+
+
 ## Learning Objectives
 
 | Objective | Description |

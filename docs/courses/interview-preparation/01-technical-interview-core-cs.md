@@ -4,6 +4,11 @@ description: "Example violation: Table(StudentID, CourseID, StudentName, Instruc
 
 # Chapter 1: Technical Interview — Core Computer Science Subjects
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five interview rounds in sequence, from aptitude screen to HR](/img/visual/interview-preparation-rounds.svg)
+
+
 ## Learning Objectives
 
 - Master 100+ frequently asked interview questions across DBMS, Computer Networks, Operating Systems, Data Structures, OOPs, and Software Engineering

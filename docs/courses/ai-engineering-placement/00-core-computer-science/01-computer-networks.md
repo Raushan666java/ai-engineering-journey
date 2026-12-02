@@ -6,6 +6,11 @@ description: "After this chapter you will be able to explain the TCP/IP stack fr
 <!-- Clear Language: Keep sentences under 50 words -->
 # Computer Networks for AI Engineers
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Layer stack of five tracks covering thirty-four placement modules](/img/visual/ai-engineering-placement-tracks.svg)
+
+
 ## Learning Objectives
 
 After this chapter you will be able to explain the TCP/IP stack from an API designer's perspective, choose between HTTP/2 and gRPC for model serving, design a DNS resolution strategy for global inference, implement load-balancing algorithms, and reason about network latency in distributed ML systems.

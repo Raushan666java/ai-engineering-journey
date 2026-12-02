@@ -70,8 +70,11 @@ function flattenMermaid(md) {
 
 /** `[text](../other/01-foo.md)` cannot resolve in the app, so keep `text`. */
 function defangRelativeLinks(md) {
-  return md.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, href) =>
-    /^(https?:|mailto:|#)/i.test(href) ? match : text,
+  // Images are the exception: the app turns a standalone image line into a card
+  // that opens the SVG, and every diagram is referenced as `/img/visual/...`.
+  // Stripping the href would leave a bare `!alt` in the reader.
+  return md.replace(/(!?)\[([^\]]+)\]\(([^)]+)\)/g, (match, bang, text, href) =>
+    bang || /^(https?:|mailto:|#|\/)/i.test(href) ? match : text,
   );
 }
 

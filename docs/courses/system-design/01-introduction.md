@@ -3,6 +3,11 @@ description: "System design is the discipline of defining the architecture, comp
 ---
 
 # Chapter 1: Introduction to System Design
+
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A request path from client through CDN, load balancer and API to cache and database](/img/visual/system-design-request-path.svg)
+
 > **Previous:** None | **Next:** [02 Scalability Load Balancing](./02-scalability-load-balancing.md)
 
 ## Chapter at a Glance

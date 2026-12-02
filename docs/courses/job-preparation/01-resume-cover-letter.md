@@ -4,6 +4,11 @@ description: "Applicant Tracking Systems (ATS) are software tools used by 90%+ o
 
 # Resume and Cover Letter Mastery for Indian IT Jobs
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six numbered steps from resume to offer tracker](/img/visual/job-preparation-pipeline.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

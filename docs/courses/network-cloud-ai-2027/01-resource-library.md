@@ -296,6 +296,19 @@ not so it competes.
 
 ## Tier 3: parked until 2028
 
+### Also in the original list, parked
+
+| Resource | Link | Why parked |
+|---|---|---|
+| Linux Foundation technology catalogue | https://training.linuxfoundation.org/technology-catalog/ | Vendor catalogue; useful index, paid courses |
+| Red Hat training | https://www.redhat.com/en/services/training-and-certification | Paid, and employer-funded in practice |
+| Oracle University | https://education.oracle.com/ | Paid; Oracle cloud is not in this plan |
+| Coursera, Machine Learning Specialisation | https://www.coursera.org/specializations/machine-learning-introduction | Audit free, certificate paid; not needed to build agents |
+
+Two directories from the original list are deliberately absent: sites that only
+link to other sites add a layer between you and the official documentation. The
+Linux Foundation catalogue is the exception above because it is the vendor's own.
+
 ### Robotics, IoT and edge AI
 
 | Resource | Link |

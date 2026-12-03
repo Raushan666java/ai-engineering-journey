@@ -4,6 +4,11 @@ description: "Array problems are the backbone of coding interviews. Mastering ar
 
 # Chapter 01: Arrays
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Nine problem families as cards, with arrays as the focal card](/img/visual/coding-problems-families.svg)
+
+
 > Array problems are the backbone of coding interviews. Mastering array manipulation, traversal, and optimization techniques is essential for every software engineer.
 
 ## Learning Objectives

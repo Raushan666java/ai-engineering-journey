@@ -8,6 +8,11 @@ description: "Experience 3x faster learning with AI in your first session."
 ---
 
 ## 🎯 Goal
+
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A five-step loop: setup, session, recall, verify, adjust, repeating before the next session](/img/visual/learning-course-loop.svg)
+
 Experience 3x faster learning with AI in your first session.
 
 ## ⚡ AI Learning Session Structure

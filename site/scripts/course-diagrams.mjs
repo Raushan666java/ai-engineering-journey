@@ -274,7 +274,12 @@ function layoutFlow(spec) {
   return out.join('\n');
 }
 
-/** Root on the left, branches on the right, orthogonal elbows with fan attach. */
+/** A connector with no arrowhead, for a trunk that many branches share. */
+function plain(x1, y1, x2, y2) {
+  return `      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.muted}" stroke-width="1"/>`;
+}
+
+/** Root on the left, branches on the right, one shared trunk, orthogonal branches. */
 function layoutTree(spec) {
   const out = [];
   const root = { ...spec.root, x: 80, w: 220, h: 72 };
@@ -286,13 +291,19 @@ function layoutTree(spec) {
     h: 64,
     y: snap(96 + i * (64 + 16)),
   }));
-  // Fan attach points on the root's right edge. Each route gets its own spine,
-  // 36px apart, so no two verticals share a stroke.
-  const N = kids.length;
+  const trunkX = root.x + root.w + 48;
+  const midY = root.y + root.h / 2;
+  const firstY = kids[0].y + kids[0].h / 2;
+  const lastY = kids[kids.length - 1].y + kids[kids.length - 1].h / 2;
+  // One trunk, then one branch per child. A fan of per-route spines put the
+  // vertical of an earlier route exactly on the horizontal of a later one,
+  // which reads as a junction that is not there.
+  out.push(plain(root.x + root.w, midY, trunkX, midY));
+  out.push(plain(trunkX, firstY, trunkX, lastY));
+  const focal = Math.max(0, kids.findIndex((k) => k.kind === 'focal'));
   kids.forEach((k, i) => {
-    const ay = root.y + (root.h * (i + 1)) / (N + 1);
-    const midX = root.x + root.w + (i + 1) * 36;
-    out.push(elbow([[root.x + root.w, ay], [midX, ay], [midX, k.y + k.h / 2], [k.x - 6, k.y + k.h / 2]], i === 0 ? 'accent' : 'default'));
+    const y = k.y + k.h / 2;
+    out.push(straight(trunkX, y, k.x - 6, y, i === focal ? 'accent' : 'default'));
   });
   out.push(box(root, { nameSize: 15 }));
   kids.forEach((k) => out.push(box(k)));
@@ -535,12 +546,14 @@ const COURSE_NAMES = {
   'algorithms': 'Algorithms',
   'applied-ai': 'Applied AI',
   'artificial-intelligence': 'Artificial Intelligence',
+  'bhagavad-gita': 'Bhagavad Gita',
   'big-data': 'Big Data',
   'bsnl-set-2027': 'BSNL SET (Telecom) 2027',
   'banking-financial-awareness': 'Banking and Financial Awareness',
   'banking-technology': 'Banking Technology',
   'c-programming': 'C Programming',
   'cloud-computing': 'Cloud Computing',
+  'coding-problems': 'Coding Problems',
   'compiler-design': 'Compiler Design',
   'computer-architecture': 'Computer Architecture',
   'computer-networks': 'Computer Networks',
@@ -549,11 +562,13 @@ const COURSE_NAMES = {
   'data-analysis-interpretation': 'Data Analysis and Interpretation',
   'database-management-systems': 'Database Management Systems',
   'devops': 'DevOps',
+  'digital-marketing': 'Digital Marketing',
   'digital-logic': 'Digital Logic',
   'discrete-mathematics': 'Discrete Mathematics',
   'engineering-mathematics': 'Engineering Mathematics',
   'english-language': 'English Language',
   'gate-cs-preparation': 'GATE CS Preparation',
+  'geeta-darshan': 'Geeta Darshan',
   'general-aptitude': 'General Aptitude',
   'general-awareness': 'General Awareness',
   'government-exams': 'Government IT Officer Exams',
@@ -564,6 +579,7 @@ const COURSE_NAMES = {
   'java': 'Java',
   'job-preparation': 'Job Preparation',
   'laravel': 'Laravel',
+  'learning-course': 'Learning with AI',
   'learning-how-to-learn': 'Learning How to Learn',
   'learning-how-to-learn-practical': 'Learning How to Learn (Practical)',
   'loop-engineering': 'Loop Engineering',
@@ -583,6 +599,7 @@ const COURSE_NAMES = {
   'speed-drills': 'Speed Drills',
   'system-design': 'System Design',
   'theory-of-computation': 'Theory of Computation',
+  'vigyan-bhairav-tantra': 'Vigyan Bhairav Tantra',
   'web-development': 'Web Development',
   'blockchain': 'Blockchain',
 };
@@ -2019,6 +2036,163 @@ const SPECS = [
     ],
     notes: 'Speed drills are five sets of questions and one variable. Arithmetic and advanced arithmetic train the quant reflexes, reasoning and logical reasoning train the rule-writing habit, verbal trains the reading reflex, and the clock is what all five are measured against. The clock is focal because the exam is not a test of whether a question can be solved but of whether it can be solved in the time it is worth: a correct answer that took four minutes has already cost two other marks.',
   },
+  {
+    course: 'bhagavad-gita',
+    slug: 'bhagavad-gita-arc',
+    title: 'The arc of the dialogue',
+    eyebrow: 'Narrative',
+    alt: 'Six stages of the Gita: the crisis, the self, the paths, devotion, the vision, and freedom',
+    desc: 'Six stages: the crisis in chapter one, the self in chapter two, the paths in chapters three to six, devotion in seven to twelve, the vision in eleven, and freedom in thirteen to eighteen.',
+    kind: 'flow',
+    perRow: 3,
+    gap: 56,
+    nodeH: 92,
+    nodes: [
+      { name: 'Crisis', sub: 'ch 1, Arjuna refuses', kind: 'input', tag: 'STAGE 1' },
+      { name: 'The self', sub: 'ch 2, what does not die', kind: 'backend', tag: 'STAGE 2' },
+      { name: 'The paths', sub: 'ch 3-6, karma, jnana, dhyana', kind: 'focal', tag: 'STAGE 3' },
+      { name: 'Devotion', sub: 'ch 7-12, the personal', kind: 'backend', tag: 'STAGE 4' },
+      { name: 'The vision', sub: 'ch 11, the universal form', kind: 'backend', tag: 'STAGE 5' },
+      { name: 'Freedom', sub: 'ch 13-18, field and surrender', kind: 'store', tag: 'STAGE 6' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE THE ANSWER IS BUILT' },
+      { kind: 'backend', text: 'STAGE' },
+      { kind: 'store', text: 'RESOLUTION' },
+    ],
+    notes: 'The Gita is one conversation with a shape. Arjuna collapses in chapter one, chapter two answers with the self that the body does not exhaust, chapters three to six turn that answer into three ways of living, chapters seven to twelve make it personal, chapter eleven shows the whole form at once, and the last chapters return Arjuna to the field. The paths are focal because everything before them is the question and everything after is the same answer seen from further away.',
+  },
+  {
+    course: 'geeta-darshan',
+    slug: 'geeta-darshan-paths',
+    title: 'Four paths, one question',
+    eyebrow: 'Philosophy',
+    alt: 'Six cards: the crisis, karma, jnana, dhyana, bhakti and the vision, with jnana as focal',
+    desc: 'Six cards: the crisis, karma yoga, jnana yoga, dhyana yoga, bhakti yoga, and the vision.',
+    kind: 'grid',
+    cols: 3,
+    cards: [
+      { name: 'The crisis', sub: 'ch 1, the question is asked', tag: 'START' },
+      { name: 'Karma', sub: 'act without claiming the fruit', tag: 'PATH 1' },
+      { name: 'Jnana', sub: 'know the self that acts', tag: 'PATH 2', kind: 'focal' },
+      { name: 'Dhyana', sub: 'train the attention', tag: 'PATH 3' },
+      { name: 'Bhakti', sub: 'love as a method', tag: 'PATH 4' },
+      { name: 'The vision', sub: 'ch 11, the whole appears', tag: 'END' },
+    ],
+    caption: 'Darshan means seeing. Jnana is focal because every other path is an argument about what the seer is.',
+    legend: [
+      { kind: 'focal', text: 'WHERE THE PHILOSOPHY SITS' },
+      { kind: 'backend', text: 'PATH' },
+    ],
+    notes: 'This course reads the Gita as philosophy rather than as narrative, so the four paths are the structure and the story is the frame. Karma answers what to do, jnana answers who is doing it, dhyana answers how to steady the mind that keeps asking, and bhakti answers what to love when the answer cannot be argued. Jnana is focal because the other three paths assume a self and this one interrogates it, which is why the text keeps returning to it whenever Arjuna asks a question the practical answers cannot settle.',
+  },
+  {
+    course: 'coding-problems',
+    slug: 'coding-problems-families',
+    title: 'Nine families of problem',
+    eyebrow: 'Coverage',
+    alt: 'Nine problem families as cards, with arrays as the focal card',
+    desc: 'Nine families: arrays, strings, linked lists, stacks and queues, trees, graphs, dynamic programming, greedy, and backtracking.',
+    kind: 'grid',
+    cols: 3,
+    cardH: 104,
+    cards: [
+      { name: 'Arrays', sub: 'two pointers, prefix sums', tag: 'FAMILY 1', kind: 'focal' },
+      { name: 'Strings', sub: 'sliding window, palindromes', tag: 'FAMILY 2' },
+      { name: 'Linked lists', sub: 'pointer surgery, fast and slow', tag: 'FAMILY 3' },
+      { name: 'Stacks + queues', sub: 'monotonic, BFS frontier', tag: 'FAMILY 4' },
+      { name: 'Trees', sub: 'traversals, recursion shape', tag: 'FAMILY 5' },
+      { name: 'Graphs', sub: 'BFS, DFS, topological order', tag: 'FAMILY 6' },
+      { name: 'DP', sub: 'state, transition, base case', tag: 'FAMILY 7' },
+      { name: 'Greedy', sub: 'the exchange argument', tag: 'FAMILY 8' },
+      { name: 'Backtracking', sub: 'choose, explore, unchoose', tag: 'FAMILY 9' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'THE SUBSTRATE OF THE REST' },
+      { kind: 'backend', text: 'PROBLEM FAMILY' },
+    ],
+    notes: 'Nine families cover almost every interview question, and they are not independent. Arrays are the substrate: strings are arrays of characters, stacks and queues are arrays with a discipline, trees and graphs are arrays of relationships, and dynamic programming and backtracking are both recursion over a structure you already know. Arrays are focal because the two-pointer and prefix-sum reflexes are reused inside the other eight, and because a candidate who is slow on arrays runs out of time before reaching the question that was actually being tested.',
+  },
+  {
+    course: 'digital-marketing',
+    slug: 'digital-marketing-path',
+    title: 'Twelve steps to a launch',
+    eyebrow: 'Path',
+    alt: 'Twelve marketing steps from foundations through research, offer, message, channels, content, ads, email, funnel, sales and launch to the capstone',
+    desc: 'Twelve steps: foundations, research, offer, message, channels, content and SEO, paid ads, email and CRM, funnel and CRO, sales, launch, and the capstone.',
+    kind: 'flow',
+    perRow: 4,
+    gap: 40,
+    nodeH: 88,
+    nodes: [
+      { name: 'Foundations', sub: 'market, offer, audience', kind: 'input', tag: 'STEP 1' },
+      { name: 'Research', sub: 'interviews, positioning', kind: 'backend', tag: 'STEP 2' },
+      { name: 'Offer', sub: 'pricing and promise', kind: 'backend', tag: 'STEP 3' },
+      { name: 'Message', sub: 'brand voice, proof', kind: 'backend', tag: 'STEP 4' },
+      { name: 'Channels', sub: 'where the buyer is', kind: 'backend', tag: 'STEP 5' },
+      { name: 'Content + SEO', sub: 'the compounding engine', kind: 'backend', tag: 'STEP 6' },
+      { name: 'Paid ads', sub: 'unit economics', kind: 'focal', tag: 'STEP 7' },
+      { name: 'Email + CRM', sub: 'lifecycle, retention', kind: 'backend', tag: 'STEP 8' },
+      { name: 'Funnel + CRO', sub: 'measure, then fix', kind: 'backend', tag: 'STEP 9' },
+      { name: 'Sales', sub: 'the conversation', kind: 'backend', tag: 'STEP 10' },
+      { name: 'Launch', sub: 'go to market', kind: 'backend', tag: 'STEP 11' },
+      { name: 'Capstone', sub: 'one real business', kind: 'store', tag: 'STEP 12' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE MARKETING BECOMES A NUMBER' },
+      { kind: 'backend', text: 'STEP' },
+      { kind: 'store', text: 'OUTPUT' },
+    ],
+    notes: 'The course is twelve steps because marketing is a sequence, not a bag of tactics. Foundations and research decide who and why, the offer and the message decide what is promised, channels and content decide where it is seen, paid ads, email, and funnel work decide whether the promise pays for itself, and sales and launch are where the whole thing meets a buyer. Paid ads is focal because it is the first step that is measured in money rather than in taste: cost per acquisition against lifetime value is the argument that turns a marketing opinion into a business decision.',
+  },
+  {
+    course: 'learning-course',
+    slug: 'learning-course-loop',
+    title: 'One AI learning session',
+    eyebrow: 'Cycle',
+    alt: 'A five-step loop: setup, session, recall, verify, adjust, repeating before the next session',
+    desc: 'Five steps: set up the tools, run a session on one topic, recall without notes, verify every claim, and adjust the next session.',
+    kind: 'cycle',
+    gap: 40,
+    minW: 152,
+    nodeH: 96,
+    returnLabel: 'NEXT SESSION',
+    chapter: '01_AI_Setup/First_AI_Learning_Session.md',
+    nodes: [
+      { name: 'Setup', sub: 'tools and accounts', kind: 'input', tag: 'STEP 1' },
+      { name: 'Session', sub: 'one real topic', kind: 'backend', tag: 'STEP 2' },
+      { name: 'Recall', sub: 'close the notes', kind: 'backend', tag: 'STEP 3' },
+      { name: 'Verify', sub: 'check every claim', kind: 'focal', tag: 'STEP 4' },
+      { name: 'Adjust', sub: 'next session', kind: 'backend', tag: 'STEP 5' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'THE GUARD ON THE WHOLE LOOP' },
+      { kind: 'backend', text: 'SESSION STEP' },
+    ],
+    notes: 'Learning with AI is five steps and one guard. Set the tools up once, run a session on a single real topic, close the notes and recall what you think you learned, verify every claim the model made, and adjust what the next session should cover. Verification is focal because a model states a wrong fact in exactly the same tone as a right one, and recall without verification builds a false memory faster than reading ever could: you rehearse the error and make it fluent.',
+  },
+  {
+    course: 'vigyan-bhairav-tantra',
+    slug: 'vigyan-bhairav-doors',
+    title: 'One hundred and twelve methods, five doors',
+    eyebrow: 'Families',
+    alt: 'A tree from the 112 methods to five families: breath, sound, gaze, witness and body',
+    desc: 'The 112 methods grouped into five doors: breath, sound, gaze, witness, and body.',
+    kind: 'tree',
+    root: { name: 'Vigyan Bhairav', sub: '112 methods, one question' },
+    children: [
+      { name: 'Breath', sub: 'shwas, the gap between two breaths', kind: 'focal' },
+      { name: 'Sound', sub: 'nad, inner and outer' },
+      { name: 'Gaze', sub: 'drishya, let the object dissolve' },
+      { name: 'Witness', sub: 'sakshi, watch the states' },
+      { name: 'Body', sub: 'sharir, sensation as a door' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE THE COURSE STARTS' },
+      { kind: 'backend', text: 'FAMILY OF METHODS' },
+    ],
+    notes: 'The Vigyan Bhairav Tantra is 112 techniques and one question: where is awareness when it is not fixed on an object. The techniques are not 112 separate practices; they are five doors with many handles. Breath is the first door because it is the only one available at every moment and the only one that keeps moving on its own, so attention can be placed on it without inventing anything. Sound, gaze, witness, and body are the other four, and the course reads Osho commentary on each before comparing the old methods with modern science.',
+  },
 ];
 
 /* ------------------------------------------------------------------- main -- */
@@ -2046,6 +2220,15 @@ function walkChapters(dir, out = []) {
  * one as well, once, and leave the chapter alone on later runs.
  */
 function injectIntoFirstChapter(spec, dir) {
+  if (spec.chapter) {
+    // A course with several books inside it needs an explicit target.
+    const named = join(dir, spec.chapter);
+    if (!existsSync(named)) {
+      console.error(`skip ${spec.course}: no chapter at ${spec.chapter}`);
+      return null;
+    }
+    return placeImage(spec, dir, named);
+  }
   const chapters = walkChapters(dir).sort(
     (a, b) => chapterRank(a) - chapterRank(b) || a.localeCompare(b),
   );
@@ -2058,6 +2241,11 @@ function injectIntoFirstChapter(spec, dir) {
     chapters.push(index);
   }
   const file = chapters[0];
+  return placeImage(spec, dir, file);
+}
+
+/** Put the image at the top of a chapter, once. */
+function placeImage(spec, dir, file) {
   let text = readFileSync(file, 'utf8');
   if (text.includes(`/img/visual/${spec.slug}.svg`)) return file.slice(dir.length + 1);
   const block = `\n> The whole course in one diagram - full notes on the visual notes page.\n\n![${spec.alt}](/img/visual/${spec.slug}.svg)\n\n`;

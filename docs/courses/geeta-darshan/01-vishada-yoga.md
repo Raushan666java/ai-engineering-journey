@@ -4,6 +4,11 @@ description: "Kurukshetra ka maidan. Dono senayen aamne-saamne. Shankh baj chuke
 
 # अध्याय १: विषाद योग — Crisis hi darwaza hai
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six cards: the crisis, karma, jnana, dhyana, bhakti and the vision, with jnana as focal](/img/visual/geeta-darshan-paths.svg)
+
+
 > **"Jab tak tum tuto nahin, tab tak tum banna shuru nahin hote. Vishad koi bimari nahin hai — vishad to prarambh hai."**
 > — **ओशो**
 

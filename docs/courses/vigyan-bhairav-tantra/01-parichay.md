@@ -4,6 +4,11 @@ description: "'मैं कोई गुरु नहीं हूँ। गु
 
 # अध्याय १: ओशो का परिचय — विज्ञान भैरव तंत्र और ओशो का जीवन
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A tree from the 112 methods to five families: breath, sound, gaze, witness and body](/img/visual/vigyan-bhairav-doors.svg)
+
+
 > **"जो तुम खोज रहे हो, वही खोज रहा है तुम्हें।"**
 > — **ओशो**
 

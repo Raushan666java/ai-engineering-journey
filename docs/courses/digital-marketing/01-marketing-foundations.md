@@ -4,6 +4,11 @@ description: "The American Marketing Association defines marketing as 'the activ
 
 # Chapter 1 — Marketing Foundations
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Twelve marketing steps from foundations through research, offer, message, channels, content, ads, email, funnel, sales and launch to the capstone](/img/visual/digital-marketing-path.svg)
+
+
 ## Learning Objectives
 
 After this chapter you will be able to:

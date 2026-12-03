@@ -4,6 +4,11 @@ description: "This is not a chapter about war. It is a chapter about what happen
 
 # Chapter 1: Arjuna Vishada Yoga — The Crisis of the Warrior
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six stages of the Gita: the crisis, the self, the paths, devotion, the vision, and freedom](/img/visual/bhagavad-gita-arc.svg)
+
+
 > "The bow falls from the greatest warrior's hand — and that falling is the first step of the whole Gita."
 > — The Osho Way
 

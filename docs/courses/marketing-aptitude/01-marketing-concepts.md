@@ -4,6 +4,11 @@ description: "The marketing environment consists of all actors and forces outsid
 
 # Chapter 1: Marketing Concepts
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Four links: marketing concepts, sales and distribution, brand and digital, banking marketing](/img/visual/marketing-aptitude-chain.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

@@ -4,6 +4,11 @@ description: "Step 2 — Check 2NF: No partial FD because each key is single-att
 
 # Chapter 1: Database Management Systems — Exam Quick Revision
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Ten stacked subjects from DBMS and networks through OS, data structures, OOPS, software engineering, web, cloud, security and architecture](/img/visual/professional-knowledge-syllabus.svg)
+
+
 ## Learning Objectives
 - Master ER model constructs and notations for conceptual design
 - Recall relational algebra operators with set-semantics intuition

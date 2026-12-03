@@ -4,6 +4,11 @@ description: "Data Interpretation questions test your ability to extract meaning
 
 # Chapter 1: Advanced Data Interpretation
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A five-step data interpretation method: question, locate, compute, check, answer, repeating per set](/img/visual/data-analysis-interpretation-method.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

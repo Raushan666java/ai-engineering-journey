@@ -4,6 +4,11 @@ description: "Reading Comprehension (RC) is the single highest-weightage topic i
 
 # Chapter 1: Reading Comprehension
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stacked layers: reading at the base, then grammar, vocabulary, verbal ability and writing](/img/visual/english-language-layers.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

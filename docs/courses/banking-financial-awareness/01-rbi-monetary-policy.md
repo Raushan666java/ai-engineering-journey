@@ -4,6 +4,11 @@ description: "The Reserve Bank of India (RBI) was established on April 1, 1935, 
 
 # Chapter 1: RBI & Monetary Policy
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five links from RBI policy through banks, markets and government to the terminology asked in the paper](/img/visual/banking-financial-awareness-chain.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

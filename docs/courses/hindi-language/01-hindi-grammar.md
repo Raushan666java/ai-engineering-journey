@@ -4,6 +4,11 @@ description: "Q24. निम्नलिखित में से कौन स
 
 # Chapter 1: हिंदी व्याकरण (Hindi Grammar)
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stacked layers: comprehension at the base, then grammar, vocabulary, translation and writing](/img/visual/hindi-language-layers.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

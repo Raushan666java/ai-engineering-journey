@@ -4,6 +4,11 @@ description: "Core Banking Solution (CBS) is the centralized software platform t
 
 # Chapter 01: Core Banking Solutions (CBS)
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Four links: core banking, digital payments, security controls, and fintech on top](/img/visual/banking-technology-stack.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

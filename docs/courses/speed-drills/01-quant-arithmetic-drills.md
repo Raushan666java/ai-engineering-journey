@@ -4,6 +4,11 @@ description: "Build lightning-fast mental calculation skills through timed pract
 
 # Quant Arithmetic Speed Drills
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six cards: five drill types and the clock as the focal card](/img/visual/speed-drills-clock.svg)
+
+
 > Build lightning-fast mental calculation skills through timed practice across addition, subtraction, multiplication, division, percentages, fractions, squares, cubes, roots, and approximation.
 ## Skill Tracking
 

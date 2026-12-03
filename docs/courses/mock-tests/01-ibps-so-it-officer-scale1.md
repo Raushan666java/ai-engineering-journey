@@ -4,6 +4,11 @@ description: "Exam: IBPS Specialist Officer (SO) — IT Officer Scale 1 Total Qu
 
 # IBPS SO IT Officer Scale 1 — Full-Length Mock Test
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A five-step mock cycle: attempt, time it, score, analyse, fix, repeating before the next mock](/img/visual/mock-tests-loop.svg)
+
+
 > **Exam:** IBPS Specialist Officer (SO) — IT Officer Scale 1  
 > **Total Questions:** 175 | **Duration:** 120 minutes | **Max Marks:** 175  
 > **Negative Marking:** 0.25 per wrong answer

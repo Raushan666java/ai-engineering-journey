@@ -4,6 +4,11 @@ description: "The Reasoning Ability section of IBPS SO IT Officer Prelims consis
 
 # Puzzles — Floor, Box, and Scheduling
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six reasoning topics as cards, with puzzles as the focal card](/img/visual/reasoning-ability-map.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

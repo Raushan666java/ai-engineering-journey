@@ -4,6 +4,11 @@ description: 'Dishonest Shopkeeper: If a shopkeeper sells at CP but uses false w
 
 # Chapter 1: Quantitative Aptitude
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six general aptitude sections as cards, with verbal ability as the focal card](/img/visual/general-aptitude-map.svg)
+
+
 > **Previous:** None | **Next:** [Chapter 2: Logical Reasoning](02-logical-reasoning.md)
 
 ## Learning Objectives

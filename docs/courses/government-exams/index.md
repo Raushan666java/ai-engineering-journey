@@ -11,6 +11,11 @@ description: "Mission: Crack Indian government IT/CS officer exams with a struct
 
 ## 📋 Exam Overview
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages from the notification through prelims, mains and interview to the final merit list](/img/visual/government-exams-funnel.svg)
+
+
 ```mermaid
 mindmap
   root((Govt IT Exams))

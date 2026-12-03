@@ -4,6 +4,11 @@ description: "The Constitution of India was adopted on 26 November 1949 and came
 
 # Chapter 1: Indian Polity & Constitution
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Eight general awareness areas as cards in two rows, with current affairs as the focal card](/img/visual/general-awareness-map.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

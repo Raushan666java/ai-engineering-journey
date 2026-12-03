@@ -3,6 +3,11 @@ description: "General Aptitude is a compulsory section in GATE CS, carrying 15 m
 ---
 ## Chapter at a Glance
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Seven stacked GATE CS sections from general aptitude down to operating systems, DBMS and networks](/img/visual/gate-cs-paper-map.svg)
+
+
 | Aspect | Details |
 |--------|---------|
 | Total Questions | 15 MCQs |

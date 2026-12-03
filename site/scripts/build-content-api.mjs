@@ -333,6 +333,17 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
     }
   };
   walk(dir);
+  // An index-only course would otherwise vanish from the app: the landing page is
+  // not a chapter, so fall back to it when the course has nothing else.
+  if (!files.length) {
+    for (const name of ['index.md', 'index.mdx', 'README.md']) {
+      const full = path.join(dir, name);
+      if (fs.existsSync(full)) {
+        files.push(full);
+        break;
+      }
+    }
+  }
   if (!files.length) continue;
 
   const chapters = [];

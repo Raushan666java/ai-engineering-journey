@@ -4,6 +4,11 @@ description: "Question: In an examination, 65% of the candidates passed in Mathe
 
 # Chapter 1: Arithmetic Foundation — Percentage, Profit & Loss, Simple/Compound Interest, Ratio & Proportion, Averages
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six quantitative aptitude areas as cards, with arithmetic foundation as the focal card](/img/visual/quantitative-aptitude-map.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, you will be able to:

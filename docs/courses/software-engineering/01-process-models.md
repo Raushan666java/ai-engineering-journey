@@ -4,6 +4,11 @@ description: "✅ After completing this chapter, the student will be able to: - 
 
 # Software Process Models
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five lifecycle stages: requirements, design, implementation, testing and maintenance](/img/visual/software-engineering-lifecycle.svg)
+
+
 ## Learning Objectives
 
 > ✅ After completing this chapter, the student will be able to:

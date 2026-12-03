@@ -24,7 +24,7 @@
  */
 
 import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -386,7 +386,55 @@ function layoutGrid(spec) {
   return out.join('\n');
 }
 
-const LAYOUTS = { stack: layoutStack, flow: layoutFlow, tree: layoutTree, gantt: layoutGantt, grid: layoutGrid };
+/** Horizontal chain plus an orthogonal return path, so the chain reads as a loop. */
+function layoutCycle(spec) {
+  const out = [];
+  const gap = spec.gap ?? 44;
+  const top = spec.top ?? 160;
+  const nodes = spec.nodes.map((n) => ({
+    ...n,
+    w: Math.max(
+      spec.minW ?? 150,
+      snap(textW(n.name, 14) + 40),
+      snap(textW(n.sub ?? '', 9, true) + 40),
+    ),
+    h: spec.nodeH ?? 96,
+  }));
+  const total = nodes.reduce((s, n) => s + n.w, 0) + gap * (nodes.length - 1);
+  let x = snap((W - total) / 2);
+  const laid = nodes.map((n) => {
+    const placed = { ...n, x, y: top };
+    x += n.w + gap;
+    return placed;
+  });
+  for (let i = 0; i < laid.length - 1; i += 1) {
+    const a = laid[i];
+    const b = laid[i + 1];
+    const y = a.y + a.h / 2;
+    out.push(straight(a.x + a.w, y, b.x - 6, y, 'default'));
+  }
+  // The return leg: down from the last node, across below the row, back up into
+  // the first. Every segment is horizontal or vertical, and the band is empty.
+  const first = laid[0];
+  const last = laid[laid.length - 1];
+  const bottom = top + first.h + 44;
+  out.push(
+    elbow(
+      [
+        [last.x + last.w / 2, last.y + last.h],
+        [last.x + last.w / 2, bottom],
+        [first.x + first.w / 2, bottom],
+        [first.x + first.w / 2, first.y + first.h + 6],
+      ],
+      'dashed',
+    ),
+  );
+  out.push(label((first.x + first.w / 2 + last.x + last.w / 2) / 2, bottom - 14, spec.returnLabel ?? 'REPEAT'));
+  laid.forEach((n) => out.push(box(n)));
+  return out.join('\n');
+}
+
+const LAYOUTS = { stack: layoutStack, flow: layoutFlow, cycle: layoutCycle, tree: layoutTree, gantt: layoutGantt, grid: layoutGrid };
 /* ------------------------------------------------------------------ render -- */
 
 function render(spec) {
@@ -505,14 +553,22 @@ const COURSE_NAMES = {
   'interview-preparation': 'Interview Preparation',
   'java': 'Java',
   'job-preparation': 'Job Preparation',
+  'laravel': 'Laravel',
+  'learning-how-to-learn': 'Learning How to Learn',
+  'learning-how-to-learn-practical': 'Learning How to Learn (Practical)',
+  'loop-engineering': 'Loop Engineering',
   'machine-learning': 'Machine Learning',
   'modern-ai-engineering': 'Modern AI Engineering',
   'network-cloud-ai-2027': 'Network, Cloud and AI Infrastructure 2027',
   'oop-cpp': 'Object-Oriented Programming in C++',
   'operating-systems': 'Operating Systems',
   'placement-preparation': 'Placement Preparation',
+  'python-programming': 'Python Programming',
+  'software-engineering': 'Software Engineering',
   'system-design': 'System Design',
   'theory-of-computation': 'Theory of Computation',
+  'web-development': 'Web Development',
+  'blockchain': 'Blockchain',
 };
 
 const pageTitle = (spec) => COURSE_NAMES[spec.course] ?? spec.title;
@@ -1361,11 +1417,211 @@ const SPECS = [
     ],
     notes: 'Every security control in the course is a variation on this one path. Plaintext goes into a cipher with a key, the output is indistinguishable from random, the channel is assumed hostile, and the receiver reverses the operation with the same key or its pair. Symmetric and asymmetric ciphers differ only in which keys exist, hashing drops the reverse step, and PKI is the problem of trusting the key you were given. Encryption is focal because confidentiality, integrity, signatures, and banking security are all arguments about that one box.',
   },
+  {
+    course: 'web-development',
+    slug: 'web-development-stack',
+    title: 'Five layers in the browser',
+    eyebrow: 'Layer stack',
+    alt: 'Layer stack from HTML through CSS, JavaScript and the DOM to React components',
+    desc: 'Five layers: HTML for structure, CSS for presentation, JavaScript for behaviour, the DOM as the bridge, and React for components.',
+    kind: 'stack',
+    bands: [
+      { tag: 'L5', name: 'React', sub: 'components, state, reconciliation' },
+      { tag: 'L4', name: 'DOM', sub: 'the tree the browser builds', kind: 'focal' },
+      { tag: 'L3', name: 'JavaScript', sub: 'logic, events, async, modules' },
+      { tag: 'L2', name: 'CSS', sub: 'layout, box model, responsive rules' },
+      { tag: 'L1', name: 'HTML', sub: 'document structure and semantics' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'THE LAYER EVERYTHING TOUCHES' },
+      { kind: 'backend', text: 'BROWSER LAYER' },
+    ],
+    notes: 'A web page is five layers, each answering one question and none of them replacing another. HTML says what the content is, CSS says how it looks, JavaScript says what happens, the DOM is the live tree that all three operate on, and React is a component layer that writes to the DOM for you. The DOM is focal because it is the meeting point: every bug that "should not happen" is usually a misunderstanding of when the tree is updated versus when your code runs.',
+  },
+  {
+    course: 'laravel',
+    slug: 'laravel-request-lifecycle',
+    title: 'One request through Laravel',
+    eyebrow: 'Lifecycle',
+    alt: 'Six stages of a Laravel request: request, router, middleware, controller, Eloquent, response',
+    desc: 'Six stages: the incoming request, the router, middleware, the controller, Eloquent, and the response.',
+    kind: 'flow',
+    perRow: 3,
+    gap: 56,
+    nodeH: 92,
+    nodes: [
+      { name: 'Request', sub: 'HTTP in', kind: 'input', tag: 'STEP 1' },
+      { name: 'Router', sub: 'route to a handler', kind: 'backend', tag: 'STEP 2' },
+      { name: 'Middleware', sub: 'auth, throttle, CORS', kind: 'security', tag: 'STEP 3' },
+      { name: 'Controller', sub: 'validate and decide', kind: 'backend', tag: 'STEP 4' },
+      { name: 'Eloquent', sub: 'models, relations, queries', kind: 'focal', tag: 'STEP 5' },
+      { name: 'Response', sub: 'JSON or Blade view', kind: 'store', tag: 'STEP 6' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE THE N+1 HIDES' },
+      { kind: 'security', text: 'GATE' },
+      { kind: 'store', text: 'OUTPUT' },
+    ],
+    notes: 'Laravel is a request pipeline, and every framework question is a question about one stage. The router picks the handler, middleware decides whether the request is allowed to continue, the controller validates and decides, Eloquent loads the data, and the response renders it. Eloquent is focal because the N+1 query, lazy versus eager loading, and the cost of a relationship are the mistakes that reach production, and they are all made in that one box.',
+  },
+  {
+    course: 'blockchain',
+    slug: 'blockchain-block-path',
+    title: 'How a transaction becomes final',
+    eyebrow: 'Pipeline',
+    alt: 'Five stages from a signed transaction through the mempool and consensus to a final chain',
+    desc: 'Five stages: a signed transaction, the mempool, a candidate block, consensus, and the final chain.',
+    kind: 'flow',
+    perRow: 5,
+    gap: 40,
+    minW: 152,
+    nodeH: 96,
+    nodes: [
+      { name: 'Transaction', sub: 'signed by the sender', kind: 'input', tag: 'STAGE 1' },
+      { name: 'Mempool', sub: 'waiting, fee-ordered', kind: 'store', tag: 'STAGE 2' },
+      { name: 'Block', sub: 'hashed, linked to parent', kind: 'backend', tag: 'STAGE 3' },
+      { name: 'Consensus', sub: 'PoW or PoS agreement', kind: 'focal', tag: 'STAGE 4' },
+      { name: 'Chain', sub: 'final once buried', kind: 'store', tag: 'STAGE 5' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'THE HARD PROBLEM' },
+      { kind: 'store', text: 'LEDGER STATE' },
+      { kind: 'backend', text: 'BLOCK' },
+    ],
+    notes: 'A blockchain is five stages and one hard question. A signed transaction arrives, waits in a mempool ordered by fee, gets included in a block that hashes its parent, and becomes final only after the network agrees on that block. The hard question is the fourth box: proof of work answers it with electricity, proof of stake with locked capital, and every attack on the system is an attack on how that agreement is reached. Consensus is focal because trustlessness, finality, and the 51 percent argument all live there.',
+  },
+  {
+    course: 'software-engineering',
+    slug: 'software-engineering-lifecycle',
+    title: 'Five stages of a software lifetime',
+    eyebrow: 'Lifecycle',
+    alt: 'Five lifecycle stages: requirements, design, implementation, testing and maintenance',
+    desc: 'Five stages: requirements, architectural design, implementation, testing, and maintenance, with design marked focal.',
+    kind: 'flow',
+    perRow: 5,
+    gap: 40,
+    minW: 152,
+    nodeH: 96,
+    nodes: [
+      { name: 'Requirements', sub: 'what and for whom', kind: 'input', tag: 'STAGE 1' },
+      { name: 'Design', sub: 'structure before code', kind: 'focal', tag: 'STAGE 2' },
+      { name: 'Implementation', sub: 'code and review', kind: 'backend', tag: 'STAGE 3' },
+      { name: 'Testing', sub: 'does it meet the spec?', kind: 'backend', tag: 'STAGE 4' },
+      { name: 'Maintenance', sub: 'the longest stage', kind: 'store', tag: 'STAGE 5' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE COST IS DECIDED' },
+      { kind: 'backend', text: 'STAGE' },
+      { kind: 'store', text: 'LONG TAIL' },
+    ],
+    notes: 'The lifecycle is five stages, and the exam asks about all five while the job lives in the last one. Requirements decide what is built, design decides how, implementation and testing decide whether it works, and maintenance is where most of the money is spent. Design is focal because a defect fixed at the design stage costs a sentence while the same defect found in production costs a release, and every process model in the course exists to move decisions earlier.',
+  },
+  {
+    course: 'python-programming',
+    slug: 'python-programming-map',
+    title: 'Six things Python is made of',
+    eyebrow: 'Coverage',
+    alt: 'Six Python topic areas as cards, with functions as the focal card',
+    desc: 'Six areas: types and operators, control flow, collections, functions, objects, and the standard library.',
+    kind: 'grid',
+    cols: 3,
+    cards: [
+      { name: 'Types + operators', sub: 'int, float, str, bool, truthiness', tag: 'AREA 1' },
+      { name: 'Control flow', sub: 'if, for, while, comprehensions', tag: 'AREA 2' },
+      { name: 'Collections', sub: 'list, dict, set, tuple, slicing', tag: 'AREA 3' },
+      { name: 'Functions', sub: 'arguments, scope, return, lambda', tag: 'AREA 4', kind: 'focal' },
+      { name: 'Objects', sub: 'classes, methods, inheritance', tag: 'AREA 5' },
+      { name: 'Standard library', sub: 'pathlib, json, datetime, itertools', tag: 'AREA 6' },
+    ],
+    caption: 'Functions are focal: they are the line between a script and a program.',
+    legend: [
+      { kind: 'focal', text: 'THE STEP THAT MATTERS' },
+      { kind: 'backend', text: 'TOPIC AREA' },
+    ],
+    notes: 'Python is a small language and a large standard library, and beginners stall at the same place: the move from scripts to functions. Types and control flow let you write something that runs, collections give it shape, and functions let it be reused and tested, which is the entire difference between homework and engineering. Objects and the standard library are what you learn once the function boundary is natural.',
+  },
+  {
+    course: 'learning-how-to-learn',
+    slug: 'learning-how-to-learn-methods',
+    title: 'Six methods, one memory',
+    eyebrow: 'Coverage',
+    alt: 'Six learning methods as cards, with active recall as the focal card',
+    desc: 'Six methods: how the brain encodes, practice and mindset, active recall, spaced repetition, memory systems, and focus.',
+    kind: 'grid',
+    cols: 3,
+    cards: [
+      { name: 'How memory works', sub: 'encoding, consolidation, retrieval', tag: 'MECHANISM' },
+      { name: 'Practice + mindset', sub: 'effort beats talent signals', tag: 'METHOD 1' },
+      { name: 'Active recall', sub: 'retrieve before you reread', tag: 'METHOD 2', kind: 'focal' },
+      { name: 'Spaced repetition', sub: 'review at the edge of forgetting', tag: 'METHOD 3' },
+      { name: 'Memory systems', sub: 'mnemonics and palaces', tag: 'METHOD 4' },
+      { name: 'Focus + interleaving', sub: 'Pomodoro, mixing problem types', tag: 'METHOD 5' },
+    ],
+    caption: 'Active recall is focal: it is the only method that tests the memory you are trying to build.',
+    legend: [
+      { kind: 'focal', text: 'THE ONE THAT COMPOUNDS' },
+      { kind: 'backend', text: 'SUPPORTING METHOD' },
+    ],
+    notes: 'The course is one mechanism and five methods. The mechanism is that memory is built by retrieving, not by reading, and every method either sets up a retrieval or schedules one. Practice and mindset decide how much effort you will spend, spaced repetition decides when to spend it, memory systems make the first retrieval easier, and focus decides whether the retrieval happens at all. Active recall is focal because rereading feels productive and changes nothing.',
+  },
+  {
+    course: 'learning-how-to-learn-practical',
+    slug: 'learning-how-to-learn-practical-day',
+    title: 'One day, run properly',
+    eyebrow: 'Cycle',
+    alt: 'A five-step daily learning cycle with a repeat arrow from adjust back to plan',
+    desc: 'A five-step day: plan, deep work, recall, review, and adjust, with the cycle repeating.',
+    kind: 'cycle',
+    gap: 44,
+    minW: 156,
+    nodeH: 96,
+    returnLabel: 'NEXT DAY',
+    nodes: [
+      { name: 'Plan', sub: 'three targets, not ten', kind: 'input', tag: 'STEP 1' },
+      { name: 'Deep work', sub: 'one block, no inputs', kind: 'backend', tag: 'STEP 2' },
+      { name: 'Recall', sub: 'close notes, answer', kind: 'focal', tag: 'STEP 3' },
+      { name: 'Review', sub: 'what failed, and why', kind: 'backend', tag: 'STEP 4' },
+      { name: 'Adjust', sub: 'tomorrow pays for today', kind: 'backend', tag: 'STEP 5' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'THE STEP THAT MAKES IT LEARNING' },
+      { kind: 'backend', text: 'DAILY STEP' },
+    ],
+    notes: 'The practical course is a day you can actually run. Plan three targets rather than ten, work one uninterrupted block, close the notes and answer from memory, review what failed and why, and adjust tomorrow. The recall step is focal because it is the only one that tells you whether the day worked; without it the plan, the deep work, and the review are all guesses about your own head.',
+  },
+  {
+    course: 'loop-engineering',
+    slug: 'loop-engineering-cycle',
+    title: 'The loop an agent runs',
+    eyebrow: 'Cycle',
+    alt: 'A five-step agent loop: goal, plan, act, observe, adjust, repeating',
+    desc: 'A five-step loop: goal, plan, act, observe, and adjust, with the cycle repeating after each observation.',
+    kind: 'cycle',
+    gap: 44,
+    minW: 156,
+    nodeH: 96,
+    returnLabel: 'NEXT TURN',
+    nodes: [
+      { name: 'Goal', sub: 'what done looks like', kind: 'input', tag: 'STEP 1' },
+      { name: 'Plan', sub: 'the next smallest action', kind: 'backend', tag: 'STEP 2' },
+      { name: 'Act', sub: 'call a tool, change state', kind: 'backend', tag: 'STEP 3' },
+      { name: 'Observe', sub: 'read the real result', kind: 'focal', tag: 'STEP 4' },
+      { name: 'Adjust', sub: 'keep, retry, or stop', kind: 'backend', tag: 'STEP 5' },
+    ],
+    legend: [
+      { kind: 'focal', text: 'WHERE AGENTS FAIL' },
+      { kind: 'backend', text: 'LOOP STEP' },
+    ],
+    notes: 'An agent is this loop and almost nothing else. It states the goal, plans the smallest next action, acts through a tool, observes the real result rather than the hoped-for one, and adjusts by continuing, retrying, or stopping. Observation is focal because that is where agents fail: a loop that never reads the tool output will repeat the same action forever, and a loop with no stop condition will spend money until someone notices.',
+  },
 ];
 
 /* ------------------------------------------------------------------- main -- */
 
-const NOT_CHAPTER = /^(index|readme|visual-notes|template|plan)\.mdx?$/i;
+const NOT_CHAPTER = /^(index|readme|visual-notes|template|plan|certificate|\d+-index)\.mdx?$/i;
+
+/** Prefer a real chapter (`ch01-`, `01-`) over an archive or a certificate page. */
+const chapterRank = (file) => (/^(ch|chapter)[-_ ]?\d|^\d{2}/i.test(basename(file)) ? 0 : 1);
 
 function walkChapters(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -1385,7 +1641,9 @@ function walkChapters(dir, out = []) {
  * one as well, once, and leave the chapter alone on later runs.
  */
 function injectIntoFirstChapter(spec, dir) {
-  const chapters = walkChapters(dir).sort((a, b) => a.localeCompare(b));
+  const chapters = walkChapters(dir).sort(
+    (a, b) => chapterRank(a) - chapterRank(b) || a.localeCompare(b),
+  );
   if (!chapters.length) return null;
   const file = chapters[0];
   let text = readFileSync(file, 'utf8');

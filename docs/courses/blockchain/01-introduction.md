@@ -4,6 +4,11 @@ description: "A blockchain is a distributed, immutable ledger that records trans
 
 # Chapter 1: Introduction to Blockchain
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Five stages from a signed transaction through the mempool and consensus to a final chain](/img/visual/blockchain-block-path.svg)
+
+
 > **Previous:** None (First Chapter) | **Next:** [Chapter 2: Cryptography for Blockchain](./02-cryptography.md)
 
 ---

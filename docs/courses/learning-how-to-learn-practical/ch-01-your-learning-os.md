@@ -4,6 +4,11 @@ description: "The OODA loop (Observe, Orient, Decide, Act) was developed by mili
 
 # Chapter 1: Your Learning OS
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A five-step daily learning cycle with a repeat arrow from adjust back to plan](/img/visual/learning-how-to-learn-practical-day.svg)
+
+
 > ⏱ **2 hours total** · 🎯 **Beginner** · 📋 **No prerequisites**
 
 ## Learning Objectives

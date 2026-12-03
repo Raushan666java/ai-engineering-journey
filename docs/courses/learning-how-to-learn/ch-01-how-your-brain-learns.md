@@ -4,6 +4,11 @@ description: "This chapter covers the brain's two learning modes — focused and
 
 # Chapter 1: How Your Brain Learns
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six learning methods as cards, with active recall as the focal card](/img/visual/learning-how-to-learn-methods.svg)
+
+
 > **Prerequisites:** None
 > **Next:** [Chapter 2: Practice, Mindset & Performance](./ch-02-practice-mindset.md) — Build a practice framework rooted in cognitive science and replace illusions of competence with real learning.
 

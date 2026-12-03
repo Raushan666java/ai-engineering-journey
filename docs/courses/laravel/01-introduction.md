@@ -4,6 +4,11 @@ description: "Laravel is an open-source PHP web framework created by Taylor Otwe
 
 # Chapter 1: Introduction to Laravel 13
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six stages of a Laravel request: request, router, middleware, controller, Eloquent, response](/img/visual/laravel-request-lifecycle.svg)
+
+
 **Next:** [Architecture, Routing, Middleware & Controllers](./02-architecture-routing.md)
 
 

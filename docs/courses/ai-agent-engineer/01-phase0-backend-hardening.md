@@ -4,6 +4,11 @@ description: "Fill specific gaps between your Laravel/Node experience and what P
 
 # Phase 0 — Compressed Backend Hardening
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six phases from backend hardening through Python, RAG, agents, production and portfolio](/img/visual/ai-agent-engineer-phases.svg)
+
+
 **Duration:** Week 1, ~12-15 hours
 **Goal:** Fill specific gaps between your Laravel/Node experience and what Python agent engineering demands. These are topics you've touched but haven't systematically covered.
 

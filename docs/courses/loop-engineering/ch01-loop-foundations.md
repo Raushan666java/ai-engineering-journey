@@ -4,6 +4,11 @@ description: "All intelligent behavior — biological, mechanical, or artificial
 
 # Chapter 1: Loop Foundations
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![A five-step agent loop: goal, plan, act, observe, adjust, repeating](/img/visual/loop-engineering-cycle.svg)
+
+
 > **Last Updated:** June 2026 | **Estimated Reading Time:** 75 minutes
 
 All intelligent behavior — biological, mechanical, or artificial — emerges from **loops**. A thermostat loops over temperature readings and adjusts a heater. A chess engine loops over board evaluations and search candidates. An LLM agent loops over observations and tool calls. Without the loop, each is just a single-shot computation; with the loop, each becomes a goal-seeking, adaptive system.

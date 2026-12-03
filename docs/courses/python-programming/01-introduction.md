@@ -4,6 +4,11 @@ description: "One-Sentence Takeaway: Python was created by Guido van Rossum in 1
 
 # Chapter 1: Introduction to Python
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Six Python topic areas as cards, with functions as the focal card](/img/visual/python-programming-map.svg)
+
+
 ## Learning Objectives
 
 By the end of this chapter, students will be able to:

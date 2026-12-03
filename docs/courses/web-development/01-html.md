@@ -4,6 +4,11 @@ description: "HTML5 introduced a set of landmark elements that replace the gener
 
 # Chapter 1 → HTML5
 
+> The whole course in one diagram - full notes on the visual notes page.
+
+![Layer stack from HTML through CSS, JavaScript and the DOM to React components](/img/visual/web-development-stack.svg)
+
+
 > **Next:** [02-css](./02-css.md)
 
 ## Learning Objectives

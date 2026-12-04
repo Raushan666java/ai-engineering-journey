@@ -17,9 +17,10 @@ const docsInclude = buildOnly
   ? [`courses/${buildOnly}/**/*.{md,mdx}`, 'index.md']
   : undefined;
 
-// Used by the head tags below. Kept as a literal alongside `baseUrl` so the
-// links match what the build actually emits.
-const BASE = '/ai-engineering-journey/';
+// Served from the root of the custom domain, so the base is `/`. The old
+// github.io path (/ai-engineering-journey/) redirects here once GitHub Pages
+// has the custom domain configured.
+const BASE = '/';
 
 const config: Config = {
   title: 'AI Engineering Journey',
@@ -32,7 +33,7 @@ const config: Config = {
   // 2,988 diagrams across the site.
   themes: ['@docusaurus/theme-mermaid'],
 
-  url: 'https://raushan666java.github.io',
+  url: 'https://raushan.work.gd',
   baseUrl: BASE,
 
   // Installable web app: the manifest, its icons and the service worker in

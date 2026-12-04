@@ -1,12 +1,12 @@
 {
-  "id": "/ai-engineering-journey/",
+  "id": "/",
   "name": "AI Engineering Journey",
   "short_name": "AI Journey",
   "description": "1,282 chapters on Python, SQL, machine learning, RAG, LLM systems and placement preparation.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "/ai-engineering-journey/",
-  "scope": "/ai-engineering-journey/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
@@ -37,13 +37,13 @@
     {
       "name": "Course catalogue",
       "short_name": "Courses",
-      "url": "/ai-engineering-journey/course-overview",
+      "url": "/course-overview",
       "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]
     },
     {
       "name": "Placement course",
       "short_name": "Placement",
-      "url": "/ai-engineering-journey/ai-engineering-placement",
+      "url": "/ai-engineering-placement",
       "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]
     }
   ]

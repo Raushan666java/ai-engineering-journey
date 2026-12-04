@@ -423,7 +423,7 @@ const search = {
 const manifest = {
   version: 1,
   generated: new Date().toISOString().slice(0, 10),
-  source: 'https://raushan666java.github.io/ai-engineering-journey/',
+  source: 'https://raushan.work.gd/',
   chapterBase: 'ch/',
   courses: sorted.map((course) => ({
     ...course,

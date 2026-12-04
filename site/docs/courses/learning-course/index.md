@@ -48,8 +48,8 @@ description: "Mission: Learn to learn 3x-5x faster with an AI partnership model 
 
 ## Related
 
-- [Learning How to Learn](/ai-engineering-journey/learning-how-to-learn)
-- [Learning How to Learn (Practical)](/ai-engineering-journey/learning-how-to-learn-practical)
-- [Loop Engineering](/ai-engineering-journey/loop-engineering)
+- [Learning How to Learn](/learning-how-to-learn)
+- [Learning How to Learn (Practical)](/learning-how-to-learn-practical)
+- [Loop Engineering](/loop-engineering)
 
 > **Start**: [START HERE →](START_HERE.md)

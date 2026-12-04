@@ -20,7 +20,7 @@
  */
 import fs from 'node:fs';
 
-const APP_PATH = '/ai-engineering-journey/app/';
+const APP_PATH = '/app/';
 const MARKER = 'data-app-route-restore';
 
 const SNIPPET = `<script ${MARKER}="1">

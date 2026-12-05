@@ -33,7 +33,7 @@ const config: Config = {
   // 2,988 diagrams across the site.
   themes: ['@docusaurus/theme-mermaid'],
 
-  url: 'https://raushan.work.gd',
+  url: process.env.DOCUSAURUS_SITE_URL ?? 'https://raushan.work.gd',
   baseUrl: BASE,
 
   // Installable web app: the manifest, its icons and the service worker in

@@ -20,13 +20,6 @@ description: "AI Developer Toolkits & Workflows: The AI landscape evolves fast. 
 
 The AI landscape evolves fast. New LLM providers, agent platforms, and developer toolkits emerge monthly. This module covers the platforms and tools shaping the future of AI engineering.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding ai developer toolkits workflows is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how ai developer toolkits workflows works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

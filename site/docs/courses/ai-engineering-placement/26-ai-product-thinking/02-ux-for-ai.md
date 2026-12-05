@@ -31,13 +31,6 @@ AI products fail when users do not trust them or cannot understand them. Great U
 - Familiarity with REST API design patterns
 - Experience with frontend-backend integration
 
-## Key Terminology
-
-
-## Theory
-
-Understanding user experience for AI is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how UX for AI works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

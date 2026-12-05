@@ -21,13 +21,6 @@ description: "Dimensionality Reduction — PCA, t-SNE, UMAP, LDA: Machine learni
 
 Machine learning is the core of AI engineering. From linear regression to ensemble methods, understanding these algorithms lets you build, debug, and improve models. This module covers the math and code behind ML.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding dimensionality reduction is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how dimensionality reduction works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

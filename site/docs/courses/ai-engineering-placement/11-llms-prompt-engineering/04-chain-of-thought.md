@@ -26,13 +26,6 @@ description: "Chain-of-Thought Prompting: Large language models are transforming
 
 Large language models are transforming every industry. Understanding how to prompt, evaluate, and optimize LLMs is a critical skill for AI engineers. This module covers the full LLM lifecycle from API calls to cost optimization.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding chain of thought is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how chain of thought works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

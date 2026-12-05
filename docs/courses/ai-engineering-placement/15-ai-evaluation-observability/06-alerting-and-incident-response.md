@@ -19,13 +19,6 @@ description: "Alerting & Incident Response: You cannot improve what you cannot m
 
 You cannot improve what you cannot measure. Evaluation metrics, LLM-as-judge, and observability tools help you monitor and improve AI systems in production. This module covers the full evaluation stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding alerting and incident response is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how alerting and incident response works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

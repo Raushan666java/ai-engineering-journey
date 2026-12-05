@@ -25,13 +25,6 @@ description: "Agent Fundamentals & Harness Engineering: Advanced agents use cont
 
 Advanced agents use context engineering, memory, and multi-agent collaboration to solve complex problems. This module covers cutting-edge agent patterns used at leading AI labs.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding agent fundamentals harness is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how agent fundamentals harness works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

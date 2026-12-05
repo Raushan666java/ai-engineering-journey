@@ -20,13 +20,6 @@ description: "LangGraph Basics: AI agents autonomously use tools to complete tas
 
 AI agents autonomously use tools to complete tasks. LangGraph builds stateful, multi-step agent workflows. This module covers agent architectures, tool use, memory, and production deployment.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding langgraph basics is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how langgraph basics works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

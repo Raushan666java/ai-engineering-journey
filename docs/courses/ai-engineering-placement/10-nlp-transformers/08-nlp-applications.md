@@ -21,13 +21,6 @@ description: "NLP Applications — Text Classification, NER, QA, Summarization, 
 
 Natural language processing is how machines understand human text. Transformers revolutionized NLP and enabled modern LLMs. This module covers tokenization, attention, BERT, and the Hugging Face ecosystem.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding nlp applications is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how nlp applications works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

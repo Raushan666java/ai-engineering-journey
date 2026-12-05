@@ -26,13 +26,6 @@ description: "Rate Limiting & Idempotency — Algorithms, Distributed Strategies
 
 System design interviews test your ability to architect large-scale systems. Caching, load balancing, message queues, and database sharding are patterns you will apply daily. This module prepares you for both interviews and production.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding rate limiting and idempotency is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how rate limiting and idempotency works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

@@ -26,13 +26,6 @@ description: "Portfolio Website: Your portfolio is your proof of skills. GitHub 
 
 Your portfolio is your proof of skills. GitHub profiles, technical blogs, and LinkedIn optimization help you stand out. This module covers personal branding for AI engineers.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding portfolio website is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how portfolio website works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

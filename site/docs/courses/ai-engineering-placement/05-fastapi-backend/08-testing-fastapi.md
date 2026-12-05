@@ -26,13 +26,6 @@ description: "Testing FastAPI — Unit Tests, Integration Tests, and TDD: FastAP
 
 FastAPI is the modern Python framework for building AI APIs. Its async support, automatic documentation, and type safety make it ideal for serving ML models at scale. This module covers production-grade API development.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding testing fastapi is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how testing fastapi works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

@@ -26,13 +26,6 @@ description: "Multi-Agent Support System: Capstone projects prove you can build 
 
 Capstone projects prove you can build complete AI systems. From prediction APIs to enterprise RAG platforms, these projects demonstrate end-to-end skills. This module guides you through 5 portfolio-worthy projects.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding multi agent support system is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how multi agent support system works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

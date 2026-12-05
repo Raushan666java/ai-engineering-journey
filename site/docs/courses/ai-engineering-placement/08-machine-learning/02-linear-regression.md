@@ -24,13 +24,6 @@ description: "Linear Regression - OLS, Gradient Descent, Regularization: Machine
 
 Machine learning is the core of AI engineering. From linear regression to ensemble methods, understanding these algorithms lets you build, debug, and improve models. This module covers the math and code behind ML.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding linear regression is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how linear regression works in practice.
-
 ## Chapter at a Glance
 
 | 2.1 | OLS Linear Regression | Closed-form solution, normal equation |

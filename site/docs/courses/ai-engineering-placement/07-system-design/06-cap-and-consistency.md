@@ -26,13 +26,6 @@ description: "CAP Theorem and Consistency Models: System design interviews test 
 
 System design interviews test your ability to architect large-scale systems. Caching, load balancing, message queues, and database sharding are patterns you will apply daily. This module prepares you for both interviews and production.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding cap and consistency is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how cap and consistency works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

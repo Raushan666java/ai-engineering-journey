@@ -21,13 +21,6 @@ description: "Speech-to-Text: AI is moving beyond text. Computer vision, speech 
 
 AI is moving beyond text. Computer vision, speech recognition, and multimodal models process images, audio, and video. This module covers the tools and techniques for building multimodal AI applications.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding speech to text is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how speech to text works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

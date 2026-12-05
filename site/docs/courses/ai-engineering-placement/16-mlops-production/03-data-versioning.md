@@ -26,13 +26,6 @@ description: "Data Versioning: MLOps bridges the gap between experiment and prod
 
 MLOps bridges the gap between experiment and production. Experiment tracking, CI/CD, model serving, and drift monitoring keep AI systems reliable. This module covers the operational side of AI engineering.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding data versioning is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how data versioning works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

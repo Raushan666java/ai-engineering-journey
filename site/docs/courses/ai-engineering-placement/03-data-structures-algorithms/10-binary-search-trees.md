@@ -31,13 +31,6 @@ Tries (prefix trees) are specialized trees for efficient string operations. They
 - Tree basics
 - String operations
 
-## Key Terminology
-
-
-## Theory
-
-Understanding binary search trees is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how binary search trees works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

@@ -26,13 +26,6 @@ description: "Open Source Contribution: Your portfolio is your proof of skills. 
 
 Your portfolio is your proof of skills. GitHub profiles, technical blogs, and LinkedIn optimization help you stand out. This module covers personal branding for AI engineers.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding open source contribution is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how open source contribution works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

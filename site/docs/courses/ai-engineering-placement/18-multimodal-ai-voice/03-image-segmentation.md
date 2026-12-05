@@ -26,13 +26,6 @@ description: "Image Segmentation: AI is moving beyond text. Computer vision, spe
 
 AI is moving beyond text. Computer vision, speech recognition, and multimodal models process images, audio, and video. This module covers the tools and techniques for building multimodal AI applications.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding image segmentation is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how image segmentation works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

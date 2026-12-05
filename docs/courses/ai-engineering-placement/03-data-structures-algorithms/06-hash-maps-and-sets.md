@@ -26,13 +26,6 @@ Hash maps provide O(1) average-case lookup, insertion, and deletion. They are th
 - Array basics
 - Basic understanding of hashing
 
-## Key Terminology
-
-
-## Theory
-
-Understanding hash maps and sets is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how hash maps and sets works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

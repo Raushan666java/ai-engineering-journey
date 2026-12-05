@@ -1,5 +1,5 @@
 ---
-description: "Python Basics — Variables, Data Types, Operators: Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is"
+description: "Learn Python types and operators by validating inference request counts in a runnable lab."
 ---
 
 <!-- improved -->
@@ -19,19 +19,48 @@ description: "Python Basics — Variables, Data Types, Operators: Python is the 
 
 ## Introduction
 
-Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is non-negotiable for building ML pipelines, APIs, and automation scripts. This module covers everything from basics to advanced concurrency.
+An inference job reports its request count as text. Its retry count may be missing. Before you calculate successful requests, convert the input, decide what missing means, and reject counts that cannot be true. These are the same decisions you make at a PHP or TypeScript API boundary.
+
+Start with the lab below, then use the rest of the chapter to look up operators and types as you need them.
+
+## Hands-on lab: Validate inference counts
+
+**About 10 minutes.** Save the code as `inference_counts.py` and run `python inference_counts.py`. It uses the standard library only. Before you run it, predict what happens when retries are missing, when they are zero, and when the input is malformed.
+
+```python
+def successful_requests(raw_total: str, retries: int | None) -> int:
+    total = int(raw_total)
+    retry_count = 0 if retries is None else retries
+
+    if not 0 <= retry_count <= total:
+        raise ValueError("Expected 0 <= retries <= total")
+
+    return total - retry_count
 
 
+if __name__ == "__main__":
+    assert successful_requests("12", 2) == 10
+    assert successful_requests("12", None) == 12
+    assert successful_requests("12", 0) == 12
+    assert successful_requests("0", 0) == 0
 
+    for invalid_total, invalid_retries in [("twelve", 0), ("12", 13), ("12", -1)]:
+        try:
+            successful_requests(invalid_total, invalid_retries)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid input was accepted")
 
-## Key Terminology
+    print("All lab checks passed")
+```
 
+At this boundary, `int("12")` produces an integer and `int("twelve")` raises `ValueError`. The condition `retries is None` distinguishes missing data from an explicit zero. This example treats missing retries as zero. In a real reporting system, make that decision part of the input contract.
 
-## Theory
+**Try it yourself.** Change the contract so missing retries raise an error but an explicit zero remains valid. Try this in a copy of the script so the next lab can import the original version. Update both checks and rerun your copy.
 
-Understanding python basics is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how python basics works in practice.
+**Recall check.** Why would `if not retries` be wrong for the revised contract? It takes the same branch for `None` and `0`, so it cannot reject missing data while accepting an explicit zero.
 
-
+When the checks pass, [continue to the batch-processing lab](02-control-flow.md#hands-on-lab-process-a-batch-without-losing-valid-rows).
 
 ## Chapter at a Glance
 

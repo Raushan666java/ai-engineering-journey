@@ -25,13 +25,6 @@ description: "Agent Observability: AI agents autonomously use tools to complete 
 
 AI agents autonomously use tools to complete tasks. LangGraph builds stateful, multi-step agent workflows. This module covers agent architectures, tool use, memory, and production deployment.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding agent observability is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how agent observability works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

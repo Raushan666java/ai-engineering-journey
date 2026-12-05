@@ -21,13 +21,6 @@ description: "Error handling and logging: FastAPI is the modern Python framework
 
 FastAPI is the modern Python framework for building AI APIs. Its async support, automatic documentation, and type safety make it ideal for serving ML models at scale. This module covers production-grade API development.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding Error handling and logging is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how Error handling and logging works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

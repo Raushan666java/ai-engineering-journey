@@ -26,13 +26,6 @@ description: "AWS Fundamentals — EC2, S3, IAM, and Networking: Containers and 
 
 Containers and cloud platforms are where AI models live in production. Docker packages your model, Kubernetes orchestrates it, and cloud platforms scale it. This module covers the full deployment stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding aws fundamentals is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how aws fundamentals works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

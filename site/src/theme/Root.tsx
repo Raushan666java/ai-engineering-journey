@@ -1,5 +1,23 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { isPythonLesson, pythonResumeKey } from '../data/study';
+
+function RememberPythonLesson() {
+  const { pathname } = useLocation();
+  const { siteConfig: { baseUrl } } = useDocusaurusContext();
+  useEffect(() => {
+    if (!pathname.startsWith(baseUrl)) return;
+    const lesson = pathname.slice(baseUrl.length - 1);
+    if (!isPythonLesson(lesson)) return;
+    try {
+      window.localStorage.setItem(pythonResumeKey, lesson);
+    } catch {
+      // Reading still works when browser storage is unavailable.
+    }
+  }, [pathname, baseUrl]);
+  return null;
+}
 
 function QAWidget() {
   const location = useLocation();
@@ -123,6 +141,7 @@ export default function Root({ children }: { children: React.ReactNode }): React
     <>
       <QAWidget />
       <SidebarAccordion />
+      <RememberPythonLesson />
       {children}
     </>
   );

@@ -25,13 +25,6 @@ description: "Frontier LLM APIs & Providers: The AI landscape evolves fast. New 
 
 The AI landscape evolves fast. New LLM providers, agent platforms, and developer toolkits emerge monthly. This module covers the platforms and tools shaping the future of AI engineering.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding frontier llm apis providers is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how frontier llm apis providers works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

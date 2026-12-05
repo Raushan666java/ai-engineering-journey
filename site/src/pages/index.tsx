@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import {courses} from '../data/courses';
 import {courseSizes, corpusSize} from '../data/chapter-counts';
 import {profile, proof} from '../data/profile';
+import {firstPythonLesson, isPythonLesson, pythonCourse, pythonResumeKey} from '../data/study';
 import styles from './index.module.css';
 
 const startHere = [
@@ -67,6 +68,16 @@ const featured = [
 ];
 
 function Hero() {
+  const [savedLesson, setSavedLesson] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    try {
+      const path = window.localStorage.getItem(pythonResumeKey);
+      if (path && isPythonLesson(path)) setSavedLesson(path);
+    } catch {
+      // The first lesson stays available when browser storage is unavailable.
+    }
+  }, []);
+
   return (
     <header className={styles.hero}>
       <div className={styles.heroInner}>
@@ -80,14 +91,14 @@ function Hero() {
           engineer. Written while learning the material, published as I go.
         </p>
         <div className={styles.heroActions}>
-          <Link className={styles.primaryCta} to="/ai-engineering-placement">
-            Start with week 1
+          <Link className={styles.primaryCta} to={savedLesson ?? firstPythonLesson}>
+            {savedLesson ? 'Continue Python' : 'Start learning Python'}
           </Link>
           <Link className={styles.secondaryCta} to="/courses">
             All {courses.length} courses
           </Link>
-          <Link className={styles.textCta} to="/about">
-            About me →
+          <Link className={styles.textCta} to={pythonCourse}>
+            Python course outline
           </Link>
         </div>
       </div>

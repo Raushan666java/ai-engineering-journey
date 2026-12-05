@@ -26,13 +26,6 @@ description: "Transformer Architecture — Encoder-Decoder, Positional Encoding,
 
 Natural language processing is how machines understand human text. Transformers revolutionized NLP and enabled modern LLMs. This module covers tokenization, attention, BERT, and the Hugging Face ecosystem.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding transformer architecture is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how transformer architecture works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

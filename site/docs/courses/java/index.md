@@ -185,3 +185,10 @@ The course is organized into thirteen parts, each building on the last:
 - [Spring Guides](https://spring.io/guides)
 - [Baeldung Tutorials](https://www.baeldung.com)
 - [Spring Academy](https://spring.academy)
+
+
+## Course practice checkpoint
+
+Given the values 4, 1, 4, 2, use a collection to keep unique values in insertion order.
+
+**Answer check.** A LinkedHashSet yields 4, 1, 2. A HashSet does not guarantee this order.

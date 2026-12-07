@@ -68,3 +68,10 @@ Attempt all review questions before moving to application problems. The challeng
 | $\mathbb{Q}$ | rational numbers | $\frac{a}{b}$ with $b \neq 0$ |
 | $\mathbb{R}$ | real numbers | |
 | $\binom{n}{k}$ | binomial coefficient | $\frac{n!}{k!(n-k)!}$ |
+
+
+## Course practice checkpoint
+
+For A = `{1, 2, 3}` and B = `{3, 4}`, calculate the union, intersection, and size of the Cartesian product.
+
+**Answer check.** The union is `{1, 2, 3, 4}`, the intersection is `{3}`, and the product has 3 × 2 = 6 ordered pairs.

@@ -22,3 +22,10 @@ Six phases of four weeks each, and the order is the whole plan. Linux and networ
 1. Look at the diagram for sixty seconds and say the shape out loud before you read anything.
 2. Read the course chapters, then come back and point at the part each chapter just explained.
 3. In the last week, cover the labels with a sheet of paper and redraw the shape from memory. If you cannot, that is the chapter to reread.
+
+
+## Course practice checkpoint
+
+An inference service works internally but clients cannot connect after a release. Trace the request path and decide what to check first.
+
+**Answer check.** Check name resolution, the load-balancer health state, network policy, and the service logs in order. Use evidence from each hop to narrow the fault.

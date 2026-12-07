@@ -326,3 +326,10 @@ All progress stored in your browser's localStorage — **zero servers, zero acco
 ---
 
 > **Next**: [01 — Python for AI →](01-python-programming/index.md)
+
+
+## Course practice checkpoint
+
+Sketch an API that accepts a job application and exposes its current status. Describe how you would test a duplicate submission.
+
+**Answer check.** Use a create endpoint and a status endpoint. Repeat the same request with its idempotency key and verify that only one application exists.

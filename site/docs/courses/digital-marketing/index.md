@@ -125,3 +125,10 @@ Marketing is not a substitute for having something worth buying. If the offer is
 weak, every chapter here will help you discover that faster, which is the
 service you are paying for. Discovering it in week two is cheap. Discovering it
 after six months of building is not.
+
+
+## Course practice checkpoint
+
+A campaign receives 400 impressions, 20 clicks, and 2 purchases. Compute click-through rate and click-to-purchase conversion.
+
+**Answer check.** Click-through rate is 5%. Click-to-purchase conversion is 10%, using clicks as the denominator.

@@ -53,3 +53,10 @@ The course follows a logical progression from foundational skills through advanc
 - *Terraform: Up & Running* by Yevgeniy Brikman
 - *Kubernetes in Action* by Marko Lukša
 - Official documentation: Docker, Kubernetes, Terraform, Ansible, Prometheus, OpenTelemetry
+
+
+## Course practice checkpoint
+
+Define a release pipeline for an API that must remain available when a new version fails a health check.
+
+**Answer check.** Build and test one artifact, deploy gradually, verify health, and halt or roll back if the rollout fails. Record which artifact was promoted.

@@ -22,3 +22,10 @@ The paper is not sixteen equal chapters. It is five domains, and each domain ans
 1. Look at the diagram for sixty seconds and say the shape out loud before you read anything.
 2. Read the course chapters, then come back and point at the part each chapter just explained.
 3. In the last week, cover the labels with a sheet of paper and redraw the shape from memory. If you cannot, that is the chapter to reread.
+
+
+## Course practice checkpoint
+
+A receiver measures signal power at −60 dBm and noise at −90 dBm in the same bandwidth. Calculate the signal-to-noise ratio.
+
+**Answer check.** Subtract the levels to obtain 30 dB, equivalent to a linear power ratio of 1,000.

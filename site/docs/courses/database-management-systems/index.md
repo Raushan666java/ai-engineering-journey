@@ -84,3 +84,10 @@ Start with Chapters 1–4 for foundational understanding, then progress accordin
 **Textbook Version:** 1.0  
 **Last Updated:** June 2026  
 **License:** Educational use — freely distributable with attribution
+
+
+## Course practice checkpoint
+
+Given Enrollment(student_id, course_id, student_name), explain how to avoid updating a student's name in several rows.
+
+**Answer check.** Place the name in Student(student_id, student_name), and keep Enrollment(student_id, course_id). The enrollment references Student through student_id.

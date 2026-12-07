@@ -36,3 +36,10 @@ description: "Exam Weightage: 25 Questions in IBPS SO Prelims Moderate (Class 8-
 4. **Accuracy over speed first** — Then build speed via mocks
 
 > Proceed to [Chapter 1 — Arithmetic Foundation](01-arithmetic-foundation.md)
+
+
+## Course practice checkpoint
+
+A price increases 20% and then falls 20%. Find the net change.
+
+**Answer check.** The multiplier is 1.20 × 0.80 = 0.96, so the net change is a 4% decrease.

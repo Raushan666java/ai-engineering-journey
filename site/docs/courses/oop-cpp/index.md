@@ -68,3 +68,10 @@ g++ -std=c++17 -Wall -Wextra -o program source.cpp
 - S. Meyers, *Effective Modern C++*
 - N. Josuttis, *The C++ Standard Library*, 2nd Edition
 - H. Sutter, *Exceptional C++*
+
+
+## Course practice checkpoint
+
+A class owns a file handle. Explain when the file should be closed if processing throws an exception.
+
+**Answer check.** Use RAII so the resource owner's destructor closes the handle during stack unwinding. Prefer an existing owning type where possible.

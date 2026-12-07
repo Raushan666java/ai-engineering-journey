@@ -267,3 +267,10 @@ MIT © AI Engineering Journey
 ---
 
 > **Next**: [Chapter 1: Introduction to AI Engineering →](01-introduction-to-ai-engineering.md)
+
+
+## Course practice checkpoint
+
+A retrieval-based assistant gives an incorrect answer although the correct passage exists in the corpus. Design the first two checks.
+
+**Answer check.** Check whether the passage appears in the retrieved results, then check whether it appears in the answer-generation context. This separates retrieval failures from later steps.

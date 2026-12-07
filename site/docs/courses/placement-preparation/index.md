@@ -30,3 +30,10 @@ This course bridges the gap between theoretical knowledge and placement success.
 ## Version
 
 **Version:** 1.0 — June 2026
+
+
+## Course practice checkpoint
+
+Run a 20-minute coding mock with a friend. Explain your approach before typing and trace an edge case at the end.
+
+**Answer check.** Ask the interviewer to score correctness, communication, and testing separately. Repeat the weakest part the next day.

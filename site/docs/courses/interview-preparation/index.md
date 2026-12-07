@@ -377,3 +377,10 @@ The suggested study plan allocates 8 weeks covering core CS, coding, system desi
 <summary>Click to reveal answer</summary>
 **Answer: C) 800 lines**
 </details>
+
+
+## Course practice checkpoint
+
+Explain a project failure in 90 seconds using situation, task, action, and result.
+
+**Answer check.** State your own contribution and a concrete result or lesson. Mention how you verified the fix.

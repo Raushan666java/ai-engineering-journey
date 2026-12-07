@@ -135,3 +135,10 @@ After completing this course you will be able to:
 ## How This Course Fits Your Placement Prep
 
 The course is deliberately built around the placement workflow used across this repository: AI-generated curricula for every subject, hint-only DSA practice, company-style mock interviews, aptitude drills, and a knowledge vault that grows as you study. Use it as the control layer on top of the 24-module placement course and the learning-how-to-learn course — every prompt in this course works with any syllabus you feed it.
+
+
+## Course practice checkpoint
+
+Ask an AI tutor for a hint to a problem you have already attempted. Rewrite the hint as a question you can answer from memory tomorrow.
+
+**Answer check.** The question should test the key idea without reproducing the answer. Check the hint against course material before saving it.

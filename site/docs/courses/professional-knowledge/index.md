@@ -38,3 +38,10 @@ Each recap chapter provides:
 - **5-question chapter quiz** with explanations
 
 > Start with [Module 1 — DBMS](01-dbms.md) (highest weightage)
+
+
+## Course practice checkpoint
+
+A service change needs sign-off before production. List the evidence you would present to the reviewer.
+
+**Answer check.** Include the scope, relevant test results, rollout impact, rollback trigger, and owner. Identify any open risk explicitly.

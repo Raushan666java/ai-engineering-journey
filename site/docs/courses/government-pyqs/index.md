@@ -889,3 +889,10 @@ Taking 20 mocks without analysis yields less improvement than 5 mocks with thoro
 ---
 
 *Last updated: July 2026*
+
+
+## Course practice checkpoint
+
+Solve a previous-year question without notes, then change one assumption and solve it again.
+
+**Answer check.** Your explanation should show why the original technique still works or identify exactly which step must change.

@@ -82,3 +82,10 @@ mindmap
 ---
 
 *Proceed to Chapter 1: Advanced Data Interpretation*
+
+
+## Course practice checkpoint
+
+A report shows revenue rising from 80 to 100 and costs rising from 60 to 85. Calculate the change in profit.
+
+**Answer check.** Profit falls from 20 to 15, a 25% decrease despite the increase in revenue.

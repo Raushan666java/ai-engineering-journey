@@ -27,3 +27,10 @@ This course bridges the gap between ML theory and production AI systems. It cove
 ## Version
 
 **Version:** 1.0 — June 2026
+
+
+## Course practice checkpoint
+
+Design a classifier that sorts support tickets into billing, technical, and other categories. Choose a metric for each class.
+
+**Answer check.** Report per-class precision and recall. Test on held-out tickets and inspect the confusion matrix so the common category cannot hide rare-category errors.

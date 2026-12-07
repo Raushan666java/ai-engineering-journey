@@ -86,3 +86,10 @@ Each chapter follows a consistent structure: learning objectives, theoretical ex
 ## Recommended Prerequisites
 
 Readers should have basic programming competence in at least one high-level language, familiarity with fundamental data structures and algorithms, and an understanding of the software development lifecycle as practised in introductory computing courses.
+
+
+## Course practice checkpoint
+
+Write acceptance criteria for resetting a password with an expiring link.
+
+**Answer check.** Cover a successful reset, expiry, reuse of an already-used link, and what users see when they submit an unknown account.

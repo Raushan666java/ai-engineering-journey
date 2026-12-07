@@ -273,3 +273,10 @@ After completing this course, you will have:
 ---
 
 **[Next: Chapter 1 — Your Learning OS](ch-01-your-learning-os.md)**
+
+
+## Course practice checkpoint
+
+Make a one-week practice log for one difficult skill. Record accuracy, error type, and the next drill.
+
+**Answer check.** Choose the next drill from a recurring error in the log. Repeat the original task at the end of the week to measure progress.

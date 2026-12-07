@@ -45,3 +45,10 @@ description: "Exam Weightage: 3-5 Qs in IBPS SO Mains PK, 8-10% in GATE CS Moder
 | 5 | I/O modes, interrupt handling, DMA controller, bus arbitration | 1 Q |
 
 > Proceed to [Chapter 1 — Number Systems & Boolean Algebra](01-number-systems.md)
+
+
+## Course practice checkpoint
+
+A processor has a 95% cache hit rate, a 1 ns hit time, and an additional 50 ns miss penalty. Calculate average memory access time.
+
+**Answer check.** The average is 3.5 ns because 1 + 0.05 × 50 = 3.5.

@@ -42,3 +42,10 @@ description: "Exam Weightage: 2-5 Qs in IBPS SO Mains PK + specific banking awar
 | Banking Awareness monthly PDFs | Current developments |
 
 > Proceed to [Chapter 1 — Core Banking Solutions & Payment Infrastructure](01-core-banking-solutions.md)
+
+
+## Course practice checkpoint
+
+A customer retries a transfer after their app times out. Explain how the server avoids posting the debit twice.
+
+**Answer check.** Reuse an idempotency key and store it with the transfer outcome. A retry returns the recorded result instead of creating another posting.

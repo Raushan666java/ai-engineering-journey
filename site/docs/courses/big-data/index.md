@@ -28,3 +28,10 @@ This course covers distributed data processing at scale. From Hadoop's HDFS and 
 ## Version
 
 **Version:** 1.0 — June 2026
+
+
+## Course practice checkpoint
+
+A batch job groups 1 million events by device ID, but one device produces half the events. Predict the effect on the workers.
+
+**Answer check.** The hot key can dominate one partition and make it finish last. For a sum or count, consider partial aggregation before the final merge.

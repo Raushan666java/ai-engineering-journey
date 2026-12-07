@@ -70,3 +70,10 @@ After completing this course you will be able to:
 - Debug runaway loops, reward hacking, and oscillation failures
 - Deploy loop-safe agents to production with observability and cost controls
 - Build a complete coding agent with durable execution and multi-step recovery
+
+
+## Course practice checkpoint
+
+Design a loop for classifying receipts. Define a starting batch, a quality signal, and a stop condition.
+
+**Answer check.** Use labeled examples and compare predictions against them. Stop when quality reaches the target or the iteration budget is spent.

@@ -108,3 +108,10 @@ Students are encouraged to consult the following supplementary resources:
 [Chapter 14: Timing Analysis](14-timing-analysis.md)
 
 [Chapter 15: Advanced Topics](15-advanced-topics.md)
+
+
+## Course practice checkpoint
+
+Write the truth table for an XOR gate and give a circuit use case.
+
+**Answer check.** Inputs 00, 01, 10, and 11 yield 0, 1, 1, and 0. XOR gives the sum bit of a half adder.

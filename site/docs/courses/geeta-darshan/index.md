@@ -396,3 +396,10 @@ b) भूल — ओशो के अनुसार माया कोई ज�
 - **स्वामी विवेकानंद — गीता पर व्याख्यान** — कर्म योग का दूसरा गहरा पाठ
 - **विनोबा भावे — गीताई** — मराठी और हिंदी में मार्मिक सार
 - **टी.एस. एलियट — द फोर क्वार्टेट्स** — गीता के २.४७ से प्रभावित अंग्रेज़ी कविता
+
+
+## Course practice checkpoint
+
+Choose one verse discussed in the course. Write one sentence about its immediate context and a separate sentence about a practical interpretation.
+
+**Answer check.** Name the verse and identify the speaker and situation. Make clear which ideas are in the translation and which are your interpretation.

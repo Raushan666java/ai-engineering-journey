@@ -75,3 +75,10 @@ Each chapter follows a consistent structure:
 | **PoC** | Proof of Concept |
 | **Zero-Day** | A vulnerability unknown to the software vendor |
 | **Payload** | The part of transmitted data that is the intended message/malicious action |
+
+
+## Course practice checkpoint
+
+Design a recovery exercise for a laptop that stores sensitive work files. List how you would verify the backup before depending on it.
+
+**Answer check.** Restore a sample to a clean device, verify its contents and permissions, and record whether the recovery time meets your target.

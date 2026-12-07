@@ -93,3 +93,10 @@ Each chapter is structured as follows:
 | → | Implies or transition depending on context |
 | ⇒ | Derives in one step (grammars) |
 | ⇒* | Derives in zero or more steps |
+
+
+## Course practice checkpoint
+
+Build a DFA that accepts binary strings with an even number of ones.
+
+**Answer check.** Use even and odd states, start and accept in even, toggle on 1, and stay in place on 0.

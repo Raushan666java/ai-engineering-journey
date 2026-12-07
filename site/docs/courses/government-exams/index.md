@@ -185,3 +185,10 @@ If you're short on time (IBPS SO deadline approaching):
 4. Revise **Banking Technology** separately — unique to bank exams
 
 > **Last updated:** July 2026. Syllabus/pattern reflects official IBPS CRP SPL-XVI notification. Always cross-check with [ibps.in](https://ibps.in).
+
+
+## Course practice checkpoint
+
+Take a 20-question timed set. Score 14 correct, 4 incorrect, and 2 skipped under a mock marking rule of +1 and −0.25.
+
+**Answer check.** The net score is 13. Label each missed question as a knowledge gap, reading error, or time-management issue.

@@ -53,3 +53,10 @@ description: "Mission: Learn to learn 3x-5x faster with an AI partnership model 
 - [Loop Engineering](/loop-engineering)
 
 > **Start**: [START HERE →](START_HERE.md)
+
+
+## Course practice checkpoint
+
+Study one concept for ten minutes, close the material, and answer a question about it tomorrow.
+
+**Answer check.** Record your answer before checking the source. Use the gap between your answer and the source to choose the next practice question.

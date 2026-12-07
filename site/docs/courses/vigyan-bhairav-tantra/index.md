@@ -942,3 +942,10 @@ results.forEach(t => console.log(`#${t.id}: ${t.name} — ${t.essence}`));
 ---
 
 *यह कोर्स ओशो के "द बुक ऑफ़ सीक्रेट्स" पर आधारित है — १९७२-७३ में बॉम्बे, भारत में दिए गए ११२ प्रवचनों का संकलन।*
+
+
+## Course practice checkpoint
+
+Choose one practice described in the course. Summarize its instructions and identify a term for which translations differ.
+
+**Answer check.** Name the passage and compare the translations. Explain which interpretation depends on the disputed term.

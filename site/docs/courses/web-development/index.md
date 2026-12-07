@@ -71,3 +71,10 @@ All examples presume a modern runtime environment:
 ## About the Author
 
 This textbook was authored collaboratively by subject-matter experts in frontend architecture, backend systems, web security, and performance engineering. It is released for academic and self-study use under the terms of the MIT license.
+
+
+## Course practice checkpoint
+
+Create a form with an email input and validation feedback. Test it with a keyboard and an invalid address.
+
+**Answer check.** The label should identify the input, focus should remain visible, and the error should explain how to correct the address.

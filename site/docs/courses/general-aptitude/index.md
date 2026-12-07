@@ -49,3 +49,10 @@ The course is structured for self-paced learning. Quantitative and logical reaso
 | Permutations | $P(n,r) = \frac{n!}{(n-r)!}$ |
 | Combinations | $C(n,r) = \frac{n!}{r!(n-r)!}$ |
 | Probability | $P(E) = \frac{\text{favorable}}{\text{total}}$ |
+
+
+## Course practice checkpoint
+
+A worker completes a task in 6 days and another in 12 days. How long will the task take if they work together at constant rates?
+
+**Answer check.** Their combined rate is 1/6 + 1/12 = 1/4 task per day, so they need 4 days.

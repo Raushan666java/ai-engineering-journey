@@ -68,3 +68,10 @@ After completing this course, you will be able to:
 - सरकारी परीक्षाओं (IBPS, SSC, UPSC, Railway) में हिंदी खंड को हल कर सकेंगे
 
 > **लक्षित परीक्षाएँ (Target Exams):** IBPS PO/SO, SSC CGL/CHSL, UPSC Prelims, Railway NTPC, State PCS, CTET, UGC NET
+
+
+## Course practice checkpoint
+
+Explain the difference between the verbs in “मैंने पत्र लिखा” and “मैं पत्र लिखता हूँ”.
+
+**Answer check.** The first describes a completed past action. The second describes a habitual action in the present.

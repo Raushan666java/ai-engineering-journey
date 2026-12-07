@@ -35,3 +35,10 @@ description: "Exam Weightage: 25 Questions in IBPS SO Prelims, 25 Qs in SBI/SO, 
 4. **Mock test analysis** — Review every incorrect answer
 
 > Proceed to [Chapter 1 — Reading Comprehension](01-reading-comprehension.md)
+
+
+## Course practice checkpoint
+
+Rewrite “The list of changes are ready” and explain the correction.
+
+**Answer check.** Use “The list of changes is ready.” The subject is the singular noun “list.”

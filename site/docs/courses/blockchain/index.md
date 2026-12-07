@@ -45,3 +45,10 @@ Chapters 1–3 establish the foundational pillars: the blockchain data structure
 - **Textbook:** Andreas Antonopoulos, *Mastering Bitcoin* and *Mastering Ethereum*
 - **Online:** MIT 15.S12 (Blockchain and Money), Princeton Bitcoin and Cryptocurrency Technologies
 - **Tools:** Solidity compiler, Remix IDE, Hardhat, MetaMask, Etherscan
+
+
+## Course practice checkpoint
+
+Three records form a chain, and each record stores the previous record's hash. Explain what changes when you edit record two.
+
+**Answer check.** Record two's hash changes, so record three's stored link no longer matches. A hash chain alone does not determine which valid chain participants accept.

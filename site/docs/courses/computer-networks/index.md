@@ -75,3 +75,10 @@ Upon completion, students will be able to:
 ---
 
 *Last updated: June 2026*
+
+
+## Course practice checkpoint
+
+Decide whether 192.168.1.62 and 192.168.1.65 belong to the same /26 subnet.
+
+**Answer check.** No. The first belongs to 192.168.1.0/26 and the second to 192.168.1.64/26.

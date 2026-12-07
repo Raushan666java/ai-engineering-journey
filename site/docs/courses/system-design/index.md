@@ -91,3 +91,10 @@ Readers with strong distributed systems background may study Parts III and IV co
 - **Google SRE Books** — production engineering and operations best practices
 - **The System Design Primer** (github.com/donnemartin/system-design-primer) — community resource for interview preparation
 - **Awesome Scalability** (github.com/binhnguyennus/awesome-scalability) — curated list of scalable architecture patterns
+
+
+## Course practice checkpoint
+
+Design a URL shortener for reads that greatly outnumber writes. Explain the request path and one failure case.
+
+**Answer check.** A redirect lookup can use a cache in front of durable storage. Describe how cache misses and unavailable storage affect the response.

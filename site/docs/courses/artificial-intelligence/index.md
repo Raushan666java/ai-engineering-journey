@@ -45,3 +45,10 @@ The course follows the classic arc from symbolic to statistical AI. Chapters 1�
 - **Textbook:** Ian Goodfellow, Yoshua Bengio, Aaron Courville, *Deep Learning*
 - **Online:** Stanford CS221 (Artificial Intelligence), CS229 (Machine Learning), CS231n (Convolutional Neural Networks)
 - **Tools:** Python, NumPy, scikit-learn, PyTorch or TensorFlow
+
+
+## Course practice checkpoint
+
+Trace breadth-first search on edges A–B, A–C, B–D, C–D. Visit neighbors alphabetically.
+
+**Answer check.** The order is A, B, C, D. Mark a node when it is queued so D enters the queue once.

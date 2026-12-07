@@ -179,3 +179,10 @@ Every contribution deepens your own understanding. Teaching is the final stage o
 ---
 
 > **Start with [Chapter 1: How Your Brain Learns](ch-01-how-your-brain-learns.md) →**
+
+
+## Course practice checkpoint
+
+Explain spaced recall and design three sessions to study one concept.
+
+**Answer check.** Each session begins with an answer from memory and ends with correction. Spread the sessions across different days.

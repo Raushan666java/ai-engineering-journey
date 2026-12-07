@@ -88,3 +88,10 @@ source .venv/bin/activate  # or .venv\Scripts\activate on Windows
 | Application Problems | 30% |
 | Challenge Problems | 30% |
 | Final Project | 30% |
+
+
+## Course practice checkpoint
+
+Count word occurrences in a list containing 'api', 'sql', and 'api'. Return the counts in a dictionary.
+
+**Answer check.** The expected result maps api to 2 and sql to 1. Verify that an empty list returns an empty dictionary.

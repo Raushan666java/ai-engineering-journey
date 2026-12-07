@@ -61,3 +61,10 @@ mindmap
 5. Run the **TypeScript code** in a Node.js environment to see marketing calculations in action
 
 > **Total: 4 chapters** covering the complete Marketing Aptitude syllabus.
+
+
+## Course practice checkpoint
+
+Two customer groups want the same service for different reasons. Write one value proposition for each group.
+
+**Answer check.** Each proposition should name a distinct need and a credible benefit. Identify the evidence you would use to test each one.

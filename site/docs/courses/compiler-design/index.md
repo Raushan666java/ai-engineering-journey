@@ -38,3 +38,10 @@ The text adopts the classical analysis-synthesis model of compilation, where the
 ## How to Use This Textbook
 
 Each chapter is self-contained with respect to its core topic but builds on terminology established in prior chapters. The first seven chapters form the front-end sequence and should be studied in order. Chapters 8 through 14 form the back-end sequence and may be studied selectively. Chapter 15 surveys advanced topics that integrate concepts from the entire pipeline. Exercises at each chapter's end are divided into review questions (factual recall), application problems (applying algorithms to concrete instances), and challenge problems (synthesis and extension).
+
+
+## Course practice checkpoint
+
+Tokenize the expression a + b * c and sketch its abstract syntax tree.
+
+**Answer check.** The root is addition. Its right child is multiplication with operands b and c, because multiplication binds more tightly.

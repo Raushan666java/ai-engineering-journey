@@ -85,3 +85,10 @@ Code examples use modern C++ (C++17) with the Standard Template Library. Complex
 | \( T(n) = 2T(n/2) + O(1) \) | \( \Theta(n) \) | Tree traversal |
 | \( T(n) = 2T(n/2) + O(n \log n) \) | \( \Theta(n \log^2 n) \) | Closest pair (naive) |
 | \( T(n) = aT(n/b) + O(n^d) \) | Master theorem | General divide-and-conquer |
+
+
+## Course practice checkpoint
+
+Find the first occurrence of 4 in the sorted array 1, 4, 4, 4, 9 using binary search.
+
+**Answer check.** The answer is index 1. Save a matching midpoint and keep searching its left half. Time is logarithmic.

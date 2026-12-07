@@ -36,3 +36,10 @@ description: "Exam Weightage: 25 Questions in IBPS SO Prelims, critical time-man
 4. **Speed** — Set time limits per question type
 
 > Proceed to [Chapter 1 — Puzzles: Floor/Box/Scheduling](01-puzzles.md)
+
+
+## Course practice checkpoint
+
+All compilers are programs. Some programs are interpreters. Must some compilers be interpreters?
+
+**Answer check.** No. The two subsets may be disjoint inside the set of programs. Draw an example with separate subsets.

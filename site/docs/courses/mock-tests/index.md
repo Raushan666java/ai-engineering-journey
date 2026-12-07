@@ -626,3 +626,10 @@ D) Previous Year Cutoff × 1.50
 ---
 
 *Last Updated: January 2026 | Next Review: June 2026*
+
+
+## Course practice checkpoint
+
+Complete a timed set and record when you first get stuck on a question. Decide when to skip and return.
+
+**Answer check.** Use the result to define a time budget per section. Retake comparable questions with the new budget and compare net score.

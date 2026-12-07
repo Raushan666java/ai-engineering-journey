@@ -92,3 +92,10 @@ mindmap
 ---
 
 > Proceed to [Chapter 1 — Indian Polity & Constitution](01-indian-polity.md)
+
+
+## Course practice checkpoint
+
+Choose one news claim and record the original source, event date, and publication date.
+
+**Answer check.** Find a primary source and explain whether it confirms the claim as written. Keep the event and publication dates separate.

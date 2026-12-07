@@ -99,3 +99,10 @@ Code blocks like this indicate terminal commands or C source code
 ---
 
 *Last updated: June 2026*
+
+
+## Course practice checkpoint
+
+A process references pages 1, 2, 1, 3, 2 with two empty frames and LRU replacement. Count page faults.
+
+**Answer check.** There are four faults. The third reference hits, then page 3 evicts 2 and the final reference to 2 faults.

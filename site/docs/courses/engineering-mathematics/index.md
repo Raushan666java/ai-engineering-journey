@@ -57,3 +57,10 @@ The progression follows the typical 4-semester engineering math sequence: Calcul
 | $\mathcal{F}$ | Fourier transform | Ch 8 |
 | $\mathbb{E}$ | expectation | Ch 6 |
 | $\mathbf{1}_A$ | indicator function | Ch 6 |
+
+
+## Course practice checkpoint
+
+Differentiate x³ − 4x and find the slope at x = 2.
+
+**Answer check.** The derivative is 3x² − 4, so the slope at 2 is 8.

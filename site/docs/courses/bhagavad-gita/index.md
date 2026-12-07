@@ -289,3 +289,9 @@ The Gita is often called a book of 700 verses. This course treats it as what it 
 - **Swami Sivananda — Bhagavad Gita translation and commentary** — public-domain reference used to verify meaning
 - **Swami Vivekananda — Lectures on the Gita** — a second deep reading of Karma Yoga
 - **T. S. Eliot — The Four Quartets** — the Gita's 2.47 echoing through English poetry
+
+## Course practice checkpoint
+
+Read verses 2.47 and 2.48 in your chosen translation. Summarize the instruction about action and explain how equanimity relates to it.
+
+**Answer check.** Cite both verses and distinguish doing the work from becoming attached to its results. Flag any distinction that comes from the translation.

@@ -493,3 +493,10 @@ A: Plateaus are normal. Change your practice method: switch from topic drills to
 ---
 
 **Ready? Begin with [Chapter 1: Quant Arithmetic Drills →](01-quant-arithmetic-drills.md)**
+
+
+## Course practice checkpoint
+
+Solve five percentage-change questions with a timer, then repeat after studying your slowest question type.
+
+**Answer check.** Compare correct answers per minute across sets of similar difficulty. Track accuracy so faster guessing does not look like progress.

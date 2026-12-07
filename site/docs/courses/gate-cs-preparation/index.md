@@ -52,3 +52,10 @@ This course covers the complete GATE Computer Science syllabus — General Aptit
 ## Version
 
 **Version:** 2.0 — July 2026 — Added 10 years of solved GATE CS PYQ papers (2016–2025)
+
+
+## Course practice checkpoint
+
+Turnaround times for three processes are 8, 11, and 7 ms. Their CPU bursts are 5, 4, and 3 ms. Find mean waiting time assuming no I/O.
+
+**Answer check.** Waiting times are 3, 7, and 4 ms. The mean is 14/3 ms.

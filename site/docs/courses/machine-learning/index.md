@@ -46,3 +46,10 @@ Chapters 1–3 establish the supervised learning paradigm through regression and
 - *The Elements of Statistical Learning* by Hastie, Tibshirani & Friedman
 - Scikit-learn documentation and tutorials
 - Kaggle competitions for applied practice
+
+
+## Course practice checkpoint
+
+A classifier has 90 correct predictions among 100 examples, all by predicting the majority class. Explain why the accuracy is misleading.
+
+**Answer check.** The model never detects the minority class. Report class-wise precision and recall and compare with the majority-class baseline.

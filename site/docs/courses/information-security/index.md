@@ -45,3 +45,10 @@ description: "Exam Weightage: 4-6 Qs in IBPS SO Mains PK Focus Areas: Cryptograp
 | 5 | PCI DSS, 3D Secure, Tokenization, RBI guidelines, UPI security | 1 Q |
 
 > Proceed to [Chapter 1 — Cryptography Fundamentals](01-cryptography-fundamentals.md)
+
+
+## Course practice checkpoint
+
+A team is migrating a shared folder. List which records are needed to verify that access after migration matches the approved policy.
+
+**Answer check.** Compare approved owner and group mappings against effective access in the destination. Test one permitted and one denied access case.

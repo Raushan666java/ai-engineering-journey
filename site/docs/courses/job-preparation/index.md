@@ -970,3 +970,10 @@ The Indian IT job market in 2026 offers unprecedented opportunities across both 
 | GRE | MS abroad | Flexible | 3-6 |
 | TOEFL/IELTS | English proficiency | Flexible | 1-3 |
 | GMAT | MBA abroad | Flexible | 4-8 |
+
+
+## Course practice checkpoint
+
+Rewrite “Worked on APIs” as a résumé bullet for a report endpoint you implemented.
+
+**Answer check.** Name what you built, who used it, and an outcome you can verify. Use measured numbers only if you have the evidence.

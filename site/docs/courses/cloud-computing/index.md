@@ -72,3 +72,10 @@ Each chapter is structured to progress from theoretical foundations to practical
 ## Cloud Provider Access
 
 Students require an AWS account (free tier eligible), an Azure subscription (student subscription available), and a GCP account (free tier with \$300 credit). All three platforms offer substantial free tiers sufficient to complete the exercises in this course.
+
+
+## Course practice checkpoint
+
+An application must stay available if one availability zone fails. Sketch a deployment for a web tier and its database.
+
+**Answer check.** Place healthy application instances in at least two zones behind a load balancer. Plan database failover and verify that clients can reconnect.

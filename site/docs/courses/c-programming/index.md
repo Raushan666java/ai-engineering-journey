@@ -86,3 +86,10 @@ clang -std=c11 -Wall -Wextra -o program source.c
 3. Complete all review questions and application problems.
 4. Attempt the challenge problem — these are designed to stretch understanding.
 5. Use the chapter links in the table above to navigate.
+
+
+## Course practice checkpoint
+
+Write a function that sums the first n integers in an array. Test lengths zero, one, and three.
+
+**Answer check.** For input 2, 4, 6, expect 0, 2, and 12 at those lengths. Pass the length explicitly and never read at index n.

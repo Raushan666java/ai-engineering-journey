@@ -76,3 +76,10 @@ mindmap
 ---
 
 *Start with Chapter 1 — RBI & Monetary Policy*
+
+
+## Course practice checkpoint
+
+A borrower takes ₹10,000 at 8% annual simple interest for six months. Calculate the interest.
+
+**Answer check.** The interest is ₹400 because 10,000 × 0.08 × 0.5 = 400.

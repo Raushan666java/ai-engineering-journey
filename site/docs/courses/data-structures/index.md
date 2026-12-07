@@ -66,3 +66,10 @@ Upon completion, students will be able to:
 - Cormen, Leiserson, Rivest, Stein. *Introduction to Algorithms*, 4th ed. MIT Press.
 - Sedgewick, Wayne. *Algorithms*, 4th ed. Addison-Wesley.
 - Weiss. *Data Structures and Algorithm Analysis in C++*, 4th ed. Pearson.
+
+
+## Course practice checkpoint
+
+Starting with an empty queue, enqueue A, enqueue B, dequeue, and enqueue C. State the removed item and final order.
+
+**Answer check.** A is removed. From front to back the queue contains B, C.

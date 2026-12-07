@@ -814,3 +814,10 @@ flowchart LR
 ---
 
 > **Next step:** Start with Phase 0 — [Backend Gap-Fill](01-phase0-backend-hardening.md) to solidify your async and Redis patterns before touching Python.
+
+
+## Course practice checkpoint
+
+A support agent must check an order before proposing a refund. Draw the state transitions and mark where a human must approve the refund.
+
+**Answer check.** The lookup updates state first. A proposal reaches a separate approval step, and a rejected or missing approval ends without a refund.

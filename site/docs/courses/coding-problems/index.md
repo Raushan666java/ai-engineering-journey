@@ -560,3 +560,10 @@ function bfsTemplate(root: TreeNode | null): void {
 ---
 
 *Happy coding! 🚀*
+
+
+## Course practice checkpoint
+
+Find two zero-based indices in 3, 8, 4, 1 whose values sum to 9. Then explain how to solve larger inputs.
+
+**Answer check.** Indices 1 and 3 are one valid answer. A hash map can test each value's complement in average linear time overall.

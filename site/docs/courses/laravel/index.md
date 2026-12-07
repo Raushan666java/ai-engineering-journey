@@ -163,3 +163,9 @@ The course is organized into ten parts, each building on the last.
 - [Laravel AI SDK GitHub](https://github.com/laravel/ai)
 - [Laravel MCP GitHub](https://github.com/laravel/mcp)
 - [Laravel Boost GitHub](https://github.com/laravel/boost)
+
+## Course practice checkpoint
+
+Design a test for a user viewing their orders. Include an order owned by another user.
+
+**Answer check.** Assert that the owner can access their own order and that the other user's order is unavailable. Exercise the route and authorization policy together.

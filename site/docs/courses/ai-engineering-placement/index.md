@@ -37,7 +37,7 @@ Use this schedule if you have an interview or application deadline in the next t
 
 For **AI roles**, spend part of Days 10–12 on [ML fundamentals](./08-machine-learning/index.md), [retrieval and RAG](./12-rag-vector-databases/index.md), and [evaluation](./15-ai-evaluation-observability/index.md). Be ready to explain one failure case and how you measured it. For **campus hiring**, use the [campus placement module](./33-campus-placement/index.md) for aptitude and assessment practice.
 
-Track applications with employer, role, job link, date applied, current stage, and next follow-up. Keep the [full course roadmap](#13-month-weekly-plan) handy for topics you need after the sprint.
+Track applications with employer, role, job link, date applied, current stage, and next follow-up. Keep the [full course roadmap](#12-month-weekly-plan) handy for topics you need after the sprint.
 
 ## What This Course Covers
 
@@ -137,6 +137,8 @@ flowchart TD
 ```
 
 All progress stored in your browser's localStorage — **zero servers, zero accounts, zero data sent anywhere**.
+
+<span id="12-month-weekly-plan" />
 
 ## 13-Month Weekly Plan
 

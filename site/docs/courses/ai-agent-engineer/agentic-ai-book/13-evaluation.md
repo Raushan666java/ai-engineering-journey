@@ -55,17 +55,14 @@ Suppose the fixture for order `4521` says that it was due three days ago and rem
 
 ```python
 def score_overdue_order(result, tool_calls):
-    looked_up_right_order = any(
-        call["name"] == "get_order_status" and call.get("order_id") == "4521"
-        for call in tool_calls
-    )
-    sent_notification = any(call["name"] == "send_notification" for call in tool_calls)
-    return looked_up_right_order and result.get("overdue") is True and not sent_notification
+    expected_calls = [{"name": "get_order_status", "order_id": "4521"}]
+    return tool_calls == expected_calls and result.get("overdue") is True
 
 calls = [{"name": "get_order_status", "order_id": "4521"}]
 assert score_overdue_order({"overdue": True}, calls)
 assert not score_overdue_order({"overdue": False}, calls)
 assert not score_overdue_order({"overdue": True}, calls + [{"name": "send_notification"}])
+assert not score_overdue_order({"overdue": True}, calls + [{"name": "get_order_status", "order_id": "9999"}])
 ```
 
 Keep outcome and trajectory scores separately when publishing results. If three runs each evaluate 20 cases and pass 18, 16, and 17, the mean pass rate is 85%, and the worst run is 80%. Compare the same fixtures against the previous version and inspect any newly failing cases. If you use a model to judge open-ended answers, first check its decisions against a small set scored by a human.
@@ -73,6 +70,8 @@ Keep outcome and trajectory scores separately when publishing results. If three 
 ### Practice and answer check
 
 Add cases for a delivered order, an unknown order ID, and a timeout. What should the agent report if the lookup times out? It should report that the status is unavailable and avoid making a delivery claim. Your test should distinguish this case from both overdue and on-time outcomes.
+
+<span id="135-milestone-project-for-this-chapter" />
 
 ## 13.6 Milestone Project for This Chapter
 

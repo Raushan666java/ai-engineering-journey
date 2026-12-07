@@ -37,13 +37,17 @@ def logged_tool_executor(name, input_data, trace_id):
         status = "success"
         return result
     finally:
-        emit_tool_metric(
-            trace_id=trace_id,
-            tool=name,
-            status=status,
-            error_type=error_type,
-            latency_ms=round((perf_counter() - start) * 1000, 1),
-        )
+        try:
+            emit_tool_metric(
+                trace_id=trace_id,
+                tool=name,
+                status=status,
+                error_type=error_type,
+                latency_ms=round((perf_counter() - start) * 1000, 1),
+            )
+        except Exception:
+            # Losing a metric must not change the tool's result or error.
+            pass
 ```
 
 ## 11.3 Tools for This

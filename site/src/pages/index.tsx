@@ -80,8 +80,8 @@ function Hero() {
           engineer. Written while learning the material, published as I go.
         </p>
         <div className={styles.heroActions}>
-          <Link className={styles.primaryCta} to="/ai-engineering-placement">
-            Start with week 1
+          <Link className={styles.primaryCta} to="/ai-engineering-placement#15-day-placement-sprint">
+            Start 15-day placement prep
           </Link>
           <Link className={styles.secondaryCta} to="/courses">
             All {courses.length} courses

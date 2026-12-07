@@ -15,6 +15,30 @@ description: "34 modules from core CS to production LLM systems: Python, SQL, ML
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB.svg)](https://python.org)
 
+## 15-Day Placement Sprint
+
+Use this schedule if you have an interview or application deadline in the next two weeks. It assumes four hours a day and prioritizes junior software and backend interviews. Use your strongest interview language for coding. For AI roles, use the same foundations and add the AI topics listed below.
+
+**Start applying on Day 1.** Each day, spend 90 minutes coding, 60 minutes on SQL or CS fundamentals, 45 minutes on a project or mock interview, and 45 minutes on applications and follow-ups. Adjust the balance once you know the employer's interview format.
+
+| Days | Study | Finish before moving on |
+| --- | --- | --- |
+| 1–3 | [DSA fundamentals](./03-data-structures-algorithms/index.md), [Python](./01-python-programming/index.md) as needed, and [SQL](./02-sql-and-databases/index.md). Practice arrays, strings, hash maps, complexity, joins, and aggregation. | Do the diagnostic below, draft a one-page résumé, and submit your first applications. |
+| 4–6 | Two pointers, sliding windows, binary search, stacks, queues, CTEs, and window functions. Review [core CS](./00-core-computer-science/index.md) and aptitude for roles that test it. | Complete two timed practice sets. Record each mistake and solve the missed questions again without notes. |
+| 7–9 | Trees, BFS/DFS, basic dynamic programming, HTTP, REST, and [backend development](./05-fastapi-backend/index.md). | Make one project runnable from its README. Test the main path and at least one failure case. |
+| 10–12 | [System design](./07-system-design/index.md), indexes, caching, and [interview practice](./21-interview-preparation/index.md). | Record a five-minute project walkthrough, write four stories using situation, task, action, and result, and complete two mock interviews. |
+| 13–15 | Revisit weak topics and practice the format listed in your active applications. | Complete two end-to-end mocks, tailor your résumé for your strongest openings, and follow up on warm leads. |
+
+**Day 1 diagnostic · 45 minutes**
+
+1. **Coding · 25 minutes.** Given integers and a target, return the indices of two distinct elements whose sum equals the target, or an empty list if no pair exists. Explain time and space complexity. Test duplicates and a missing pair.
+2. **SQL · 15 minutes.** Given `employees(id, department_id, salary)` and `departments(id, name)`, return each department's name, employee count, and average salary. Include departments with no employees.
+3. **Project · 5 minutes.** Explain the problem your project solves, your contribution, one trade-off, and what you would improve.
+
+For **AI roles**, spend part of Days 10–12 on [ML fundamentals](./08-machine-learning/index.md), [retrieval and RAG](./12-rag-vector-databases/index.md), and [evaluation](./15-ai-evaluation-observability/index.md). Be ready to explain one failure case and how you measured it. For **campus hiring**, use the [campus placement module](./33-campus-placement/index.md) for aptitude and assessment practice.
+
+Track applications with employer, role, job link, date applied, current stage, and next follow-up. Keep the [full course roadmap](#13-month-weekly-plan) handy for topics you need after the sprint.
+
 ## What This Course Covers
 
 This is a **single, unified placement course** for software developers targeting **Backend + AI Engineer** roles at product companies, startups, and MNCs. Unlike scattered tutorials, this course provides a complete end-to-end path with:
@@ -114,7 +138,7 @@ flowchart TD
 
 All progress stored in your browser's localStorage — **zero servers, zero accounts, zero data sent anywhere**.
 
-## 12-Month Weekly Plan
+## 13-Month Weekly Plan
 
 ### Month 1-2: Foundations (Python + SQL + DSA + Git)
 

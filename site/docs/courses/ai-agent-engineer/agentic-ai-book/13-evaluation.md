@@ -42,14 +42,39 @@ def llm_judge(output, criteria):
         messages=[{"role": "user", "content":
             f"Output: {output}\n\nCriteria: {criteria}\n\nDoes the output satisfy the criteria? Answer YES or NO only."}]
     )
-    return "YES" in judge_response.content[0].text
+    return judge_response.content[0].text.strip().upper() == "YES"
 ```
 
 ## 13.4 Run the Test Set on Every Meaningful Change
 
 Any time you change the system prompt, a tool description, or swap frameworks, rerun the full test set and compare pass rates before/after. This is the agentic equivalent of a unit test suite — treat it with the same seriousness, even though the underlying checks are fuzzier than traditional assertions.
 
-## 13.5 Milestone Project for This Chapter
+## 13.5 Worked Example: Score an Order Lookup
+
+Suppose the fixture for order `4521` says that it was due three days ago and remains undelivered. The test checks the structured result, the order ID passed to the lookup, and whether the run caused an unexpected side effect. A sentence such as “this is not overdue” would pass a keyword test but fail the structured result check.
+
+```python
+def score_overdue_order(result, tool_calls):
+    looked_up_right_order = any(
+        call["name"] == "get_order_status" and call.get("order_id") == "4521"
+        for call in tool_calls
+    )
+    sent_notification = any(call["name"] == "send_notification" for call in tool_calls)
+    return looked_up_right_order and result.get("overdue") is True and not sent_notification
+
+calls = [{"name": "get_order_status", "order_id": "4521"}]
+assert score_overdue_order({"overdue": True}, calls)
+assert not score_overdue_order({"overdue": False}, calls)
+assert not score_overdue_order({"overdue": True}, calls + [{"name": "send_notification"}])
+```
+
+Keep outcome and trajectory scores separately when publishing results. If three runs each evaluate 20 cases and pass 18, 16, and 17, the mean pass rate is 85%, and the worst run is 80%. Compare the same fixtures against the previous version and inspect any newly failing cases. If you use a model to judge open-ended answers, first check its decisions against a small set scored by a human.
+
+### Practice and answer check
+
+Add cases for a delivered order, an unknown order ID, and a timeout. What should the agent report if the lookup times out? It should report that the status is unavailable and avoid making a delivery claim. Your test should distinguish this case from both overdue and on-time outcomes.
+
+## 13.6 Milestone Project for This Chapter
 
 Write a 15-20 case test set for your ApexERP support agent (mix of billing, technical, sales queries), with trajectory checks (right tools called) and an LLM-judge outcome check. Run it, note the pass rate, then deliberately worsen one tool description and rerun — confirm the test set catches the regression.
 

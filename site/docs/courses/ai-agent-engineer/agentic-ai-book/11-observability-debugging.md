@@ -10,41 +10,40 @@ description: "A traditional bug: you can step through deterministic code and kno
 
 A traditional bug: you can step through deterministic code and know exactly why line 47 produced the wrong output. An agent bug: the model made a *reasoning decision* that led to a wrong tool call — the "why" lives inside a non-deterministic model's output, not in code you wrote. You can't set a breakpoint inside an LLM's reasoning.
 
-The fix isn't debugging harder — it's **logging everything so you can reconstruct what happened after the fact.**
+Use an execution trace to reconstruct the model calls, tool calls, and state changes your application can observe. Record the minimum data needed to diagnose failures.
 
 ## 11.2 What to Log, At Minimum
 
 For every agent run, persist:
-- The full input (user query, initial state)
-- Every LLM call: exact prompt sent, exact response received, token counts, latency
-- Every tool call: tool name, arguments, result, success/failure, latency
-- The final output
+- The request type and schema version
+- For each model call: model, prompt version, token counts, latency, and outcome
+- For each tool call: tool name, outcome, latency, and a sanitized error category
+- The final outcome and total elapsed time
 - A run ID / trace ID tying it all together
 
 ```python
-import json, time, uuid
+from time import perf_counter
 
 def logged_tool_executor(name, input_data, trace_id):
-    start = time.time()
+    start = perf_counter()
+    status = "error"
+    error_type = None
     try:
         result = execute_tool(name, input_data)
+    except Exception as exc:
+        error_type = type(exc).__name__
+        raise
+    else:
         status = "success"
-    except Exception as e:
-        result = {"error": str(e)}
-        status = "error"
-
-    log_entry = {
-        "trace_id": trace_id,
-        "type": "tool_call",
-        "tool": name,
-        "input": input_data,
-        "output": result,
-        "status": status,
-        "latency_ms": (time.time() - start) * 1000,
-        "timestamp": time.time()
-    }
-    persist_log(log_entry)  # write to Postgres, or even just a JSONL file initially
-    return result
+        return result
+    finally:
+        emit_tool_metric(
+            trace_id=trace_id,
+            tool=name,
+            status=status,
+            error_type=error_type,
+            latency_ms=round((perf_counter() - start) * 1000, 1),
+        )
 ```
 
 ## 11.3 Tools for This
@@ -54,7 +53,11 @@ def logged_tool_executor(name, input_data, trace_id):
 
 ## 11.4 The Debugging Workflow in Practice
 
-When an agent produces a wrong result: pull the full trace by `trace_id`, read through the sequence of LLM reasoning + tool calls in order, and find the exact turn where it went wrong — usually one of: (a) a bad tool description caused a wrong tool choice, (b) a tool returned malformed/misleading data the model reasonably-but-wrongly trusted, or (c) the system prompt didn't cover this edge case. The fix is almost always a prompt or tool-description change, not a "logic bug" in the traditional sense.
+Find the trace by `trace_id` and identify the first step where the observed outcome differs from the expected one. A wrong tool choice suggests reviewing tool definitions. A correct tool call followed by a timeout points toward the dependency or timeout policy. A valid tool response followed by a wrong answer calls for checking how the application presents the response to the model.
+
+### Practice: Diagnose a slow answer
+
+A support request takes 2.1 seconds. The trace records 320 ms for the model's first call, 1,500 ms for a failed order lookup, and 280 ms for the final model call. Which step would you investigate first? The lookup accounts for about 71% of the elapsed time. Check whether it reached its timeout and reproduce the dependency failure with a test double. Verify that the application returns a useful fallback in that case. In the example above, `emit_tool_metric` represents a best-effort telemetry sink that must avoid masking the original error if logging fails.
 
 ---
 

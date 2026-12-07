@@ -35,6 +35,8 @@ Use this schedule if you have an interview or application deadline in the next t
 2. **SQL · 15 minutes.** Given `employees(id, department_id, salary)` and `departments(id, name)`, return each department's name, employee count, and average salary. Include departments with no employees.
 3. **Project · 5 minutes.** Explain the problem your project solves, your contribution, one trade-off, and what you would improve.
 
+After attempting the diagnostic, compare your solutions with the [worked coding example](./03-data-structures-algorithms/06-hash-maps-and-sets.md#worked-interview-lab-find-a-pair-that-sums-to-a-target) and the [worked SQL example](./02-sql-and-databases/03-joins.md#worked-interview-lab-count-employees-in-every-department).
+
 For **AI roles**, spend part of Days 10–12 on [ML fundamentals](./08-machine-learning/index.md), [retrieval and RAG](./12-rag-vector-databases/index.md), and [evaluation](./15-ai-evaluation-observability/index.md). Be ready to explain one failure case and how you measured it. For **campus hiring**, use the [campus placement module](./33-campus-placement/index.md) for aptitude and assessment practice.
 
 Track applications with employer, role, job link, date applied, current stage, and next follow-up. Keep the [full course roadmap](#13-month-weekly-plan) handy for topics you need after the sprint.

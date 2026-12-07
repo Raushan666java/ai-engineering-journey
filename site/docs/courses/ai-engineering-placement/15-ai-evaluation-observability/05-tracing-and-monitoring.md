@@ -24,13 +24,6 @@ description: "Tracing & Monitoring: You cannot improve what you cannot measure. 
 
 You cannot improve what you cannot measure. Evaluation metrics, LLM-as-judge, and observability tools help you monitor and improve AI systems in production. This module covers the full evaluation stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding tracing and monitoring is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how tracing and monitoring works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

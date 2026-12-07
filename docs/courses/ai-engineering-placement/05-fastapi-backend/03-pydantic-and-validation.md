@@ -21,13 +21,6 @@ description: "Pydantic and Validation — Data Modeling and Schema Management: F
 
 FastAPI is the modern Python framework for building AI APIs. Its async support, automatic documentation, and type safety make it ideal for serving ML models at scale. This module covers production-grade API development.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding pydantic and validation is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how pydantic and validation works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

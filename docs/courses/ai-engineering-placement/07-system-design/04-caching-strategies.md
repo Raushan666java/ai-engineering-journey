@@ -21,13 +21,6 @@ description: "Caching Strategies — Redis, CDN, and Application Cache: System d
 
 System design interviews test your ability to architect large-scale systems. Caching, load balancing, message queues, and database sharding are patterns you will apply daily. This module prepares you for both interviews and production.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding caching strategies is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how caching strategies works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

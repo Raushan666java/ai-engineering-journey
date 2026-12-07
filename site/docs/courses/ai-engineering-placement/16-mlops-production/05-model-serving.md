@@ -26,13 +26,6 @@ description: "Model Serving: MLOps bridges the gap between experiment and produc
 
 MLOps bridges the gap between experiment and production. Experiment tracking, CI/CD, model serving, and drift monitoring keep AI systems reliable. This module covers the operational side of AI engineering.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding model serving is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how model serving works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

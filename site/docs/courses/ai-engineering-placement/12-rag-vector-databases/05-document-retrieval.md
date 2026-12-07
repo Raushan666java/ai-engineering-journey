@@ -26,13 +26,6 @@ description: "Document Retrieval: Retrieval-Augmented Generation lets LLMs answe
 
 Retrieval-Augmented Generation lets LLMs answer questions about your private data. Vector databases store embeddings for semantic search. This module covers the complete RAG pipeline from chunking to reranking.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding document retrieval is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how document retrieval works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

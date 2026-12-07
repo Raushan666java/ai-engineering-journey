@@ -21,13 +21,6 @@ description: "Docker Compose — Multi-Container Orchestration: Containers and c
 
 Containers and cloud platforms are where AI models live in production. Docker packages your model, Kubernetes orchestrates it, and cloud platforms scale it. This module covers the full deployment stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding docker compose is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how docker compose works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

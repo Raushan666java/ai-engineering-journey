@@ -26,13 +26,6 @@ description: "Message Queues — RabbitMQ, Kafka, and Event-Driven Architecture:
 
 System design interviews test your ability to architect large-scale systems. Caching, load balancing, message queues, and database sharding are patterns you will apply daily. This module prepares you for both interviews and production.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding message queues is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how message queues works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

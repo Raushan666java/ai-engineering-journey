@@ -20,13 +20,6 @@ description: "RAG Pipeline Design: Retrieval-Augmented Generation lets LLMs answ
 
 Retrieval-Augmented Generation lets LLMs answer questions about your private data. Vector databases store embeddings for semantic search. This module covers the complete RAG pipeline from chunking to reranking.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding rag pipeline design is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how rag pipeline design works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

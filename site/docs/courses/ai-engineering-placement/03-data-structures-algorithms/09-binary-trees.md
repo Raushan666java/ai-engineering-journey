@@ -31,13 +31,6 @@ Heaps (priority queues) are specialized trees that efficiently provide the minim
 - Binary tree basics
 - Array representation of trees
 
-## Key Terminology
-
-
-## Theory
-
-Understanding binary trees is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how binary trees works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

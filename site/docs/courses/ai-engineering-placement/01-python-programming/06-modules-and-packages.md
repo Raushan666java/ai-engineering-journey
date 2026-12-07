@@ -26,13 +26,6 @@ description: "Modules & Packages — Import System, Namespaces, and Packaging: P
 
 Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is non-negotiable for building ML pipelines, APIs, and automation scripts. This module covers everything from basics to advanced concurrency.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding modules and packages is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how modules and packages works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

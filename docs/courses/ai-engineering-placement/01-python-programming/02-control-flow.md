@@ -1,5 +1,5 @@
 ---
-description: "Control Flow — Conditionals, Loops, and Iteration: Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is"
+description: "Practice Python conditionals, loops, and error handling by processing a batch of inference records."
 ---
 
 <!-- improved -->
@@ -19,22 +19,50 @@ description: "Control Flow — Conditionals, Loops, and Iteration: Python is the
 
 ## Introduction
 
-Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is non-negotiable for building ML pipelines, APIs, and automation scripts. This module covers everything from basics to advanced concurrency.
+The [first lab](01-python-basics.md) validated one record. A batch contains many records, and some can be malformed. This lab uses a loop to process each row, record rejected row numbers, and add the successes from valid rows.
 
-## Key Terminology
+## Hands-on lab: Process a batch without losing valid rows
+
+**About 15 minutes.** Save this as `inference_batch.py` next to `inference_counts.py` from the first lab. Run `python inference_batch.py`. Before running it, trace the batch by hand and predict which row numbers will be rejected.
+
+```python
+from inference_counts import successful_requests
 
 
-## Theory
+def summarize_batch(records: list[tuple[str, int | None]]) -> tuple[int, list[int]]:
+    total_successes = 0
+    rejected_rows = []
 
-Understanding control flow is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how control flow works in practice.
+    for row_number, (raw_total, retries) in enumerate(records, start=1):
+        try:
+            successes = successful_requests(raw_total, retries)
+        except ValueError:
+            rejected_rows.append(row_number)
+            continue
+
+        total_successes += successes
+
+    return total_successes, rejected_rows
+
+
+assert summarize_batch([("12", 2), ("bad", 0), ("4", None), ("3", 4)]) == (14, [2, 4])
+assert summarize_batch([]) == (0, [])
+assert summarize_batch([("bad", 0), ("3", 3)]) == (0, [1])
+print("All batch checks passed")
+```
+
+`enumerate(records, start=1)` gives each row the number a person would use when checking the input. `continue` skips the addition for a rejected row and moves to the next record. The third check distinguishes a valid row with zero successes from a rejected row.
+
+**Try it yourself.** Add a maximum rejection count. Once the batch reaches that count, use `break` and return the subtotal and rejected row numbers so far. With a limit of one, the first batch should return `(10, [2])`. Add a test where every row is valid.
+
+**Recall check.** What if you replace `continue` with `break` in the original lab? Processing stops at row 2, so row 3's four successes are never counted and row 4 is never inspected.
 
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |
 |---------|-------|-------------|
 | 2.1 | Conditional Statements | if, elif, else, nested conditions, ternary operator |
-| 2.2 | For Loops | for item in iterable, 
-ange(), enumerate(), zip() |
+| 2.2 | For Loops | `for`, `range()`, `enumerate()`, `zip()` |
 | 2.3 | While Loops | while condition, infinite loops, sentinel patterns |
 | 2.4 | Loop Control | break, continue, pass, else clauses on loops |
 | 2.5 | Comprehensions | list, dict, set comprehensions; generator expressions |

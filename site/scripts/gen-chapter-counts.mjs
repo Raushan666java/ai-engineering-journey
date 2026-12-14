@@ -41,10 +41,12 @@ for (const entry of fs.readdirSync(ROOT, {withFileTypes: true})) {
   if (!entry.isDirectory()) continue;
   const full = path.join(ROOT, entry.name);
   const {chapters, words} = countChapters(full);
+  if (chapters === 0 && !fs.existsSync(path.join(full, 'index.md')) &&
+      !fs.existsSync(path.join(full, 'index.mdx'))) continue;
   rows.push({slug: entry.name, chapters, words});
 }
 
-rows.sort((a, b) => b.chapters - a.chapters);
+rows.sort((a, b) => b.chapters - a.chapters || a.slug.localeCompare(b.slug, 'en'));
 
 const totals = rows.reduce(
   (acc, r) => ({chapters: acc.chapters + r.chapters, words: acc.words + r.words}),

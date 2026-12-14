@@ -1,11 +1,24 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
-import {courses, coursesByCategory} from '../data/courses';
+import {categories, courses, coursesByCategory} from '../data/courses';
 import {courseSizes, corpusSize} from '../data/chapter-counts';
 
 export default function Courses(): React.JSX.Element {
-  const grouped = coursesByCategory();
+  const [query, setQuery] = React.useState('');
+  const [categoryFilter, setCategoryFilter] = React.useState('');
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  const grouped = coursesByCategory()
+    .filter(({category}) => !categoryFilter || category === categoryFilter)
+    .map(({category, items}) => ({
+      category,
+      items: items.filter(({name, slug}) => {
+        const searchable = `${name} ${slug} ${category}`.toLowerCase();
+        return terms.every((term) => searchable.includes(term));
+      }),
+    }))
+    .filter(({items}) => items.length > 0);
+  const resultCount = grouped.reduce((count, {items}) => count + items.length, 0);
   return (
     <Layout
       title="All Courses"
@@ -14,8 +27,33 @@ export default function Courses(): React.JSX.Element {
         <h1 style={{textAlign: 'center', marginBottom: '0.5rem'}}>All Courses</h1>
         <p className="course-page-subtitle">
           {corpusSize.chapters.toLocaleString('en-US')} chapters across{' '}
-          {courses.length} courses in {grouped.length} categories. Every chapter
-          states what you should be able to do at the end of it.
+          {courses.length} courses in {categories.length} categories.
+        </p>
+        <div className="course-filters">
+          <label>
+            Search courses
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
+          </label>
+          <label>
+            Category
+            <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
+              <option value="">All categories</option>
+              {categories.map((category) => <option key={category}>{category}</option>)}
+            </select>
+          </label>
+          <button
+            type="button"
+            className="button button--secondary"
+            disabled={!query && !categoryFilter}
+            onClick={() => {
+              setQuery('');
+              setCategoryFilter('');
+            }}>
+            Clear filters
+          </button>
+        </div>
+        <p role="status">
+          {resultCount === 0 ? 'No courses match your filters.' : `${resultCount} of ${courses.length} courses`}
         </p>
         {grouped.map(({category, items}) => (
           <section key={category} className="course-section">

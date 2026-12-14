@@ -1,9 +1,11 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
 import {courses} from '../data/courses';
 import {courseSizes, corpusSize} from '../data/chapter-counts';
 import {profile, proof} from '../data/profile';
+import {firstPythonLesson, isPythonLesson, pythonCourse, pythonResumeKey} from '../data/study';
 import styles from './index.module.css';
 
 const startHere = [
@@ -16,13 +18,13 @@ const startHere = [
   {
     step: '02',
     title: 'Python for engineers',
-    detail: 'Types, generators, decorators, concurrency, pandas. Not a beginner tutorial.',
+    detail: 'Start with Python syntax and work up to generators, concurrency and pandas.',
     to: '/ai-engineering-placement/01-python-programming/',
   },
   {
     step: '03',
-    title: 'SQL that survives the test',
-    detail: 'Joins, CTEs, window functions, indexes. This is the round that filters most people.',
+    title: 'SQL and databases',
+    detail: 'Write joins, CTEs and window functions, then use indexes to improve queries.',
     to: '/ai-engineering-placement/02-sql-and-databases/',
   },
   {
@@ -37,7 +39,7 @@ const featured = [
   {
     name: 'AI Engineering Placement',
     slug: 'ai-engineering-placement',
-    blurb: 'The full 24-module path: CS core to production LLM systems, with interview banks.',
+    blurb: 'Study CS fundamentals, build LLM applications and practice interview questions.',
   },
   {
     name: 'Python Programming',
@@ -67,29 +69,50 @@ const featured = [
 ];
 
 function Hero() {
+  const curriculumImage = useBaseUrl('/img/visual/00-foundation-stack.svg');
+  const [savedLesson, setSavedLesson] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    try {
+      const path = window.localStorage.getItem(pythonResumeKey);
+      if (path && isPythonLesson(path)) setSavedLesson(path);
+    } catch {
+      // The first lesson stays available when browser storage is unavailable.
+    }
+  }, []);
+
   return (
     <header className={styles.hero}>
       <div className={styles.heroInner}>
-        <p className={styles.eyebrow}>
-          By {profile.name} · Backend + AI engineer
-        </p>
-        <h1 className={styles.heroTitle}>AI Engineering Journey</h1>
-        <p className={styles.heroSubtitle}>
-          {corpusSize.chapters.toLocaleString('en-US')} chapters across{' '}
-          {courses.length} courses, on the path from backend developer to AI
-          engineer. Written while learning the material, published as I go.
-        </p>
-        <div className={styles.heroActions}>
-          <Link className={styles.primaryCta} to="/ai-engineering-placement#15-day-placement-sprint">
-            Start 15-day placement prep
-          </Link>
-          <Link className={styles.secondaryCta} to="/courses">
-            All {courses.length} courses
-          </Link>
-          <Link className={styles.textCta} to="/about">
-            About me →
-          </Link>
+        <div>
+          <p className={styles.eyebrow}>By {profile.name}</p>
+          <h1 className={styles.heroTitle}>AI Engineering Journey</h1>
+          <p className={styles.heroSubtitle}>
+            Learn Python and SQL, build backend services, and apply those skills
+            to retrieval and AI agents. Follow the placement track or browse
+            the catalog by topic.
+          </p>
+          <div className={styles.heroActions}>
+            <Link className={styles.primaryCta} to={savedLesson ?? firstPythonLesson}>
+              {savedLesson ? 'Continue Python' : 'Start learning Python'}
+            </Link>
+            <Link className={styles.secondaryCta} to="/ai-engineering-placement#15-day-placement-sprint">
+              15-day placement prep
+            </Link>
+            <Link className={styles.textCta} to={pythonCourse}>
+              Python course outline
+            </Link>
+          </div>
         </div>
+        <Link to="/ai-engineering-placement/00-core-computer-science/visual-notes/" className={styles.heroVisual}>
+          <img
+            src={curriculumImage}
+            alt="Six layers of computer science fundamentals, starting with architecture and operating systems"
+            width={1000}
+            height={600}
+            fetchPriority="high"
+          />
+          <span>Open the computer science visual notes</span>
+        </Link>
       </div>
     </header>
   );
@@ -136,8 +159,7 @@ function StartHere() {
       <div className={styles.sectionHead}>
         <h2>Where to begin</h2>
         <p>
-          Four steps, in this order. Skipping step 3 is the most common reason people
-          fail the technical round.
+          Build a foundation in computer science, Python and SQL before working on LLM applications.
         </p>
       </div>
       <div className={styles.pathGrid}>
@@ -159,8 +181,7 @@ function Featured() {
       <div className={styles.sectionHead}>
         <h2>Featured courses</h2>
         <p>
-          The six that get used most. The rest are on{' '}
-          <Link to="/courses">the course index</Link>.
+          Browse these starting points or <Link to="/courses">find a course by topic</Link>.
         </p>
       </div>
       <div className={styles.featuredGrid}>

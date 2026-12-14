@@ -8,5 +8,5 @@
     "ignoreDeprecations": "6.0",
     "strict": true
   },
-  "exclude": [".docusaurus", "build"]
+  "include": ["src", "docusaurus.config.ts", "sidebars.ts"]
 }

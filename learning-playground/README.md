@@ -5,6 +5,14 @@ Everything here runs locally. No frameworks until Lesson 4.
 
 **Rule of this folder:** if you didn't run it, you didn't learn it.
 
+## LMS web app
+
+From the repository root, run `node learning-playground/lms/server.mjs` with Node.js 24.
+Open `http://127.0.0.1:4173` to browse the labs, read their source, and track completion.
+Progress is stored in SQLite for the current browser. Lab commands run in your terminal
+and use the Python setup below. See the [LMS build plan](LMS-PLAN.md) for the native
+apps, account sync, course authoring, and release milestones.
+
 ---
 
 ## 1. Pick your starting level

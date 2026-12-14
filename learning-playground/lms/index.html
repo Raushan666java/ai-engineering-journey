@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Engineering | Learning Playground</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>Learning Playground</header>
+  <main>
+    <h1>AI Agent Engineering</h1>
+    <p>Build, evaluate, and improve an agent through seven runnable Python labs.</p>
+    <p><label for="progress" id="progress-label">Course progress</label></p>
+    <progress id="progress" value="0" max="1"></progress>
+    <p id="status" role="status"></p>
+    <div class="layout">
+      <nav aria-label="Course lessons"><ol id="lessons"></ol></nav>
+      <article id="lesson" hidden>
+        <h2 id="title"></h2>
+        <p id="objective"></p>
+        <p>From the <code>learning-playground</code> folder, run:</p>
+        <pre><code id="command"></code></pre>
+        <details><summary>View Python source</summary><pre><code id="source"></code></pre></details>
+        <button id="completion" type="button">Mark complete</button>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

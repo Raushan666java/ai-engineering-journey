@@ -28,3 +28,6 @@ automation/*.log
 
 # One-off debug dump from the mermaid fence work; regenerated, never shipped
 fence-cases.json
+
+# Local pre-change archives, kept on disk but never in git
+backups/

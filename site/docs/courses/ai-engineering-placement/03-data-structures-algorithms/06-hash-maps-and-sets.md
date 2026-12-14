@@ -22,6 +22,30 @@ description: "Hash maps provide O(1) average-case lookup, insertion, and deletio
 | LO5 | Implement pattern-matching and grouping problems such as group anagrams and isomorphic strings |
 | LO6 | Analyze time-space tradeoffs when choosing between hash-based and alternative approaches |
 
+## Worked Interview Lab: Find a Pair That Sums to a Target
+
+Return the zero-based indices of two distinct elements whose sum equals the target. Assume any matching pair is acceptable. Return an empty list if no pair exists.
+
+```python
+def two_sum(numbers: list[int], target: int) -> list[int]:
+    seen: dict[int, int] = {}
+    for index, number in enumerate(numbers):
+        complement = target - number
+        if complement in seen:
+            return [seen[complement], index]
+        seen[number] = index
+    return []
+
+assert two_sum([2, 7, 11, 15], 9) == [0, 1]
+assert two_sum([3, 3], 6) == [0, 1]
+assert two_sum([3], 6) == []
+assert two_sum([-3, 4, -2], 2) == [1, 2]
+```
+
+At each index, `seen` contains only earlier positions. Checking the complement before inserting the current value prevents an element from matching itself. For `[3, 3]`, the first `3` is stored, and the second finds it. The algorithm uses expected linear time and linear extra space.
+
+**Try it.** If the input is already sorted, solve the same problem with two pointers and constant extra space. Start at opposite ends. When the sum is too small, move the left pointer inward. When it is too large, move the right pointer inward. Stop when the pointers meet or you find a pair.
+
 ## Introduction
 
 Hash maps provide O(1) average-case lookup, insertion, and deletion. They are the go-to data structure for frequency counting, caching, and implementing sets. Understanding hash collisions and when to use hash maps vs arrays is essential.

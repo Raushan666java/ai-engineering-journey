@@ -22,6 +22,33 @@ description: "Joins — INNER, LEFT, RIGHT, FULL, CROSS, Self-Joins: Data is the
 | LO5 | Join multiple tables with proper join conditions |
 | LO6 | Distinguish between equi-joins, non-equi joins, and anti-joins |
 
+## Worked Interview Lab: Count Employees in Every Department
+
+Given departments `Engineering`, `Support`, and `Design`, assume Engineering has two employees, Support has one, and Design has none. Return one row per department, including the empty department.
+
+```sql
+WITH departments(id, name) AS (
+    VALUES (1, 'Engineering'), (2, 'Support'), (3, 'Design')
+), employees(id, department_id, salary) AS (
+    VALUES (101, 1, 60000), (102, 1, 80000), (103, 2, 50000)
+)
+SELECT d.name, COUNT(e.id) AS employee_count, AVG(e.salary) AS average_salary
+FROM departments AS d
+LEFT JOIN employees AS e ON e.department_id = d.id
+GROUP BY d.id, d.name
+ORDER BY d.id;
+```
+
+| Department | Employee count | Average salary |
+| --- | ---: | ---: |
+| Engineering | 2 | 70000 |
+| Support | 1 | 50000 |
+| Design | 0 | NULL |
+
+The left join produces one row for Design with `NULL` in the employee columns. `COUNT(e.id)` ignores that null, while `COUNT(*)` would count the row. The average is undefined when there are no matching salaries, so it stays `NULL`.
+
+**Try it.** Count only employees earning at least 60000 while keeping all departments. Put the salary condition in the `ON` clause. Engineering should still have two matches, and both Support and Design should have zero. Compare what happens when you move the same condition to `WHERE`.
+
 ## Introduction
 
 Data is the fuel of AI. SQL and database design skills let you query, transform, and store the data that powers machine learning models. This module covers everything from basic queries to advanced indexing and optimization.

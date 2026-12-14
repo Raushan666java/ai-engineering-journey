@@ -26,13 +26,6 @@ description: "Aggregate Functions — COUNT, SUM, AVG, GROUP BY, HAVING: Data is
 
 Data is the fuel of AI. SQL and database design skills let you query, transform, and store the data that powers machine learning models. This module covers everything from basic queries to advanced indexing and optimization.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding aggregate functions is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how aggregate functions works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

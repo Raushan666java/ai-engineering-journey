@@ -21,13 +21,6 @@ description: "OOP in Python — Classes, Inheritance, Polymorphism, Dunder Metho
 
 Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is non-negotiable for building ML pipelines, APIs, and automation scripts. This module covers everything from basics to advanced concurrency.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding oop in python is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how oop in python works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

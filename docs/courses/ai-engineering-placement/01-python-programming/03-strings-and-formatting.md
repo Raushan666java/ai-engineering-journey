@@ -21,13 +21,6 @@ description: "Strings & Formatting — Methods, Slicing, F-Strings, and Regex: P
 
 Python is the lingua franca of AI engineering. Mastering its syntax, data structures, and libraries is non-negotiable for building ML pipelines, APIs, and automation scripts. This module covers everything from basics to advanced concurrency.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding strings and formatting is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how strings and formatting works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

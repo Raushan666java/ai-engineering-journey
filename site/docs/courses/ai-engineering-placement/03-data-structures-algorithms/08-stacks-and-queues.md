@@ -32,13 +32,6 @@ Trees are hierarchical data structures fundamental to representing organized dat
 - Recursion basics
 - Stack/queue usage
 
-## Key Terminology
-
-
-## Theory
-
-Understanding stacks and queues is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how stacks and queues works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

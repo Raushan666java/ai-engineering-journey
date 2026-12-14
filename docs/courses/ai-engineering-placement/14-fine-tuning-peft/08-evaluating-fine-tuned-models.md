@@ -19,13 +19,6 @@ description: "Evaluating Fine-Tuned Models: Fine-tuning adapts foundation models
 
 Fine-tuning adapts foundation models to your specific domain. LoRA, QLoRA, and DPO make this affordable. This module covers when to fine-tune, how to do it, and how to evaluate the results.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding evaluating fine tuned models is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how evaluating fine tuned models works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

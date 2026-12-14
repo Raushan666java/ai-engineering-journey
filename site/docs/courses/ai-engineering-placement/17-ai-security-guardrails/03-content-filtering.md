@@ -26,13 +26,6 @@ description: "Content Filtering: AI systems face unique security threats. Prompt
 
 AI systems face unique security threats. Prompt injection, data leakage, and content abuse require specialized defenses. This module covers threat modeling, guardrails, and compliance for production AI.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding content filtering is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how content filtering works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

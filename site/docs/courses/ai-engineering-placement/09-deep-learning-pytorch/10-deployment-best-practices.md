@@ -26,13 +26,6 @@ description: "Deployment Best Practices — A/B Testing, Monitoring, Model Versi
 
 Deep learning powers modern AI breakthroughs. PyTorch is the framework of choice for researchers and production engineers alike. This module covers neural networks, CNNs, RNNs, and deployment best practices.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding deployment best practices is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how deployment best practices works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

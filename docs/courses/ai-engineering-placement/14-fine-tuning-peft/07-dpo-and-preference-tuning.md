@@ -19,13 +19,6 @@ description: "DPO & Preference Tuning: Fine-tuning adapts foundation models to y
 
 Fine-tuning adapts foundation models to your specific domain. LoRA, QLoRA, and DPO make this affordable. This module covers when to fine-tune, how to do it, and how to evaluate the results.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding dpo and preference tuning is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how dpo and preference tuning works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

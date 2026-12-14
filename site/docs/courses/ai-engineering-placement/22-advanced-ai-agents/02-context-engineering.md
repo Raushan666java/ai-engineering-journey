@@ -25,13 +25,6 @@ description: "Context Engineering: Advanced agents use context engineering, memo
 
 Advanced agents use context engineering, memory, and multi-agent collaboration to solve complex problems. This module covers cutting-edge agent patterns used at leading AI labs.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding context engineering is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how context engineering works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

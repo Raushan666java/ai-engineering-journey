@@ -20,13 +20,6 @@ description: "Human-in-the-Loop: AI agents autonomously use tools to complete ta
 
 AI agents autonomously use tools to complete tasks. LangGraph builds stateful, multi-step agent workflows. This module covers agent architectures, tool use, memory, and production deployment.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding human in the loop is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how human in the loop works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

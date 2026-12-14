@@ -1,41 +1,35 @@
 ---
-description: "Visual Notes — Core Computer Science: One diagram, the full picture. This page is meant to be glanced at before reading the chapters, and again before"
+description: "A six-layer map of the computer science foundations behind an AI service, with chapter links and a latency debugging exercise."
 ---
 
 # Visual Notes — Core Computer Science
 
-> One diagram, the full picture. This page is meant to be glanced at before reading the chapters, and again before interviews.
+Use this map to connect a symptom in an AI service to the part of the system you would investigate.
 
-![Foundation stack diagram](/img/visual/00-foundation-stack.svg)
+![Six layers from computer architecture at the base to security at the top, with operating systems highlighted](visual/00-foundation-stack.svg)
 
 ## What the diagram shows
 
-The foundation stack is a sandwich: **data** at the bottom, **compute** in the middle, and **communication** on top.
+Read the diagram from the hardware up to the application and its security controls.
 
-1. **Data layer** — how information is structured and stored (databases, caches, message queues) and how it is moved.
-2. **Compute layer** — where work happens: CPU, GPU, memory hierarchy, and the operating system that schedules it all.
-3. **Communication layer** — networks, APIs, and protocols (TCP/IP, HTTP) that tie machines together.
-4. **All systems** in an AI engineering job are some combination of these three layers talking to each other.
+| Layer | Chapter | Question to ask |
+| --- | --- | --- |
+| 1 | [Computer architecture](04-computer-architecture.md) | Is inference limited by compute or memory bandwidth? |
+| 2 | [Operating systems](02-operating-systems.md) | Is the worker waiting for I/O or being throttled? |
+| 3 | [Computer networks](01-computer-networks.md) | How much time does the request spend connecting to another service? |
+| 4 | [Database internals](03-database-internals.md) | Does the query use an index or scan a large table? |
+| 5 | [OOP and design patterns](05-oop-design-patterns.md) | Where can you replace the model provider without changing the request handler? |
+| 6 | [Security case studies](06-ethical-hacking.md) | Which services can access the request data and how is access audited? |
 
-## Why this matters for placement
+## Practice with a slow request
 
-- Interviewers rarely ask "what is a B-tree?" — they ask *"why is this query slow?"* or *"how would you serve this model at 1000 QPS?"*
-- Every answer traces back to the three layers: where the data lives, where the compute happens, and how they talk.
+A retrieval endpoint slows from 200 ms to 900 ms at the 95th percentile during peak traffic. Compare traces from the two periods and break the request into queue wait, retrieval time, network time, and inference time. If the retrieval span grows, inspect the query plan and database wait metrics before changing an index. If inference grows, compare worker utilization, token counts, and model queue times.
 
 ## Quick revision
 
 - **Big-O** — the cost of an operation as input grows: `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)`.
-- **Memory hierarchy** — registers → L1/L2/L3 cache → RAM → disk. Each level is ~10× slower than the one above.
-- **Latency numbers** — L1 cache ~1 ns, RAM ~100 ns, SSD ~100 μs, network round trip ~1–100 ms.
+- **Memory hierarchy** — registers, caches, RAM, and storage differ in capacity and latency. Benchmark the workload on the hardware you deploy.
 - **Key protocols** — TCP (reliable, ordered), UDP (fast, lossy), HTTP/1.1 vs HTTP/2 vs HTTP/3.
 - **Containers** — cgroups for resource limits, namespaces for isolation. Docker = easier to ship, not a VM.
 
-## Related chapters
-
-- [01 — Computer Networks](01-computer-networks.md) — the communication layer in depth
-- [02 — Operating Systems](02-operating-systems.md) — the compute layer in depth
-- [03 — Database Internals](03-database-internals.md) — the data layer in depth
-
----
-
-**One-line answer for interviews:** *"Everything I build is about moving data to compute efficiently and reliably."*
+[Return to the module outline](index.md).

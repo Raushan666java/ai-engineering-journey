@@ -21,13 +21,6 @@ description: "Secret and Key Management: AI systems face unique security threats
 
 AI systems face unique security threats. Prompt injection, data leakage, and content abuse require specialized defenses. This module covers threat modeling, guardrails, and compliance for production AI.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding secret and key management is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how secret and key management works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

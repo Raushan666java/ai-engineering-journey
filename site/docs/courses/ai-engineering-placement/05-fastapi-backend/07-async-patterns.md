@@ -26,13 +26,6 @@ description: "Async Patterns — Concurrency, Background Tasks, and Event-Driven
 
 FastAPI is the modern Python framework for building AI APIs. Its async support, automatic documentation, and type safety make it ideal for serving ML models at scale. This module covers production-grade API development.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding async patterns is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how async patterns works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

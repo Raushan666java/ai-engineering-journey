@@ -21,13 +21,6 @@ description: "LLM & RAG Interview: Interviews test both technical skill and comm
 
 Interviews test both technical skill and communication. DSA patterns, system design, behavioral questions, and mock interviews prepare you for the full interview loop. This module is your final prep before offers.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding llm and rag interview is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how llm and rag interview works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

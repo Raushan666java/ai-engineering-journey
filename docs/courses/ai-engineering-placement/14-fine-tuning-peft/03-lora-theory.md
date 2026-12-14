@@ -19,13 +19,6 @@ description: "LoRA Theory: Fine-tuning adapts foundation models to your specific
 
 Fine-tuning adapts foundation models to your specific domain. LoRA, QLoRA, and DPO make this affordable. This module covers when to fine-tune, how to do it, and how to evaluate the results.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding lora theory is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how lora theory works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

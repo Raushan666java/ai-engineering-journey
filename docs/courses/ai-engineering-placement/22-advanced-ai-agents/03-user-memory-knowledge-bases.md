@@ -20,13 +20,6 @@ description: "User Memory & Knowledge Bases: Advanced agents use context enginee
 
 Advanced agents use context engineering, memory, and multi-agent collaboration to solve complex problems. This module covers cutting-edge agent patterns used at leading AI labs.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding user memory knowledge bases is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how user memory knowledge bases works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

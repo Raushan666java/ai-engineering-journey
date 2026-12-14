@@ -25,13 +25,6 @@ description: "Model Ecosystem — Deployment, Hub & Fine-Tuning: The AI landscap
 
 The AI landscape evolves fast. New LLM providers, agent platforms, and developer toolkits emerge monthly. This module covers the platforms and tools shaping the future of AI engineering.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding model ecosystem deployment hub is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how model ecosystem deployment hub works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

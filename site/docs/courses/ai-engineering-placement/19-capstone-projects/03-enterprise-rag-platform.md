@@ -26,13 +26,6 @@ description: "Enterprise RAG Platform: Capstone projects prove you can build com
 
 Capstone projects prove you can build complete AI systems. From prediction APIs to enterprise RAG platforms, these projects demonstrate end-to-end skills. This module guides you through 5 portfolio-worthy projects.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding enterprise rag platform is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how enterprise rag platform works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

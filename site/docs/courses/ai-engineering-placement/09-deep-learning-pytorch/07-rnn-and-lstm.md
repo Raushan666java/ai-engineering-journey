@@ -26,13 +26,6 @@ description: "RNN and LSTM — RNN, LSTM, GRU, Bidirectional RNNs, Seq2Seq, Teac
 
 Deep learning powers modern AI breakthroughs. PyTorch is the framework of choice for researchers and production engineers alike. This module covers neural networks, CNNs, RNNs, and deployment best practices.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding rnn and lstm is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how rnn and lstm works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

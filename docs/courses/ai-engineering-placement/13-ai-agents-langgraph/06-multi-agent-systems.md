@@ -20,13 +20,6 @@ description: "Multi-Agent Systems: AI agents autonomously use tools to complete 
 
 AI agents autonomously use tools to complete tasks. LangGraph builds stateful, multi-step agent workflows. This module covers agent architectures, tool use, memory, and production deployment.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding multi agent systems is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how multi agent systems works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

@@ -25,13 +25,6 @@ description: "Production Agents: AI agents autonomously use tools to complete ta
 
 AI agents autonomously use tools to complete tasks. LangGraph builds stateful, multi-step agent workflows. This module covers agent architectures, tool use, memory, and production deployment.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding production agents is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how production agents works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

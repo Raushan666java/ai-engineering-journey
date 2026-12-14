@@ -31,13 +31,6 @@ Stacks and queues are fundamental LIFO and FIFO data structures. They appear in 
 - Array basics
 - Basic programming
 
-## Key Terminology
-
-
-## Theory
-
-Understanding linked lists is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how linked lists works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

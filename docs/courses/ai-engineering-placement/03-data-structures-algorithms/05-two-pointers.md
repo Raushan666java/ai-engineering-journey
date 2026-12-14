@@ -26,13 +26,6 @@ The two-pointer technique is a powerful pattern for solving array and linked lis
 - Array basics
 - Time complexity analysis
 
-## Key Terminology
-
-
-## Theory
-
-Understanding two pointers is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how two pointers works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

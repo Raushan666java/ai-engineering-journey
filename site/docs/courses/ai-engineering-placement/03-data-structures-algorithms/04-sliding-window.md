@@ -31,13 +31,6 @@ Linked lists form the backbone of many advanced data structures like stacks, que
 - Basic programming
 - Understanding of pointers/references
 
-## Key Terminology
-
-
-## Theory
-
-Understanding sliding window is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how sliding window works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

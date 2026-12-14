@@ -19,13 +19,6 @@ description: "LLM-as-Judge: You cannot improve what you cannot measure. Evaluati
 
 You cannot improve what you cannot measure. Evaluation metrics, LLM-as-judge, and observability tools help you monitor and improve AI systems in production. This module covers the full evaluation stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding llm as judge is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how llm as judge works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

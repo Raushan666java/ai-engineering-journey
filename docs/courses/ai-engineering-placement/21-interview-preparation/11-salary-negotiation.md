@@ -21,13 +21,6 @@ description: "Salary Negotiation: Interviews test both technical skill and commu
 
 Interviews test both technical skill and communication. DSA patterns, system design, behavioral questions, and mock interviews prepare you for the full interview loop. This module is your final prep before offers.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding salary negotiation is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how salary negotiation works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

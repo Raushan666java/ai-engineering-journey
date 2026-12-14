@@ -21,13 +21,6 @@ description: "Azure and GCP Basics — Cloud Providers Comparison: Containers an
 
 Containers and cloud platforms are where AI models live in production. Docker packages your model, Kubernetes orchestrates it, and cloud platforms scale it. This module covers the full deployment stack.
 
-## Key Terminology
-
-
-## Theory
-
-Understanding azure and gcp basics is fundamental for AI engineers. This section covers the core concepts, underlying principles, and theoretical framework that govern how azure and gcp basics works in practice.
-
 ## Chapter at a Glance
 
 | Section | Topic | Key Concept |

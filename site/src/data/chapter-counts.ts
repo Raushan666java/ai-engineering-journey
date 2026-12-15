@@ -11,7 +11,7 @@ export interface CourseSize {
 }
 
 export const courseSizes: Record<string, CourseSize> = {
-  "ai-engineering-placement": {chapters: 323, words: 2349676},
+  "ai-engineering-placement": {chapters: 323, words: 2350095},
   "learning-course": {chapters: 88, words: 74453},
   "java": {chapters: 80, words: 679732},
   "laravel": {chapters: 60, words: 413067},
@@ -73,4 +73,4 @@ export const courseSizes: Record<string, CourseSize> = {
   "government-exams": {chapters: 0, words: 0},
 };
 
-export const corpusSize = {courses: 60, chapters: 1282, words: 9548882};
+export const corpusSize = {courses: 60, chapters: 1282, words: 9549301};

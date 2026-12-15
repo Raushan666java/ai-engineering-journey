@@ -17,10 +17,14 @@ const docsInclude = buildOnly
   ? [`courses/${buildOnly}/**/*.{md,mdx}`, 'index.md']
   : undefined;
 
-// Served from the root of the custom domain, so the base is `/`. The old
-// github.io path (/ai-engineering-journey/) redirects here once GitHub Pages
-// has the custom domain configured.
-const BASE = '/';
+// The site is published as a GitHub project page, so every URL it emits must be
+// prefixed with the repository name. A custom domain (raushan.work.gd) was
+// configured at one point, which moved the site to the domain root and set the
+// base to `/`; that domain no longer resolves to GitHub Pages, so a build with
+// `/` produced pages whose CSS, JS and manifest all 404'd and the live site
+// rendered unstyled with no navigation. Override with DOCUSAURUS_BASE_URL only
+// when the custom domain is real and its CNAME is in static/.
+const BASE = process.env.DOCUSAURUS_BASE_URL ?? '/ai-engineering-journey/';
 
 const config: Config = {
   title: 'AI Engineering Journey',
@@ -33,7 +37,7 @@ const config: Config = {
   // 2,988 diagrams across the site.
   themes: ['@docusaurus/theme-mermaid'],
 
-  url: process.env.DOCUSAURUS_SITE_URL ?? 'https://raushan.work.gd',
+  url: process.env.DOCUSAURUS_SITE_URL ?? 'https://raushan666java.github.io',
   baseUrl: BASE,
 
   // Installable web app: the manifest, its icons and the service worker in

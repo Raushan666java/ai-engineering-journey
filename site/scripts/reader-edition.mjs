@@ -1,3 +1,29 @@
+import { createHash } from 'node:crypto';
+
+// These generated inserts sometimes land inside another sample, even inside
+// a string literal. Match their exact implementation and leave fences alone.
+const digest = (s) => createHash('sha256').update(s).digest('hex');
+export function removeDemoInserts(text) {
+  return text
+    .replace(
+      /^\/\/ [^\n]+\n\/\/ [^\n]+ implementation\n\n(interface Task \{ id: string; name: string; status: string; data: unknown \}[\s\S]{1,1600}?^export \{ Processor, Task \})\n/gm,
+      (all, code) => {
+        const core = code.replace(
+          /^  await proc\.add\(\{ id: '1', name: '[^'\n]+', data: \{ topic: '[^'\n]+' \} \}\)$/m,
+          '',
+        );
+        return digest(core) === '87ded26e68ac4f34fdd06aeda22b8ced68883deb1452be9d750602b8e26aaae4'
+          ? ''
+          : all;
+      },
+    )
+    .replace(
+      /^\/\/ [^\n]+ - additional TS implementations\n\n(interface CacheEntry [\s\S]{1,2000}?)async function demo\(\): Promise<void> \{\n  const cache = new Cache\(5000\)\n  cache\.set\('key1', '[^'\n]+ demo'\)\n  const log = new Logger\(\)\n  log\.info\('Cache demo started', \{ course: '[^'\n]+', chapter: '[^'\n]+' \}\)\n  const v = cache\.get\("key1"\)\n  console\.log\('Cached:', v\)\n  console\.log\('Hash:', computeHash\('[^'\n]+'\)\)\n\}\ndemo\(\)\nexport \{ Cache, Logger, computeHash, CacheEntry \}\n/gm,
+      (all, core) =>
+        digest(core) === '1fb87239d0baa233c7e729e43d00f525817762d002be8fb0edc7a4d36b1ffa1c' ? '' : all,
+    );
+}
+
 // Generate the app edition without modifying the canonical lesson or code samples.
 export function trimAppendix(body) {
   const pos = body.search(

@@ -29,7 +29,7 @@ import {guide} from './study-guide.mjs';
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import {readDiagram, review, supplementQuiz, trimAppendix} from './reader-edition.mjs';
+import {readDiagram, review, supplementQuiz, trimAppendix, removeDemoInserts} from './reader-edition.mjs';
 
 const WRITE = process.argv.includes('--write');
 const SRC = '../docs/courses';
@@ -358,7 +358,7 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
     // unique across nested course folders.
     const slug = rel.replace(/\.mdx?$/, '').replace(/\//g, '--');
     const id = `${courseId}--${slug}`;
-    const lesson = editLesson(convert(body), id);
+    const lesson = editLesson(removeDemoInserts(convert(body)), id);
     const words = (lesson.match(/\S+/g) || []).length;
     const quiz = supplementQuiz(source, extractQuiz(source));
 

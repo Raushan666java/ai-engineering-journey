@@ -1,0 +1,312 @@
+{
+  "ai-engineering-placement": [
+    "Read a request trace without counting time twice",
+    "Draw a line from 0 to 900 ms. A server span runs from 100 to 800. Inside it, a database call runs from 200 to 500. The database used 300 ms of the server’s 700 ms. Adding the two would give 1,000 ms, longer than the whole request.",
+    "Now shade the parts of the server span outside the database call. Those 400 ms are where to look next. The trace alone cannot tell you whether that time went into computation, waiting for a worker or another unrecorded call."
+  ],
+  "learning-course": [
+    "Turn a familiar example into a memory cue",
+    "Suppose your notes say that a stack is last in, first out. Cover the sentence. Write the three edits you just made in a document, then draw what remains after pressing Undo twice. The earliest edit is the one left.",
+    "Tomorrow, use a different example, such as the Back button in a browser. If you can predict the next page but forget the term, practise naming the rule. If you remember the term but predict the wrong page, work through the order again."
+  ],
+  "java": [
+    "Follow a reference through the heap",
+    "Imagine two variables, cart and saved, pointing to the same object. A map also holds that object as a value. When the method returns, its local variables disappear. A long-lived service can still reach the object through the map.",
+    "Draw the path from the service through the map to the cart. Removing the entry breaks that path. If no other strong path keeps the cart alive, it can become eligible for collection. The collector decides when to reclaim the space, so an immediate drop in memory usage is a poor test."
+  ],
+  "laravel": [
+    "Trace a task through a redirect",
+    "A browser submits a POST request with a title. The controller validates the title, creates a row and redirects to the task list. The browser then makes a separate GET request. Local variables from the POST disappear between those two requests.",
+    "Suppose the row exists but the list is empty. Compare the owner ID stored on the row with the owner ID used by the list query. A successful insert and an empty result can both be correct if the two requests use different filters."
+  ],
+  "ai-agent-engineer": [
+    "Keep observations separate from replies",
+    "An order lookup returns a parcel ID and a dispatch time. A second lookup returns the carrier’s latest scan, “Arrived at sorting centre.” Each lookup adds evidence. Neither supplies a delivery time.",
+    "A useful response can quote the scan and its timestamp. If the carrier lookup times out, the dispatch time is still known. Recording which tool supplied each field lets the assistant give a partial answer without inventing the rest."
+  ],
+  "gate-cs-preparation": [
+    "Recover the original value after a percentage change",
+    "A price falls from ₹250 to ₹200. The loss is ₹50, which is one fifth of the original ₹250. To climb back, the same ₹50 now has to be measured against ₹200. That makes the required increase one quarter, or 25%.",
+    "For a quick check, multiply the two factors. A 20% fall leaves 0.8 of the price. A 25% rise multiplies it by 1.25. Their product is 1, so the changes cancel exactly."
+  ],
+  "devops": [
+    "Use a small rollout to isolate a fault",
+    "Send a small share of requests to a new release and keep the rest on the previous version. During the same five minutes, the new version fails 8 of 100 sign-ins. The old version fails 9 of 900. The old version has more failures in total, yet its failure rate is only 1% against 8%.",
+    "Before attributing the gap to code, check whether the two groups used comparable devices and sign-in methods. A rollout sent only to one browser can mix up a browser issue with a release issue."
+  ],
+  "artificial-intelligence": [
+    "Count the cost of a route",
+    "A robot has two routes to a desk. The direct route crosses two corridors costing 4 units each. The longer route crosses three costing 1, 2 and 2. Counting corridors favours the direct route. Adding costs gives 8 versus 5.",
+    "Breadth-first search finds a route with the fewest edges. That also minimises cost when every edge costs the same. With unequal nonnegative costs, uniform-cost search instead expands the frontier path with the lowest accumulated cost."
+  ],
+  "vigyan-bhairav-tantra": [
+    "ध्वनि से ध्यान तक",
+    "खिड़की के बाहर गाड़ी गुज़रती है। पहले हल्की आवाज़ आती है, फिर तेज़ होती है और धीरे-धीरे खो जाती है। इसी बीच मन में आता है कि शायद दूधवाला लौट गया। आवाज़ सुनना और उससे एक कहानी बना लेना दो अलग अनुभव हैं।",
+    "इस उदाहरण में ध्यान का संकेत उस पल में है जब आपको पता चलता है कि आप कहानी में चले गए थे। उस विचार से लड़ने की ज़रूरत नहीं। फिर से सुनिए। अब जो ध्वनि मौजूद है, वह पहले वाली ध्वनि से अलग हो सकती है।"
+  ],
+  "system-design": [
+    "Make the decision at the point of writing",
+    "Two people see one seat left. Both send a booking request. The database can make the change conditional on the seat still being available. The first successful update changes one row. Once that transaction commits, a competing update that checks the same condition can find zero eligible rows.",
+    "The second caller needs an explicit “seat taken” result. A database command can finish without an error and still change zero rows. Checking the affected row count is what turns the storage result into the right message for the passenger."
+  ],
+  "bsnl-set-2027": [
+    "Catch unit errors before using the calculator",
+    "A link carries 8 megabits per second. A file contains 24 megabytes. With decimal units and no overhead, each byte contributes eight bits, so the file contains 192 megabits. Dividing by 8 megabits per second gives 24 seconds.",
+    "Write the units beside each number. If you divide 24 by 8 immediately, the answer looks like 3 seconds, but the numerator still uses bytes and the denominator uses bits. Cancelling units exposes the missing factor."
+  ],
+  "cyber-security": [
+    "Separate a person’s role from the record they can see",
+    "A teacher can enter marks for section A. Another teacher handles section B. A rule that checks only the word “teacher” gives both people access to both sections.",
+    "The decision needs three facts together. Identify the signed-in teacher, the requested action and the section attached to the record. The service can then check the teaching assignment. The same teacher may be allowed to read a report and still lack permission to edit a final grade."
+  ],
+  "python-programming": [
+    "See what a shallow copy actually shares",
+    "Start with rows = [[1], [2]] and duplicate = rows.copy(). The outer lists are separate. Replacing duplicate[0] with [9] leaves rows[0] equal to [1]. The second inner list is still shared.",
+    "Now run duplicate[1].append(3). Both lists show [2, 3] in the second position. Replacing a slot changed one outer list. Appending changed an object that both slots point to. Drawing the two inner lists once, with arrows from both outer lists, makes the difference visible."
+  ],
+  "computer-networks": [
+    "Follow a name from the browser to a page",
+    "On a fresh connection, a browser may first look up the server address using DNS. It then needs a working network path to that address. For HTTPS, the browser also establishes a secure connection before exchanging ordinary page data.",
+    "A “name could not be resolved” message points to a different stage from a 404 response. A 404 means an HTTP responder received a request and returned a result. Reconnecting to Wi-Fi is unlikely to fix a misspelled page path."
+  ],
+  "database-management-systems": [
+    "Preserve the history of a loan",
+    "A library owns three copies of the same title. A table keyed only by book title would treat all three as one item. Give each physical copy its own ID and record each loan with a start time and a return time.",
+    "Copy 17 can appear in January and again in March. Making its ID unique across all loans would reject the March loan. The rule belongs to the open loans. Only one row for copy 17 may have a missing return time at a time."
+  ],
+  "learning-how-to-learn": [
+    "Diagnose the blank first line",
+    "Yesterday you followed a binary search example. Today you remember the middle element but cannot decide where the right boundary starts. Write down whether the interval includes its right endpoint. For an array of length five, the last valid index is 4, while the first excluded index is 5.",
+    "That distinction gives you a smaller thing to practise. Trace a one-element array with each convention and record when the interval becomes empty. You can now check the exact step that failed without rereading a whole chapter."
+  ],
+  "algorithms": [
+    "Watch the input double",
+    "With 100 records, checking every unordered pair takes 100 × 99 ÷ 2 comparisons. With 200, it takes 200 × 199 ÷ 2. The counts rise from 4,950 to 19,900. Doubling the input has roughly quadrupled the work.",
+    "The division by two matters for estimating the actual work. It disappears from the growth class because it stays fixed as the input grows. This is why a practical count and an O(n²) description can both be useful."
+  ],
+  "bhagavad-gita": [
+    "Read the change in Arjuna’s language",
+    "Early in the first chapter, Arjuna wants to see the people assembled for battle. Once the chariot stops, the description turns to teachers, relatives and friends. The same gathering now carries a different meaning for him.",
+    "Read the physical signs of distress alongside the reasons he later gives for refusing to fight. One passage describes what he feels. Another presents an argument about what might follow from his actions. Keeping them separate makes it easier to follow how the dialogue develops."
+  ],
+  "c-programming": [
+    "Connect a source file to the program that runs",
+    "Suppose main.c calls a function defined in total.c. The compiler can translate each file into an object file. At that stage the call in main.o may still refer to a function whose final address is unknown.",
+    "The linker combines the object files and resolves the reference. If total.o is missing, each source file can compile successfully while the final link fails. An older executable may still be present, which explains why running it can show yesterday’s output."
+  ],
+  "data-structures": [
+    "Pay for the operation you actually use",
+    "An array stores four items in consecutive slots. Inserting a new first item while keeping order requires shifting four existing items if there is room. A linked list can put a new node in front by pointing it at the old head and updating the head.",
+    "The trade-off appears when you need item four. An array can compute the slot from its index. A singly linked list starting at the head must follow links. The phrase “fast insertion” assumes the insertion position is already known."
+  ],
+  "geeta-darshan": [
+    "दृष्टि बदलने से अर्थ बदलता है",
+    "मैदान में खड़े व्यक्ति को पहले ‘योद्धा’ और फिर ‘गुरु’ कहकर पढ़िए। व्यक्ति वही रहता है। पहले शब्द में उसकी भूमिका सामने आती है। दूसरे में अर्जुन का उससे जुड़ा हुआ अतीत भी शामिल हो जाता है।",
+    "पाठ पढ़ते समय एक जगह अर्जुन के अपने शब्द लिखिए और दूसरी जगह व्याख्याकार की टिप्पणी। कभी कोई बात मूल संवाद में स्पष्ट होती है, कभी उसका अर्थ टिप्पणी से खुलता है। यह अंतर रखने पर आप अपनी समझ को मूल पंक्ति से मिला सकते हैं।"
+  ],
+  "operating-systems": [
+    "Tell waiting time from processor time",
+    "A music player runs for 2 ms, asks for more data and waits 8 ms. During that wait a text editor can use the same processor. The player’s ten milliseconds of elapsed time include only two milliseconds of processor work.",
+    "A scheduler chooses among tasks that are ready to run. A task blocked on a read generally becomes ready again when the data arrives. A long wait on a quiet machine can therefore come from slow input even when the processor is mostly idle."
+  ],
+  "web-development": [
+    "Give a form field a visible name",
+    "Imagine a form with a label that reads “Email” and a text input. Give the input the ID contact-email. Set the label’s for attribute to contact-email too. The browser now has an explicit connection between the words and the control.",
+    "The name attribute has a separate job. If the input has name set to email, a normal form submission uses email as the field key. Changing the ID and leaving the label behind can break the click target even though the server still receives the right key."
+  ],
+  "interview-preparation": [
+    "Explain when an index pays for itself",
+    "Suppose the interviewer gives you 10,000 orders and one lookup. Scanning the list once can be a reasonable answer. Building a hash map also touches every order and reserves extra memory.",
+    "Now the same list serves 1,000 lookups. A scan could inspect ten million entries. Building the map once takes roughly 10,000 insertions, followed by 1,000 lookups with expected constant-time access. Mention how you would handle duplicate IDs, since a map with one value per key can silently discard an earlier order."
+  ],
+  "oop-cpp": [
+    "Let the caller depend on one operation",
+    "A rectangle with sides 3 and 4 returns 12 from area(). A circle with radius 2 returns 4π. A drawing can add those results without knowing how each shape stores its measurements.",
+    "In C++, a virtual area() function on a shared base class allows a call through a base reference to use the derived implementation. Passing a derived object by value as a concrete base can slice away the derived part. Keeping a reference preserves the original object."
+  ],
+  "software-engineering": [
+    "Turn a requirement into an observable result",
+    "“Teachers can correct attendance” leaves an important detail open. Imagine a student marked absent for one of five sessions. The report shows 80%. The teacher fixes the entry. The report should now show 100%, and the count of sessions should remain five.",
+    "That example becomes an acceptance test. If the implementation adds a sixth record instead of editing the original, the total exposes the mistake. Showing the example to a teacher early also gives them a chance to explain how corrections are authorised."
+  ],
+  "theory-of-computation": [
+    "Keep only the part of the past that matters",
+    "Read 1011 from left to right. Begin in the even state because the empty prefix has zero ones. The first 1 moves you to odd, 0 leaves you there, the next 1 moves you to even and the final 1 moves you back to odd.",
+    "Two prefixes with the same parity will always have matching parity after the same suffix is appended. They can share a state. An odd prefix and an even prefix already give different answers if the input ends here, so one state could never distinguish them."
+  ],
+  "compiler-design": [
+    "Build the expression before evaluating it",
+    "For 2 + 3 × 4, the scanner can return five tokens. The parser groups the multiplication first under the usual precedence rules. The resulting tree has addition at its root, with 2 on one side and the product of 3 and 4 on the other.",
+    "Evaluating the children before the parent gives 2 + 12. Parentheses in (2 + 3) × 4 change the root to multiplication. The arithmetic operations themselves still work exactly as before. The tree supplies the order."
+  ],
+  "digital-logic": [
+    "Separate the sum bit from the carry",
+    "Adding two one-bit values gives 0 for 0 + 0, and 1 for either 0 + 1 or 1 + 0. The interesting case is 1 + 1. Its value is two, written 10 in binary. One output wire cannot show both digits.",
+    "The low bit is 1 when the inputs differ, so XOR produces it. The high bit is 1 only when both inputs are 1, so AND produces the carry. Those two gates form a half adder. A full adder also handles a carry from the previous column."
+  ],
+  "discrete-mathematics": [
+    "Partition a set before counting it",
+    "In the two clubs, four students belong to both. Put those four names in the overlap first. Of the twelve coders, eight remain on the coding-only side. Of the nine robotics members, five remain on the robotics-only side.",
+    "The three regions are disjoint, so 8 + 4 + 5 gives 17 distinct students. Adding the original totals counted the overlap twice. Subtracting it once leaves everyone in the union exactly once."
+  ],
+  "learning-how-to-learn-practical": [
+    "Make a practice session easy to repeat",
+    "Take a skill such as writing a SQL join. Save two tiny tables and the result you expect. On Monday, write the query and compare the actual rows with your prediction. Circle the first row that surprises you.",
+    "On Wednesday, add one customer without an order and predict the result again. This small change tests whether you understand which side of a left join survives. Keeping the tables small makes it possible to check your reasoning by hand."
+  ],
+  "government-pyqs": [
+    "Recover a method from a solved paper",
+    "Suppose a past paper gives a sorted list of 16 IDs and asks about searching. Beside the solution, draw the largest remaining search range after each comparison. Its size can fall from 16 to 8, then 4, then 2, then 1.",
+    "That last candidate can still require a comparison. Four halvings and five comparisons can describe the same search. Keep the wording of the question beside your working so a remembered answer to one version does not mislead you on the next paper."
+  ],
+  "ai-powered-learning": [
+    "Use a tutor to expose a missing step",
+    "Take a function that sums the numbers from 1 to n and returns zero at n = 0. For n = 3, the calls descend through 3, 2, 1 and 0. On the way back, the returned values are 0, 1, 3 and 6.",
+    "Write your own trace first. Give the tutor both columns and ask it to mark the earliest mismatch. A correct descent with a wrong return value means you should revisit how each call uses the answer from the smaller problem."
+  ],
+  "digital-marketing": [
+    "Find the stage where buyers drop out",
+    "On Monday, 100 people visit a shop, 20 add an item and 10 buy. On Tuesday, 200 visit, 40 add an item and 10 buy. The share adding an item stays at 20%. The share buying after adding falls from half to a quarter.",
+    "Start with the checkout experience. A new shipping fee, a slow page or a change in visitor mix could each explain the drop. The funnel locates the stage. A comparison of similar visitors or a controlled experiment can help distinguish the causes."
+  ],
+  "modern-ai-engineering": [
+    "Test retrieval and writing separately",
+    "Keep one return-policy question, the correct policy passage and the expected deadline together. Give the passage directly to the model. Then run the same question through the full search system and save the passages it retrieves.",
+    "If the direct answer is correct and the search result contains an old policy, investigate document versions and retrieval. If the right passage appears but the model uses the wrong date, focus on how it interprets the text. Repeat across several examples before choosing a fix."
+  ],
+  "blockchain": [
+    "Follow one edit through a chain of records",
+    "Imagine three numbered pages. Page two stores a digest of page one. Page three stores a digest of page two. Editing the amount on page one changes its digest, so page two’s stored reference no longer matches.",
+    "Someone able to rewrite all three pages could compute fresh references. A reader therefore needs a trustworthy point of comparison, such as a previously agreed digest. A shared ledger also needs rules for deciding which history participants accept."
+  ],
+  "cloud-computing": [
+    "Find the narrowest part of the request path",
+    "Two web servers can each handle 80 requests a second. Every request needs one database operation, and the database can sustain 100 operations a second. At 140 incoming requests a second, the web tier has room while database work accumulates.",
+    "Adding a third web server leaves that limit unchanged. If half the requests can safely use a cached result, database demand falls to about 70 operations a second. Decide how long a cached result may stay valid before choosing what to cache."
+  ],
+  "engineering-mathematics": [
+    "Use subtraction to isolate one unknown",
+    "Write the two purchases as 2x + y = 70 and x + y = 40, where x is the notebook price and y the pen price. Subtracting the second equation from the first removes y and gives x = 30. Substituting back gives y = 10.",
+    "Check both receipts. Two notebooks and a pen cost 60 + 10, while one notebook and a pen cost 30 + 10. Keeping the second equation alongside the difference preserves the information needed to recover both prices."
+  ],
+  "loop-engineering": [
+    "Give a revision loop a stopping rule",
+    "A report needs an owner, a date and a decision. The first draft supplies two fields. The checker records the missing date and looks for it in the source notes. If the notes give a date, the next draft can add it and run the check again.",
+    "If the source is silent, another rewrite cannot supply reliable evidence. Return the two supported fields and flag the date for a person to supply. A limit on attempts also protects against a checker that keeps reporting the same unresolved issue."
+  ],
+  "machine-learning": [
+    "Match the test split to the prediction",
+    "Suppose each customer contributes ten transactions. A random split of transactions can put the same customer in training and testing. A model may recognise a spending pattern it has already seen, even when the test row is new.",
+    "For predictions about new customers, keep all rows for each customer together and hold out entire customers. For predictions about future transactions from existing customers, a time-based split may fit better. Each design estimates performance on a different task."
+  ],
+  "professional-knowledge": [
+    "Choose the key that describes one enrollment",
+    "A table contains the pairs (7, SQL), (7, Java) and (8, SQL). Student 7 appears twice, and SQL appears twice. Each pair appears once. A composite key on student and course accepts all three rows and rejects a second copy of (7, SQL).",
+    "Now allow a student to repeat SQL next term. The original pair no longer identifies one enrollment. Include a term or use a course offering ID so the key reflects what the institution actually counts as a separate enrollment."
+  ],
+  "coding-problems": [
+    "Trace the pair search with duplicate values",
+    "Scan [3, 1, 3] from left to right with a target of 6. At index 0 the needed value is 3. The lookup is empty, so store 3 at index 0. At index 1 the needed value is 5. Store 1 at index 1.",
+    "At index 2 the needed value is 3, already stored at index 0. Return indices 0 and 2. Looking up the complement before storing the current item guarantees that every match uses an earlier position, even when both values are equal."
+  ],
+  "general-awareness": [
+    "Read a headline as a sequence of events",
+    "A report might describe a proposal, a debate, a vote or the publication of a notice. Those words tell you which event the reporter observed. Copy the date and the exact verb next to the institution named in the report.",
+    "Suppose Monday’s article says a committee recommended a change. On Thursday a headline says the change was announced. Keep two entries until you can match them to the underlying documents. Combining both into a single date makes it easy to confuse who did what."
+  ],
+  "placement-preparation": [
+    "Build a résumé line from evidence",
+    "Consider a project where a course list made one database query per student. You captured a trace, changed the query and ran the same sample again. With 20 students, the count fell from 21 queries to 2.",
+    "A concise project line could read “Reduced database calls for a 20-student course list from 21 to 2 by loading enrollments together.” Use your own measurements. A query count supports a claim about calls. A claim about speed would require timings."
+  ],
+  "general-aptitude": [
+    "Give work a convenient unit",
+    "For taps that take six hours and three hours, imagine a tank holding six buckets. The first tap adds one bucket each hour. The second adds two. Together they add three buckets an hour and fill six buckets in two hours.",
+    "Now let a drain remove one bucket an hour. The net rate becomes two buckets an hour, so the same tank needs three hours. Choosing six buckets made the arithmetic simple while preserving the fraction each tap fills in an hour."
+  ],
+  "job-preparation": [
+    "Show a debugging skill through one small incident",
+    "Imagine an import that fails on a name containing a comma. A two-line CSV file reproduces the problem. Splitting every line at each comma treats a quoted name as two fields. A CSV parser handles the quoted field correctly.",
+    "A project description can name the failing input, the change and the test that prevents a repeat. A short example like this gives an interviewer a real decision to discuss. Replace the sample with an incident you can demonstrate from your own work."
+  ],
+  "mock-tests": [
+    "Read a mock score in two parts",
+    "A student attempts 60 of 80 items and gets 48 right. Accuracy on attempted items is 48 ÷ 60, or 80%. Coverage is 60 ÷ 80, or 75%. Together they give 60% of the whole paper answered correctly.",
+    "On the next mock, 70 attempts and 49 correct raise coverage but lower accuracy to 70%. Only one more answer is correct. Compare the missed items and apply the paper’s own marking scheme before deciding whether the faster pace helped."
+  ],
+  "quantitative-aptitude": [
+    "Reconstruct a price from the amount paid",
+    "After discounts of 25% and 10%, the first discount leaves 75% of the price and the second leaves 90% of that amount. Together the factors give 0.75 × 0.90 = 0.675. The buyer pays 67.5% of the original price.",
+    "If the receipt shows ₹540, divide by 0.675 to recover ₹800. A quick check goes forward again. ₹800 falls to ₹600, then ₹540. Adding 32.5% to ₹540 would use the wrong base."
+  ],
+  "reasoning-ability": [
+    "Keep possible positions open",
+    "In a four-floor building, Meera lives on floor 2 and Ravi lives above her. Write R in pencil beside floors 3 and 4. A second clue says Sita lives immediately above Ravi. That requires another floor above him.",
+    "Ravi can no longer be on floor 4. Put him on 3 and Sita on 4. The word “immediately” fixes the distance between two people. The earlier word “above” supplied only their order."
+  ],
+  "banking-financial-awareness": [
+    "Keep three ways of describing a rate separate",
+    "Use an imaginary rate that moves from 5% to 5.5%. Subtracting the two quoted rates gives a difference of 0.5 percentage points. Since each percentage point contains 100 basis points, the change is 50 basis points.",
+    "To express the change relative to the original rate, divide 0.5 by 5. That gives 10%. A table with separate columns for the old rate, new rate and difference helps keep these three units straight."
+  ],
+  "big-data": [
+    "Combine partial results without losing their weights",
+    "A worker processes 90 requests averaging 10 ms. Another processes 10 averaging 100 ms. Their total durations are 900 ms and 1,000 ms. Across 100 requests the average is 1,900 ÷ 100, or 19 ms.",
+    "In a distributed job each worker can emit a sum and a count. The next stage adds the sums, adds the counts and divides once. This works even when workers process very different amounts of data or their results arrive in batches."
+  ],
+  "computer-architecture": [
+    "Watch the same bits cross a boundary",
+    "A four-bit register holds 0111. Adding one produces 1000. Interpreted as unsigned values, that is a move from 7 to 8. In four-bit two’s complement, 1000 represents −8 because its leading bit carries a weight of −8.",
+    "The mathematical sum 8 falls outside the signed range of −8 through 7. The stored bits still fit in the register. Signed overflow describes the mismatch between the mathematical result and the chosen representation."
+  ],
+  "data-analysis-interpretation": [
+    "Recover group sizes from a weighted average",
+    "Two groups score 90% and 50%. The combined score is 54%. Start at the lower score. The combined result is four points above it, while the full distance between the groups is forty points.",
+    "The higher-scoring group supplies 4 ÷ 40, or one tenth of the total, assuming both rates count the same kind of case. For 200 cases, that means 20 in the first group and 180 in the second. Their successes add to 18 + 90 = 108."
+  ],
+  "english-language": [
+    "Distinguish a necessary conclusion from a plausible one",
+    "Read “Every student who submitted early received feedback.” Asha submitted early, so the sentence guarantees feedback for Asha. Ravi received feedback too. The sentence leaves open whether he submitted early or received it later for another reason.",
+    "Picture a teacher who gives written comments to early submissions and oral comments to everyone else. That situation satisfies the original sentence while allowing Ravi to submit late. One consistent counterexample is enough to rule out a claim of certainty."
+  ],
+  "hindi-language": [
+    "वाक्य में शब्द का काम पहचानना",
+    "“मीरा ने साफ़ कपड़ा उठाया।” यहाँ ‘साफ़’ कपड़े की विशेषता बता रहा है। कपड़ा कैसा था, इसका उत्तर मिलता है। इसलिए इस वाक्य में ‘साफ़’ विशेषण है।",
+    "अब पढ़िए, “मीरा ने साफ़ लिखा।” यहाँ ‘साफ़’ लिखने का ढंग बता रहा है। मीरा ने कैसे लिखा, इसका उत्तर मिलता है। इस बार वही शब्द क्रियाविशेषण है। शब्द का भेद तय करने से पहले देखिए कि उसका संबंध किससे है।"
+  ],
+  "information-security": [
+    "Distinguish a file from its fingerprint",
+    "Two text files can look identical in an editor while one ends with an extra newline. A digest is calculated from the bytes, so that small difference ordinarily produces a different digest. The comparison tells you the files differ without locating the changed byte.",
+    "A matching digest is useful when the expected value comes from a trusted source. If a page supplies both a file and a replacement digest, comparing the two alone cannot establish who published the file. The source of the reference matters."
+  ],
+  "speed-drills": [
+    "Split a number where division is easy",
+    "To multiply 84 by 25, divide 84 by 4 first. The result is 21. Multiply by 100 to get 2,100. This order keeps the intermediate number small because 84 is divisible by four.",
+    "For 83 × 25, start from the nearby result for 84 and subtract one group of 25. That gives 2,075. The same idea works for 125, which is one eighth of 1,000. For instance, 48 × 125 becomes 6 × 1,000."
+  ],
+  "applied-ai": [
+    "Read precision and recall from one set of tickets",
+    "Out of 100 tickets, 20 are genuinely urgent. A classifier flags 10, including 8 urgent tickets. Inside the flagged group, 8 of 10 are right. That is 80% precision. Across all urgent tickets it catches 8 of 20. That is 40% recall.",
+    "The remaining 12 urgent tickets sit in the ordinary queue. A team trying to reduce missed urgent cases should look at those 12 alongside the two false alarms. Counting only the tickets reviewers saw hides the larger problem."
+  ],
+  "banking-technology": [
+    "Keep one transfer distinct from its retries",
+    "In a simplified ledger, account A starts with 500 units and B with 200. Moving 50 gives balances of 450 and 250. Both sides belong to one transaction. The total remains 700.",
+    "Suppose the confirmation disappears and the same request is retried. A stable request identifier recorded with the result lets the service recognise the retry and return that result. The total alone would miss a duplicate transfer, since moving 50 twice also preserves 700."
+  ],
+  "marketing-aptitude": [
+    "Separate the customer’s need from the offer",
+    "A café near a coaching centre offers an evening discount. The students leave class at eight, but the kitchen closes at seven thirty. A cheaper meal still requires them to arrive before class ends.",
+    "A small trial could keep a limited menu available until eight fifteen on comparable evenings. Record how many students pass, how many order and how much food remains. Those figures help distinguish a timing problem from low demand or excess preparation."
+  ],
+  "network-cloud-ai-2027": [
+    "Build a latency budget from one trace",
+    "A request spends 40 ms on the network, 60 ms in a queue and 150 ms running a model. If those stages occur in sequence, they use 250 ms. A 300 ms deadline leaves 50 ms for all remaining work, including preparation and formatting.",
+    "A second request might wait 125 ms in the queue with the same model and network times. It already needs 315 ms before formatting. Recording each stage per request reveals why a faster model alone may have little effect during busy periods."
+  ],
+  "government-exams": [
+    "Convert a syllabus into a study plan",
+    "Take a sample of 20 arithmetic problems. Suppose you miss six. Three involve setting up ratios, two are calculation slips and one remains unread when time runs out. Each cause calls for a different kind of practice.",
+    "For the next session, draw the quantities in three ratio problems before doing any arithmetic. Then redo two calculations using an estimate to catch slips. Finish with a short timed set. Record the same three categories again so you can see which part changed."
+  ]
+}

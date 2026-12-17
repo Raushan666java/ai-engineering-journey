@@ -1,4 +1,52 @@
 import fs from 'node:fs';
+const lessons = JSON.parse(fs.readFileSync(new URL('./course-lessons.json', import.meta.url), 'utf8'));
+
+// Only reflow overview tables with known headings. Keep data tables and code intact.
+function phoneOverview(text) {
+  return text
+    .replace(
+      /^(## (?:What you’ll practice|Chapter at a Glance|Learning Outcomes|Learning Goals))\n+((?:\|[^\n]+\|[ \t]*(?:\n|$))+)/gm,
+      (whole, heading, table) => {
+        const [header, divider, ...rows] = table
+          .trim()
+          .split('\n')
+          .map((line) =>
+            line
+              .trim()
+              .slice(1, -1)
+              .split('|')
+              .map((cell) => cell.trim()),
+          );
+        if (
+          !rows.length ||
+          !divider.every((cell) => /^:?-+:?$/.test(cell)) ||
+          ![2, 3].includes(header.length) ||
+          rows.some((r) => r.length !== header.length || r.some((cell) => !cell || /<br|\\$/.test(cell)))
+        )
+          return whole;
+        const objectives = /^(?:Objective|LO#?|#|S\.?No\.?)$/i.test(header[0]) && header.length === 2;
+        if (!objectives && !/^(Topic|Aspect|Concept|Feature|Area)$/i.test(header[0])) return whole;
+        const items = rows.map(([name, description, application]) => {
+          const key = name.replace(/\*\*/g, '');
+          if (objectives && /^(?:LO[- ]?)?\d+[.)]?$/i.test(key)) return '- ' + description;
+          return (
+            '**' +
+            key +
+            '**\n\n' +
+            description +
+            (application ? '\n\n' + header[2] + ' — ' + application : '')
+          );
+        });
+        return (
+          heading + '\n\n' + items.join(items.every((s) => s.startsWith('- ')) ? '\n' : '\n\n') + '\n\n'
+        );
+      },
+    )
+    .replace(
+      /^### True\/False\n\n\*\*T\/F 1\*\*: This topic is fundamental to AI engineering\.[^#\x60]{1,1400}### Fill in the Blank\n[^#\x60]{1,500}### Scenario Questions\n[^#\x60]{1,500}### Output Questions\n\n\*\*Output 1\*\*: What is the time complexity of the main algorithm discussed in this chapter\?\n+/gm,
+      '',
+    );
+}
 const openings = JSON.parse(fs.readFileSync(new URL('./course-openings.json', import.meta.url), 'utf8'));
 
 // A named lesson keeps its opening when the catalogue is sorted or expanded.
@@ -104,7 +152,7 @@ export function editLesson(md, id) {
   const result = pieces
     .map((part, i) => {
       if (i % 2) return part;
-      const cleaned = removeFiller(part);
+      const cleaned = phoneOverview(removeFiller(part));
       return cleaned
         .split('\n')
         .map((line) => {
@@ -126,7 +174,17 @@ export function editLesson(md, id) {
   const first = entryIds[course] === id && openings[course];
   if (first) {
     const [prompt, example, reason] = first;
-    return '> **' + prompt + '**\n\n' + example + '\n\n' + reason + '\n\n---\n\n' + clean;
+    const [heading, walkthrough, takeaway] = lessons[course];
+    return [
+      '> **' + prompt + '**',
+      example,
+      reason,
+      '## ' + heading,
+      walkthrough,
+      takeaway,
+      '---',
+      clean,
+    ].join('\n\n');
   }
   const [question, tip] = prompts[id]?.split('\n\n') ?? [];
   if (!question) return clean;

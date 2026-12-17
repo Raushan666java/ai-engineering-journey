@@ -1,4 +1,5 @@
 import {editLesson} from './lesson-voice.mjs';
+import {guide} from './study-guide.mjs';
 /**
  * Build the content API the mobile app reads.
  *
@@ -435,6 +436,7 @@ const manifest = {
 const manifestJson = JSON.stringify(manifest);
 const searchJson = JSON.stringify(search);
 if (WRITE) {
+  fs.writeFileSync(path.join(OUT, 'study-guide.html'), guide(manifest.courses));
   fs.writeFileSync(path.join(OUT, 'manifest.json'), manifestJson);
   fs.writeFileSync(path.join(OUT, 'search.json'), searchJson);
 }

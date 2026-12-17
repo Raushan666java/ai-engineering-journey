@@ -1363,6 +1363,8 @@ D) System bus
 
 **Explanation:** The data bus carries actual data between CPU, memory, and I/O devices. The address bus carries memory addresses. The control bus carries control signals (read/write, interrupt, etc.).
 
+</details>
+
 ---
 
 ## Section B: Programming & OOP (30 Questions)
@@ -2134,6 +2136,8 @@ D) They can be overridden
 
 **Explanation:** Static methods belong to the class (not instances). They can only access static variables/methods directly. They can be called using ClassName.methodName() without creating an object. Static methods cannot be overridden (they can be hidden).
 
+</details>
+
 ---
 
 ## Section C: General Aptitude (20 Questions)
@@ -2530,6 +2534,8 @@ D) with
 **Answer:** B) of
 
 **Explanation:** The correct collocation is "afraid of" something or someone.
+
+</details>
 
 ---
 

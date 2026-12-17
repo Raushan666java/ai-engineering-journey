@@ -575,7 +575,7 @@ Test your understanding with these questions.
 - A) Taylor Otwell
 - B) Rasmus Lerdorf
 - C) Fabien Potencier
-- D) Taylor Otwell
+- D) Guido van Rossum
 **Answer:** A
 
 **2.** Which PHP version does Laravel 13 require?
@@ -641,7 +641,7 @@ Test your understanding with these questions.
 - A) Taylor Otwell
 - B) Rasmus Lerdorf
 - C) Fabien Potencier
-- D) Taylor Otwell
+- D) Guido van Rossum
 **Answer:** A
 
 **2.** Laravel 13 requires which PHP?

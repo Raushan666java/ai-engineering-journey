@@ -26,7 +26,7 @@ Computer networking is the backbone of distributed AI systems. Understanding TCP
 
 ### OSI & TCP/IP Models
 
-Every AI system is a distributed system. Understanding the network stack means understanding where latency comes from and how to reduce it.
+A model can run entirely on one device. When a client calls a remote inference server, the network becomes part of the system. Understanding the network stack means understanding where latency comes from and how to reduce it.
 
 The OSI model has seven layers but AI engineers live in layers 3-7. Layer 3 (IP) handles routing. Layer 4 (TCP/UDP) handles transport. Layer 7 (Application) is where HTTP, gRPC, WebSocket live.
 
@@ -64,7 +64,9 @@ UDP is fire-and-forget. Use it when speed matters more than reliability and you 
 
 ### HTTP/1.1 vs HTTP/2 vs HTTP/3
 
-HTTP/1.1 serializes requests per connection — head-of-line blocking means one slow response holds up others. HTTP/2 introduces multiplexing over a single TCP stream, but TCP head-of-line persists because a lost packet blocks all streams. HTTP/3 uses QUIC over UDP, eliminating TCP-level HOL blocking entirely.
+HTTP/1.1 allows pipelined requests, but the server must send responses in request order. If the first response takes two seconds and the second needs only ten milliseconds, that second response still waits. HTTP/2 multiplexes streams over TCP, where a missing segment can delay several streams. HTTP/3 uses QUIC over UDP. QUIC delivers data in order within each stream, so loss affecting one stream need not stall unrelated streams.
+
+See [HTTP/1.1 pipelining](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3.2) and [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html#section-2).
 
 For AI serving: prefer HTTP/2 for internal services and HTTP/3 for global inference where packet loss is higher.
 
@@ -683,7 +685,7 @@ Client -&gt; Server: ACK</code></pre>
 
 1. What causes HTTP/1.1 head-of-line blocking?
    - A) TCP packet loss
-   - B) A single connection can only process one request at a time
+   - B) Pipelined responses must be returned in request order
    - C) DNS resolution delays
    - D) TLS handshake overhead
    // correct: B
@@ -693,7 +695,7 @@ Client -&gt; Server: ACK</code></pre>
    - B) UDP
    - C) SCTP
    - D) QUIC
-   // correct: B
+   // correct: D
 
 3. In consistent hashing, when a node is removed:
    - A) All keys are rehashed

@@ -836,7 +836,7 @@ C) Big-Theta — it requires both an upper and lower bound match.
 
 <details>
 <summary>Answer&lt;/summary&gt;
-C) Θ(√n). Here a=2, b=4, log_b a = 0.5, f(n) = n^{0.5} = n^{log_b a}. This is Case 2, so T(n) = Θ(n^{0.5} log n)... Wait — f(n) = √n = n^{1/2}, and log_b a = log_4 2 = 1/2. They match, so Case 2 gives Θ(√n log n). The correct answer is B.
+B) Θ(√n log n). Each level doubles the number of calls and quarters the input size, so the work per level stays at √n. There are log₄ n levels. Multiplying gives Θ(√n log n).
 </details>
 
 **Q3.** A dynamic array that doubles when full has what amortized insertion cost?

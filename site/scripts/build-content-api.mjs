@@ -27,10 +27,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {readDiagram, review, supplementQuiz, trimAppendix} from './reader-edition.mjs';
 
 const WRITE = process.argv.includes('--write');
 const SRC = '../docs/courses';
-const OUT = 'static/content';
+const OUT = process.env.READER_OUT || 'static/content';
 
 const NOT_A_CHAPTER = /^(index|readme|visual-notes|template)\.mdx?$/i;
 
@@ -62,10 +63,7 @@ function convertAdmonitions(md) {
 
 /** A Mermaid diagram is a picture; a code block of `flowchart TD` is noise. */
 function flattenMermaid(md) {
-  return md.replace(/```mermaid\r?\n([\s\S]*?)```/g, (_m, diagram) => {
-    const kind = /^\s*(\w+)/.exec(diagram);
-    return `> *Diagram (${kind ? kind[1] : 'diagram'}) - view this chapter on the website to see it drawn.*`;
-  });
+  return md.replace(/```mermaid\r?\n([\s\S]*?)```/g, readDiagram);
 }
 
 /** `[text](../other/01-foo.md)` cannot resolve in the app, so keep `text`. */
@@ -114,7 +112,6 @@ function extractQuiz(md) {
   }
 
   const block = lines.slice(start + 1, end).join('\n');
-
   /** `1. C` style key list, used only when a question carries no key itself. */
   const keyByNumber = new Map();
   for (const line of block.split(/\r?\n/)) {
@@ -216,7 +213,8 @@ function decodeEntities(md) {
 }
 
 function convert(md) {
-  let out = md;
+  let out = md.replace(/^:::[ \t]*$/gm, '');
+  out = out.replace(/^(?:[ \t]*<!--[^\n]*-->[ \t]*\n)+/, '').trimStart();
   out = flattenMermaid(out);
   out = convertAdmonitions(out);
   out = defangRelativeLinks(out);
@@ -349,7 +347,8 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
   const chapters = [];
   for (const file of files.sort()) {
     const raw = fs.readFileSync(file, 'utf8');
-    const body = stripFrontmatter(raw);
+    const source = stripFrontmatter(raw).replaceAll('\r\n', '\n').replaceAll('&lt;/summary&gt;', '</summary>').replaceAll('&lt;/details&gt;', '</details>');
+    const body = trimAppendix(source);
     if (!body.trim()) continue;
 
     const rel = file.split(path.sep).join('/').replace(`${SRC}/${courseId}/`, '');
@@ -358,14 +357,14 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
     const slug = rel.replace(/\.mdx?$/, '').replace(/\//g, '--');
     const id = `${courseId}--${slug}`;
     const words = (body.match(/\S+/g) || []).length;
-    const quiz = extractQuiz(body);
+    const quiz = supplementQuiz(source, extractQuiz(source));
 
     if (quiz.length) {
       quizChapters++;
       quizQuestions += quiz.length;
     }
 
-    const markdown = convert(body);
+    const markdown = review(convert(body), titleOf(body,slug));
     const payload = JSON.stringify({id, title: titleOf(body, slug), markdown});
     const size = Buffer.byteLength(payload, 'utf8');
     bytes += size;
@@ -422,7 +421,7 @@ const search = {
 
 const manifest = {
   version: 1,
-  generated: new Date().toISOString().slice(0, 10),
+  generated: new Date().toISOString(),
   source: 'https://raushan666java.github.io/ai-engineering-journey/',
   chapterBase: 'ch/',
   courses: sorted.map((course) => ({

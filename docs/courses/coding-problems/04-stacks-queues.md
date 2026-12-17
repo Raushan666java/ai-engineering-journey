@@ -52,7 +52,8 @@ flowchart LR
 
 ## Complexity Patterns
 
-```xychart-beta
+```mermaid
+xychart-beta
     title "Stack/Queue Operation Costs"
     x-axis ["Push", "Pop", "Peek", "Get Min", "Enqueue", "Dequeue"]
     y-axis "Time (lower is better)" 0 --> 10

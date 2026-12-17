@@ -167,7 +167,7 @@ ACHIEVEMENTS
 - Patent: "System and Method for Distributed Rate Limiting" (US Patent #12345678)
 - Speaker at JavaOne 2023: "Building Resilient Payment Systems"
 - AWS Certified Solutions Architect — Professional
-</details>
+```
 </details>
 
 ### Quantified Achievement Examples
@@ -268,7 +268,6 @@ Hostel Management Portal | React, Node.js, MongoDB, Docker
 
 ---
 
-```
 ## Section 3: LinkedIn Optimization
 
 ### LinkedIn Profile Checklist

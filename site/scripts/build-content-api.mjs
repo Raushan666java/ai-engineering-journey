@@ -1,3 +1,4 @@
+import {editLesson} from './lesson-voice.mjs';
 /**
  * Build the content API the mobile app reads.
  *
@@ -356,7 +357,8 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
     // unique across nested course folders.
     const slug = rel.replace(/\.mdx?$/, '').replace(/\//g, '--');
     const id = `${courseId}--${slug}`;
-    const words = (body.match(/\S+/g) || []).length;
+    const lesson = editLesson(convert(body), id);
+    const words = (lesson.match(/\S+/g) || []).length;
     const quiz = supplementQuiz(source, extractQuiz(source));
 
     if (quiz.length) {
@@ -364,7 +366,7 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
       quizQuestions += quiz.length;
     }
 
-    const markdown = review(convert(body), titleOf(body,slug));
+    const markdown = review(lesson, titleOf(body,slug));
     const payload = JSON.stringify({id, title: titleOf(body, slug), markdown});
     const size = Buffer.byteLength(payload, 'utf8');
     bytes += size;

@@ -134,7 +134,7 @@ TLS 1.3 completes in one round trip (1-RTT) vs TLS 1.2's 2-RTT. The handshake in
 3. Client verifies the certificate, derives the session key, sends Finished
 4. Server verifies Finished, secure channel established
 
-For AI APIs, TLS termination at the load balancer reduces per-request latency. Session resumption (session tickets) eliminates the handshake entirely for returning clients.
+Think of two visits to the same site. If your browser still has an open connection, it may use it again. If it needs a new connection, a session ticket can let it resume a previous TLS session. Resumption still involves a handshake. See [TLS 1.3 session resumption](https://www.rfc-editor.org/rfc/rfc8446.html#section-2.2).
 
 ```mermaid
 sequenceDiagram
@@ -660,7 +660,7 @@ Client -&gt; Server: ACK</code></pre>
   </summary>
   <div class="tp-qa-answer">
     <p>The client sends <code>ClientHello</code> with supported cipher suites and its key share (ECDHE); the server responds with <code>ServerHello</code>, its certificate, and its key share. The client verifies the certificate, derives the session key, and both sides send <code>Finished</code>. TLS 1.3 completes in one RTT versus two for TLS 1.2.</p>
-    <p>Terminating TLS at the load balancer avoids paying the handshake on every backend hop, and session resumption (session tickets) eliminates the handshake entirely for returning clients. The chapter counts the TLS handshake as 1-2 RTTs of end-to-end inference latency.</p>
+    <p>A load balancer can handle the client connection and reuse separate connections to the backend. Resuming a TLS session reduces the work needed for a new handshake. Reusing an open connection can avoid a new handshake altogether. The chapter counts the TLS handshake as 1-2 RTTs of end-to-end inference latency.</p>
     <p><strong>Interview follow-up</strong>: What is the security trade-off of terminating TLS at the edge?</p>
   </div>
   <button class="tp-qa-mark-btn">📝 Mark Reviewed</button>

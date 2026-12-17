@@ -234,19 +234,19 @@ export function review(md, title) {
       md +
       '\n\n## Practice from memory\n\n' +
       (topics.length >= 2
-        ? 'Pick two of these sections. Explain each with a different example, then describe how the two ideas connect.\n\n' +
+        ? 'Which of these ideas could you explain to a friend? Try the one you’re least sure of first.\n\n' +
           [...new Set(topics)]
             .slice(0, 4)
             .map((t) => '- ' + t)
             .join('\n')
-        : 'Close the lesson and write a short explanation of **' +
+        : 'How would you explain **' +
           title +
-          '**. Add a concrete example. Compare both with the original, correct one omission and try again tomorrow without notes.')
+          '** to a classmate who missed the lesson? Give them an example they can check.')
     );
   }
   return (
     md +
-    '\n\n## Recall without notes\n\nExplain each idea from memory. Open the card to compare your explanation with the chapter, then give a different example.\n\n' +
+    '\n\n## Recall without notes\n\n' +
     chosen
       .map(
         ([label, text]) =>

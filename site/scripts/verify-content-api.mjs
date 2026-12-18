@@ -47,6 +47,8 @@ ok(
 // Every chapter must have a body file, and no body file may be orphaned — an
 // orphan is a chapter the app will never be able to open on a clean install.
 const missing = [];
+const labs = JSON.parse(fs.readFileSync(new URL('./placement-labs.json', import.meta.url), 'utf8'));
+const pendingLabs = new Set(Object.keys(labs));
 const tooBig = [];
 for (const chapter of chapters) {
   const file = path.join(ROOT, 'ch', `${chapter.id}.json`);
@@ -55,10 +57,18 @@ for (const chapter of chapters) {
     continue;
   }
   const size = fs.statSync(file).size;
+  const key = chapter.id.split('--').pop();
+  if (chapter.courseId === 'ai-engineering-placement' && pendingLabs.has(key)) {
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (labs[key].every(text => markdown.includes(text)) && !markdown.includes('## Capstone Project Link')) {
+      pendingLabs.delete(key);
+    }
+  }
   if (size > MAX_CHAPTER) tooBig.push(`${chapter.id} ${kb(size)}`);
 }
 ok('every chapter has a body file', missing.length === 0, missing.slice(0, 3).join(', ') || `${chapters.length} files`);
 
+ok('placement exercises include worked solutions', !pendingLabs.size, [...pendingLabs].join(', '));
 const bodyFiles = new Set(fs.readdirSync(path.join(ROOT, 'ch')).filter((f) => f.endsWith('.json')));
 const expected = new Set(chapters.map((c) => `${c.id}.json`));
 const orphans = [...bodyFiles].filter((f) => !expected.has(f));

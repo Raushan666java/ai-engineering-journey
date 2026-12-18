@@ -148,6 +148,36 @@ function editProse(line) {
 
 const prompts = JSON.parse(fs.readFileSync(new URL('./chapter-prompts.json', import.meta.url), 'utf8'));
 
+const labs = JSON.parse(fs.readFileSync(new URL('./placement-labs.json', import.meta.url), 'utf8'));
+
+function replacePlacementProject(part, id) {
+  if (!id.startsWith('ai-engineering-placement--')) return part;
+  const lab = labs[id.split('--').pop()];
+  if (!lab) return part;
+  const [title, task, solution, followUp] = lab;
+  const activity = ['## ' + title, task, '**Check your work**', solution, '**Try again** ' + followUp].join(
+    '\n\n',
+  );
+  const updated = part.replace(
+    /^## Capstone Project Link\n+\*\*Project\*\*: Apply [^\n]+\n\*\*Goal\*\*: Build a small application that demonstrates understanding of core principles\n\*\*Duration\*\*: 2-4 hours\n\*\*Outcome\*\*: Working implementation with documentation/m,
+    activity,
+  );
+  if (updated === part) return part;
+  // Some source chapters append the same tools, metrics and flashcards to the project.
+  const footer = updated.slice(updated.indexOf(activity) + activity.length);
+  const headings = footer.match(/^## .+$/gm) ?? [];
+  if (
+    footer.trimStart().startsWith('## Flashcards\n\n**Card 1**: What is the core concept of') &&
+    footer.trimEnd().endsWith('about when NOT to use a particular technique.') &&
+    headings
+      .filter((h) => !['## Optimized Implementation', '## Training Workflow'].includes(h))
+      .join('|') ===
+      '## Flashcards|## Research References|## Open-Source Tools|## Debugging Guide|## Mock Interview Section|## Evaluation Metrics|## Real-World Examples|## Next Topic|## Limitations'
+  )
+    return updated.slice(0, -footer.length) + '\n';
+  return updated;
+}
+
 export function editLesson(md, id) {
   const course = id.split('--')[0];
   const pieces = md.split(/(^[ \t]*\x60{3,}[^\n]*\n[\s\S]*?^[ \t]*\x60{3,}[ \t]*$)/gm);
@@ -155,7 +185,7 @@ export function editLesson(md, id) {
   const result = pieces
     .map((part, i) => {
       if (i % 2) return part;
-      const cleaned = phoneOverview(removeFiller(part));
+      const cleaned = replacePlacementProject(phoneOverview(removeFiller(part)), id);
       return cleaned
         .split('\n')
         .map((line) => {

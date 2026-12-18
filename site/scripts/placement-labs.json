@@ -1,0 +1,110 @@
+{
+  "02-operating-systems": [
+    "Trace a lost update",
+    "Two threads each add one to a shared counter that starts at 7. Draw a column for each thread. Let both read before either writes.",
+    "Each thread reads 7, computes 8 and writes 8. One increment disappears. Lock the entire read–modify–write operation and the second thread reads 8, giving 9.",
+    "Move the lock to just the write. Can both threads still read 7?"
+  ],
+  "05-oop-design-patterns": [
+    "Swap the delivery rule",
+    "A shop charges ₹50 for delivery or offers free pickup. Sketch a checkout that asks a delivery strategy for its fee. Run both strategies on a ₹600 basket.",
+    "Delivery returns ₹650 in total and pickup returns ₹600. Checkout owns the addition. Each strategy owns one fee rule.",
+    "Add express delivery for ₹90. Which existing calculation needs to change?"
+  ],
+  "09-binary-trees": [
+    "Find the first shallow leaf",
+    "Draw A with children B and C. Give B one child D. List the nodes visited by a left-to-right breadth-first search that stops at the first leaf.",
+    "The queue starts with A. Removing A adds B and C. Removing B leaves C ahead of D. C has no children, so the search stops there at depth 1.",
+    "Why would a left-first depth-first search return D first?"
+  ],
+  "07-api-design-patterns": [
+    "Keep a feed stable",
+    "Return two posts at a time from IDs 9, 8, 7, 6 in descending order. Insert post 10 after someone reads page one. Compare skipping two rows with requesting IDs below 8.",
+    "Skipping two now returns 8 and 7, repeating 8. Using the last seen ID as a cursor returns 7 and 6. This relies on a unique, stable sort key.",
+    "If two posts share a timestamp, what second field could break the tie?"
+  ],
+  "08-rate-limiting-and-idempotency": [
+    "Retry a timed-out order",
+    "A client sends order A twice with the same key after losing the first response. Both requests fit under the rate limit. Sketch the order table after each attempt.",
+    "Store the key with the order under a unique constraint scoped to the customer. A matching retry returns the original order ID. Both requests can consume quota while creating just one order.",
+    "What should happen if the retry changes the basket but keeps the key?"
+  ],
+  "09-monitoring-and-observability": [
+    "Catch a slow checkout",
+    "Of 100 checkouts, 98 finish in 100 ms and two take 5 seconds. Calculate the mean and the nearest-rank 99th percentile.",
+    "The mean is 198 ms. The 99th sorted observation is 5 seconds. Inspect traces for those two slow requests and compare time spent in the database and payment service.",
+    "Which delay would disappear from view if the dashboard only showed the median?"
+  ],
+  "10-design-url-shortener": [
+    "Force a short-code collision",
+    "Make a test generator return k7, k7, then x2 for two different links. Trace which destination each short code opens.",
+    "Insert k7 for the first link. A unique index rejects the second k7, so retry with x2. The first link still opens its original destination.",
+    "How could two simultaneous requests both pass a separate availability check?"
+  ],
+  "11-design-chatgpt": [
+    "Stop a streaming reply",
+    "Draw a timeline with three text chunks. The user taps Stop after the second chunk, while the third is already in transit.",
+    "Mark this reply as stopped in the client and signal cancellation upstream. Ignore the late chunk using the reply ID. Keep the two visible chunks marked as a partial reply.",
+    "Start a new reply before the old stream closes. Which ID should the screen accept?"
+  ],
+  "12-design-whatsapp": [
+    "Deliver a message twice",
+    "A phone sends message M17. The server stores it, but the acknowledgment gets lost. Draw what happens when the phone reconnects and resends M17.",
+    "Use a stable sender and message ID pair. The server recognizes the retry, confirms the existing record and avoids a second insertion. The receiver can use the same identity to suppress duplicate deliveries.",
+    "Why would deduplicating by text hide two intentional messages saying OK?"
+  ],
+  "02-linear-regression": [
+    "Read a residual",
+    "Use the line y = 20 + 3x to predict delivery minutes for a trip of 4 km. The actual trip took 37 minutes. Calculate actual minus predicted.",
+    "The estimate is 32 minutes, so the residual is +5 minutes. The model underestimated this trip. Its contribution to the sum of squared errors is 25 minutes squared.",
+    "What happens to the squared error if the trip takes 27 minutes instead?"
+  ],
+  "03-logistic-regression": [
+    "Move the decision threshold",
+    "Three messages get spam probabilities of 0.9, 0.6 and 0.4. Only the first is spam. Classify them at thresholds of 0.5 and 0.8.",
+    "At 0.5, the first two are flagged and one is a false alarm. At 0.8, only the first is flagged. The probabilities stayed fixed while the decisions changed.",
+    "If the second message were also spam, which threshold would miss it?"
+  ],
+  "09-behavioral-star-interview": [
+    "Make your contribution clear",
+    "Try telling this practice story in 45 seconds. A team had a flaky test before a release. You had one afternoon to find the cause. The test depended on the local time zone.",
+    "A concrete action sounds like this. “I replayed the same input in two time zones and found the date changed at midnight. I fixed the test clock and ran both cases again. Both passed.” The listener can now tell what you did and how you checked it.",
+    "Use your own experience next. Which result can you support with evidence?"
+  ],
+  "13-math-and-probability-interview": [
+    "Count the possible draws",
+    "A bag holds two red balls and one blue ball. Draw two without replacement. Label the red balls R1 and R2 and list the equally likely unordered pairs.",
+    "The pairs are R1–R2, R1–B and R2–B. Exactly one red appears in two of three pairs, giving 2/3. Counting both draw orders doubles both counts.",
+    "Put the first ball back before drawing again. Why does the probability become 4/9?"
+  ],
+  "14-ml-system-design-interview": [
+    "Spot a feature from the future",
+    "A model predicts at checkout whether an order will arrive late. Rank these features by when they become available. Basket size, promised delivery date, actual dispatch time.",
+    "Basket size and the promised date are known at checkout. Actual dispatch time arrives later. Training with it leaks information the live model cannot use. Rebuild each training row using only facts available at prediction time.",
+    "Which feature becomes usable if you make another prediction at dispatch?"
+  ],
+  "15-faang-company-deep-dives": [
+    "Rehearse a changing constraint",
+    "Give yourself two minutes to explain how to find duplicate IDs in a list. Then have a partner add a constraint. The input is sorted and too large to fit in memory.",
+    "For unsorted input, a set can track distinct IDs. In sorted input, duplicates are adjacent. Compare each ID with the previous one while streaming. You need only constant extra space to detect a repeat.",
+    "What sequence would break the adjacent comparison if the sorting guarantee disappeared?"
+  ],
+  "17-ood-design": [
+    "Model a library loan",
+    "A library owns two copies of one book. Priya borrows copy A and Ravi asks for the same title. Draw the objects needed to decide whether Ravi can borrow it.",
+    "The title describes the book. Copies A and B each have a separate identity. A loan connects Priya to A. B remains available. A single borrowed flag on the title would incorrectly block Ravi.",
+    "Which object should a return operation identify when both copies are out?"
+  ],
+  "18-debugging-code-review": [
+    "Find the skipped item",
+    "Trace a loop that removes negative numbers from an array and increments its index on every iteration. Start with [4, -2, -3, 5].",
+    "Removing -2 shifts -3 into index 1. The loop advances to index 2 and sees 5. The result still contains -3. Filter into a new list or walk backward when removing in place.",
+    "Which test would catch this bug that [4, -2, 5] misses?"
+  ],
+  "19-ai-assisted-coding": [
+    "Challenge a generated solution",
+    "A coding assistant suggests sorting numbers and returning the last item to find the maximum in JavaScript. Try the default array sort on [2, 10, 3].",
+    "The default sort compares strings, giving [10, 2, 3]. The suggested answer is 3. A single pass comparing numbers finds 10 without reordering the input. Decide how an empty list should behave before implementing it.",
+    "Which test would expose a maximum initialized to zero?"
+  ]
+}

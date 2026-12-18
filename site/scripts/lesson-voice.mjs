@@ -3,6 +3,8 @@ const walkthroughs = JSON.parse(
   fs.readFileSync(new URL('./core-walkthroughs.json', import.meta.url), 'utf8'),
 );
 const lessons = JSON.parse(fs.readFileSync(new URL('./course-lessons.json', import.meta.url), 'utf8'));
+const practice = JSON.parse(fs.readFileSync(new URL('./learning-practice.json', import.meta.url), 'utf8'));
+const studyClaims = JSON.parse(fs.readFileSync(new URL('./study-claims.json', import.meta.url), 'utf8'));
 
 // Only reflow overview tables with known headings. Keep data tables and code intact.
 function phoneOverview(text) {
@@ -27,6 +29,18 @@ function phoneOverview(text) {
           rows.some((r) => r.length !== header.length || r.some((cell) => !cell || /<br|\\$/.test(cell)))
         )
           return whole;
+        if (
+          heading === '## Chapter at a Glance' &&
+          header[0] === 'Section' &&
+          /^(Topic|Key Topics|Key Concept|Description|Content)$/.test(header[1]) &&
+          rows.every(([number, topic]) => /^\d+(?:\.\d+)*\.?$/.test(number) && !/[*\x60[\]]/.test(topic))
+        ) {
+          const overview = rows.map(([number, topic, detail]) => {
+            const label = '**' + number + ' · ' + topic + '**';
+            return detail ? label + '\n\n' + header[2] + ' — ' + detail : label;
+          });
+          return heading + '\n\n' + overview.join('\n\n') + '\n\n';
+        }
         const objectives = /^(?:Objective|LO#?|#|S\.?No\.?)$/i.test(header[0]) && header.length === 2;
         if (!objectives && !/^(Topic|Aspect|Concept|Feature|Area)$/i.test(header[0])) return whole;
         const items = rows.map(([name, description, application]) => {
@@ -178,15 +192,55 @@ function replacePlacementProject(part, id) {
   return updated;
 }
 
+// Split plain prose only, retaining every sentence. Avoid lists, inline markup,
+// dialogue, abbreviations, tables and the interior of disclosure cards.
+function readingBreaks(text) {
+  return text
+    .split(/(\n{2,})/)
+    .map((p) => {
+      if (p.length <= 600 || !/^[A-Z]/.test(p) || /[<>{}\[\]|*_\x60"“”]|^\s*[-+#>0-9]|\n[ \t]/m.test(p))
+        return p;
+      const sentences = p.split(/(?<=[a-z]{3}[.!?])\s+(?=[A-Z][a-z])/);
+      const chunks = [];
+      let current = sentences.shift();
+      for (const sentence of sentences) {
+        if (current.length >= 220 && current.length + sentence.length > 380) {
+          chunks.push(current);
+          current = sentence;
+        } else current += ' ' + sentence;
+      }
+      return chunks.length ? [...chunks, current].join('\n\n') : p;
+    })
+    .join('');
+}
+
 export function editLesson(md, id) {
   const course = id.split('--')[0];
+  const first = entryIds[course] === id && openings[course];
+  if (practice[id]) {
+    const { title, a, b, edges, question, answer, practice: task } = practice[id];
+    return [
+      '> **' + (first ? first[0] : prompts[id]) + '**',
+      ...(first ? [...first.slice(1), '---'] : []),
+      '## ' + title,
+      a,
+      b,
+      '**Diagram connections**',
+      edges.map((edge) => '- ' + edge).join('\n'),
+      '## Check your prediction',
+      '<details><summary>' + question + '</summary>\n\n<p>' + answer + '</p>\n\n</details>',
+      '## Try it on your own',
+      task,
+    ].join('\n\n');
+  }
   const pieces = md.split(/(^[ \t]*\x60{3,}[^\n]*\n[\s\S]*?^[ \t]*\x60{3,}[ \t]*$)/gm);
   let inside = false;
   const result = pieces
     .map((part, i) => {
       if (i % 2) return part;
       const cleaned = replacePlacementProject(phoneOverview(removeFiller(part)), id);
-      return cleaned
+      const prose = inside || /<\/?details\b/.test(cleaned) ? cleaned : readingBreaks(cleaned);
+      return prose
         .split('\n')
         .map((line) => {
           if (/<details\b/.test(line)) inside = true;
@@ -197,14 +251,25 @@ export function editLesson(md, id) {
         .join('\n');
     })
     .join('');
-  const clean = result
+  // The learning course also prints study plans in unlabelled text blocks.
+  // Match only reviewed, complete lines, retaining their original indentation.
+  const edited =
+    course === 'learning-course'
+      ? result
+          .split('\n')
+          .map((line) => {
+            const key = line.trim();
+            return Object.hasOwn(studyClaims, key) ? line.replace(key, studyClaims[key]) : line;
+          })
+          .join('\n')
+      : result;
+  const clean = edited
     .replace(/^(?:[ \t]*<!--(?: improved | Clear Language:[^\n]*)-->[ \t]*\n)+/, '')
     .trimStart()
     .replace(/^# [^\n]+\n+/, '')
     .replace(/^> The whole course in one diagram - full notes on the visual notes page\.\n+/m, '')
     .replace(/^> \*\*Previous:\*\* [^\n|]+\| \*\*Next:\*\*[^\n]+\n+/m, '')
     .replace(/^> \*\*Next:\*\*[^\n]+\n+/m, '');
-  const first = entryIds[course] === id && openings[course];
   if (first) {
     const [prompt, example, reason] = first;
     const [heading, walkthrough, takeaway] = lessons[course];

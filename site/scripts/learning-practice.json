@@ -1,0 +1,131 @@
+{
+  "learning-course--01_AI_Setup--AI_Learning_Apps": {
+    "title": "Choose one place to keep your mistakes",
+    "a": "You can have a recording, a screenshot and a chat transcript and still forget which stack operation confused you. Open one note and write the prediction that went wrong. For example, “After I pushed A, B and C, I expected A to come out first.”",
+    "b": "Add the actual result and the reason. C came out first because it was placed on top last. Now you have a question you can answer tomorrow without scrolling through the whole chat.",
+    "edges": [
+      "Prediction → Test · Pop once",
+      "Test → Correction · C comes off first",
+      "Correction → Tomorrow · Change the input"
+    ],
+    "question": "Push 4, push 8, pop once, then push 2. Which value comes off next?",
+    "answer": "2 comes off next. The earlier pop removed 8, so the stack now contains 4 below 2. Save just the step you missed.",
+    "practice": "Find that note from your phone’s home screen. If it takes longer than solving the exercise, simplify where you keep your notes."
+  },
+  "learning-course--01_AI_Setup--AI_Tools_Configuration": {
+    "title": "Ask for the smallest useful hint",
+    "a": "You are tracing binary search on [2, 5, 9, 14, 20]. A tutor prints the entire solution before you choose a midpoint. Close the reply and set a narrower instruction.",
+    "b": "Try this message. “Use inclusive bounds. Ask for my next pair of bounds, wait for my answer, then point out one mistake. Show the full trace only when I ask.” Try it with 14 as the target.",
+    "edges": [
+      "Indices 0 to 4 → Index 2 · Middle value is 9",
+      "Index 2 → Indices 3 to 4 · 14 is larger"
+    ],
+    "question": "The tutor asks for the next lower bound. Would you keep index 2?",
+    "answer": "No. The comparison ruled out 9. With inclusive bounds the next lower bound is 3. Keeping the midpoint can stall the search on a two-element interval.",
+    "practice": "Run a second attempt with 13. Keep a record of which hint helped you finish. If the tutor still reveals the answer, send only one comparison at a time."
+  },
+  "learning-course--01_AI_Setup--AI_Tools_Setup": {
+    "title": "Test the setup with a question you can verify",
+    "a": "Use a notes app, a tutor you already have and a way to check an answer. For a first test, ask what Python prints for list(range(2, 9, 3)). Write your prediction before opening the response.",
+    "b": "Start at 2 and add 3 each time. You get 2, 5 and 8. The next value, 11, is outside the range. In a Python interpreter, run print(list(range(2, 9, 3))) and compare the result with both predictions.",
+    "edges": [
+      "Start at 2 → Add 3 · Reach 5",
+      "Add 3 → Check 8 · Still below 9",
+      "Check 8 → Stop · 11 is too large"
+    ],
+    "question": "Change the stop value to 8. Does 8 still appear?",
+    "answer": "No. Python excludes the stop value, so the output is [2, 5]. That second test distinguishes a correct explanation from a lucky first guess.",
+    "practice": "Keep the question, the output and one sentence about the stop value. Only share the tiny example with the tutor. Keep private project files and credentials out of the chat."
+  },
+  "learning-course--01_AI_Setup--First_AI_Learning_Session": {
+    "title": "Run your first session with a queue",
+    "a": "Set a finish line you can demonstrate. By the end of this session, you should be able to predict who gets served next when people join and leave a line.",
+    "b": "Draw a counter on the left. Asha arrives, then Dev. The clerk serves one customer. Mira arrives while the clerk is busy. Cross out each person as they leave. Dev now stands at the front.",
+    "edges": [
+      "Asha joins → Dev joins · Asha stands first",
+      "Dev joins → Asha leaves · Dev moves forward",
+      "Asha leaves → Mira joins · Mira waits behind Dev"
+    ],
+    "question": "The clerk serves one more customer. Who is left?",
+    "answer": "Mira is left. Dev arrived before Mira, so he was served first. In a standard queue new arrivals join the back and service removes the front.",
+    "practice": "Explain the same sequence to a tutor without the drawing. Ask it to change the arrival order and give you one new case. Finish by explaining why a stack gives a different answer."
+  },
+  "learning-course--01_AI_Setup--Learning_Apps_Install": {
+    "title": "Check that you can get your work back",
+    "a": "Before making an app your main notebook, create a disposable note named Queue check. Add the words “Dev leaves before Mira”, one bullet and a reminder for tomorrow. Close the app and open the note again.",
+    "b": "If your app supports export, save a copy and open it in another reader. Otherwise copy the note to a plain text file. Check the words and bullet separately from the reminder. A text copy often leaves the reminder behind.",
+    "edges": [
+      "Test note → Saved copy · Export or copy the text",
+      "Saved copy → Second reader · Check the contents",
+      "Second reader → Reminder check · Verify the date separately"
+    ],
+    "question": "You can open the file on a second phone. Have you proved the review schedule moved too?",
+    "answer": "No. You proved that the text is readable. Check for a due date in the destination app or set a new reminder there.",
+    "practice": "Before changing devices, keep the original until you can open your copy and find the next review date. Repeat this test for one diagram if you use images."
+  },
+  "learning-course--02_AI_Learning_Basics--AI_Mindset_Coaching": {
+    "title": "Turn a frustrating error into one test",
+    "a": "You wrote a loop to total [3, 7, 2]. It gives 10. Your first thought is “I always get loops wrong.” Write down what the computer actually visited. The running total went from 0 to 3 to 10. The last value never entered the sum.",
+    "b": "Check the stopping condition. In Python, range(len(values) - 1) gives indices 0 and 1 here. Iterating over the values directly includes the final 2. The new total is 12.",
+    "edges": [
+      "Expected 12 → Observed 10 · Difference is 2",
+      "Observed 10 → Trace indices · Only 0 and 1",
+      "Trace indices → Test again · Include index 2"
+    ],
+    "question": "Which tiny input makes the old bug stand out?",
+    "answer": "A single value such as [7]. The old loop runs zero times and returns 0. The corrected loop returns 7.",
+    "practice": "When you ask for coaching, give the tutor your expected result, actual result and smallest failing input. Ask which step to inspect. Keep the working test for the next time you change the loop."
+  },
+  "learning-course--02_AI_Learning_Basics--AI_Powered_Memory": {
+    "title": "Write a card that tests a decision",
+    "a": "“What is a primary key?” becomes familiar after a few reviews. Try this instead. Two students are both named Priya. One has student ID 31 and the other 48. Which field can identify the student who borrowed a book?",
+    "b": "A name alone is ambiguous. If the school guarantees each ID is unique and present, student ID can serve as the primary key. The loan record can reference that ID even if the student changes their name.",
+    "edges": [
+      "Name Priya → Two matches · Name alone is ambiguous",
+      "ID 48 → One student · Unique and present",
+      "Loan → ID 48 · Identifies the borrower"
+    ],
+    "question": "A second school also uses ID 48. How could a shared database tell the two students apart?",
+    "answer": "If each ID is unique within its school, the pair of school ID and student ID identifies one student. A new system-wide ID is another option.",
+    "practice": "Tomorrow, answer the second question first. If you forget the school boundary, add that detail to the card. If you can explain it, try the same idea with seats on different trains."
+  },
+  "learning-course--02_AI_Learning_Basics--AI_Study_Methods": {
+    "title": "Work one case, then change the input",
+    "a": "Watch one pass of a sliding window. In [4, 1, 6, 2], the first three numbers sum to 11. To slide one place, subtract 4 and add 2. The new total is 9. The middle values stayed in the window.",
+    "b": "Draw the two windows on paper. Circle what left and underline what entered. For a fixed width, updating the sum takes one subtraction and one addition after the first window.",
+    "edges": [
+      "4 + 1 + 6 → 11 · First window",
+      "11 → 7 · Remove 4",
+      "7 → 9 · Add 2"
+    ],
+    "question": "Hide the trace. Replace the final 2 with 8. What is the second window’s total?",
+    "answer": "15. Start from 11, remove 4 and add 8. Check independently by adding 1, 6 and 8. If you got 19, you probably kept the outgoing value.",
+    "practice": "Ask a tutor to give you a fresh list with a negative number. Explain what subtracting a negative outgoing value does before checking the answer."
+  },
+  "learning-course--02_AI_Learning_Basics--AI_Time_Optimization": {
+    "title": "Spend your time on the first uncertain step",
+    "a": "Suppose you have 20 minutes before class. You know the definition of a left join, but you keep getting the row count wrong. Spend the first three minutes drawing two customers and two orders, both belonging to Asha.",
+    "b": "Use the next seven minutes to write one output row per match and a row for Dev, who has no order. Spend five minutes checking the three rows. Use the final five to change one order and solve again without looking.",
+    "edges": [
+      "Two customers → Match orders · Asha has two",
+      "Match orders → Keep Dev · One unmatched row",
+      "Keep Dev → Three rows · Count the result"
+    ],
+    "question": "Move one of Asha’s orders to Dev. How many rows does the left join produce now?",
+    "answer": "Two. Both customers now have one match. Dev’s unmatched row disappears when his first order arrives.",
+    "practice": "Let a tutor generate the next tiny table. Keep the prediction and explanation for yourself. Adjust the time split next session based on where you needed help."
+  },
+  "learning-course--02_AI_Learning_Basics--Learning_Science": {
+    "title": "Check what you can reconstruct tomorrow",
+    "a": "Look at a three-step diagram of a browser opening a page. The browser finds the server address, connects to the server and requests the page. While the labels are visible, each step can remind you of the next. Cover them and see where the chain breaks.",
+    "b": "For this example assume a fresh HTTPS visit with no cached address or open connection. Write down the host name, then draw the three steps from memory. Compare your drawing with the model below. Mark the first missing link.",
+    "edges": [
+      "Host name → IP address · DNS lookup",
+      "IP address → Secure connection · Connect and establish TLS",
+      "Secure connection → Page request · Send an HTTP request"
+    ],
+    "question": "Tomorrow you remember the request and the connection but forget how the browser found the address. What should your next practice question be?",
+    "answer": "Ask “Given a host name, how does the browser find an IP address?” Answer it before looking at the diagram. A DNS lookup provides the missing link in this example.",
+    "practice": "Try again on another day with a cached address. Explain which lookup you can skip. Record what you recalled unaided and which step needed a cue. Use those results to decide when to revisit the topic."
+  }
+}

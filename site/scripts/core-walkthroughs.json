@@ -337,5 +337,187 @@
       "B → A · stale information returns",
       "Repeated updates → Metric 16 · route becomes unreachable"
     ]
+  },
+  "operating-systems--09-virtual-memory": {
+    "title": "Follow one load through two lookups",
+    "a": "A program reads virtual page 5 at offset 12. Suppose the translation lookaside buffer (TLB) says page 5 maps to physical frame 19. The offset stays 12. That entry answers where to look.",
+    "b": "The data cache may already hold the bytes for that address. A TLB hit can still accompany a data cache miss. A TLB miss can also be resolved by walking a valid page table without a page fault.",
+    "edges": [
+      "Page 5 → Frame 19 · Translation from the TLB",
+      "Frame 19 → Byte at offset 12 · Check the data cache"
+    ]
+  },
+  "operating-systems--11-file-system-impl": {
+    "title": "Rename a large file without copying it",
+    "a": "Imagine a local Unix file system where the entry draft.mp4 points to inode 42. Rename it to final.mp4 in the same directory, using a name that is free.",
+    "b": "The directory now maps final.mp4 to inode 42. Metadata can change while the same blocks still hold the video. A move across file systems can instead require copying the contents.",
+    "edges": [
+      "draft.mp4 → Inode 42 · Before rename",
+      "final.mp4 → Inode 42 · After rename",
+      "Inode 42 → Video blocks · Same data"
+    ]
+  },
+  "operating-systems--12-secondary-storage": {
+    "title": "Count operations before counting bytes",
+    "a": "Compare one 4 MiB file with 1,024 files of 4 KiB each. Both contain the same number of bytes. Reading the smaller files individually can require 1,024 opens and many metadata lookups.",
+    "b": "A hard disk may also seek between scattered blocks. An SSD avoids mechanical seeks, but opening each file still costs work. Repeat the test with warm caches before attributing the whole difference to storage.",
+    "edges": [
+      "One large file → One open · Read sequentially",
+      "Many small files → Many opens · Look up each name"
+    ]
+  },
+  "operating-systems--13-io-systems": {
+    "title": "Handle a burst without an interrupt per packet",
+    "a": "Suppose 64 packets arrive in a burst. With one interrupt for each packet the CPU enters interrupt handling 64 times. A network driver can instead schedule polling when the first packet arrives.",
+    "b": "In a Linux NAPI-style design, the driver drains a limited batch while device interrupts for that queue are suppressed. If work remains, polling continues. Once the queue drains, notifications can resume.",
+    "edges": [
+      "First packet → Interrupt · Schedule polling",
+      "Polling → Batch · Process up to the budget",
+      "Empty queue → Notifications · Resume interrupts"
+    ]
+  },
+  "operating-systems--14-linux-kernel": {
+    "title": "Trace a request to read four bytes",
+    "a": "A program calls read on descriptor 3 with a buffer and a count of 4. The wrapper passes the arguments to the kernel through a system call. The kernel looks up the open file and checks whether it can be read.",
+    "b": "If only two bytes remain in a regular file, the call can return 2. The next read at the end returns 0. A program that assumes every call fills its buffer can process stale bytes.",
+    "edges": [
+      "Program → Kernel · Request 4 bytes",
+      "Kernel → Open file · Resolve descriptor 3",
+      "Kernel → Program · Report 2 bytes read"
+    ]
+  },
+  "operating-systems--15-shell-scripting": {
+    "title": "Count arguments in a shell command",
+    "a": "Set file=\"week one.txt\" in Bash. With default word splitting, the command wc -l $file passes two names, week and one.txt. The error can look like a missing file even when the original exists.",
+    "b": "Use wc -l -- \"$file\" to pass the name as a single argument. Quoting also prevents wildcard expansion. The double dash ends option parsing for wc.",
+    "edges": [
+      "Unquoted value → Two names · Split at the space",
+      "Quoted value → One name · Keep the space"
+    ]
+  },
+  "operating-systems--16-security": {
+    "title": "Separate a file from its directory entry",
+    "a": "On a Unix system, Mira can read a shared report. Its parent directory grants her search permission but no write permission. She can open the report yet cannot remove its name from that directory.",
+    "b": "Removing a name changes the directory. Normally this requires write and search permission there. A sticky directory, immutable flags and other policy checks can impose extra restrictions.",
+    "edges": [
+      "Open report → File permission · May read contents",
+      "Remove name → Directory permission · May change entries"
+    ]
+  },
+  "operating-systems--17-virtualization": {
+    "title": "Trace a guest operation",
+    "a": "Intel VT-x and AMD-V are processor virtualization extensions from different vendors. Both let a hypervisor run guest instructions directly on a processor while retaining control over selected events.",
+    "b": "Imagine an access to an I/O port configured for interception. The CPU exits guest execution so the hypervisor can handle the operation and resume the guest. The control structures differ between vendors.",
+    "edges": [
+      "Guest → Processor · Execute ordinary instructions",
+      "Intercepted event → Hypervisor · Handle the exit",
+      "Hypervisor → Guest · Resume execution"
+    ]
+  },
+  "operating-systems--18-case-studies": {
+    "title": "Compare a tiny read on Linux and Windows",
+    "a": "A program needs the first 100 bytes of a local file. On Linux it might pass an open file descriptor to read. On Windows it might pass a file handle to ReadFile. Both identify an object opened earlier.",
+    "b": "The Linux virtual file system and Windows I/O manager route the request through different machinery. In either system a cache hit may satisfy the read. Counting API calls alone cannot tell you how many disk operations occurred.",
+    "edges": [
+      "Linux descriptor → read · Request 100 bytes",
+      "Windows handle → ReadFile · Request 100 bytes",
+      "Cached data → Caller · A disk read may be unnecessary"
+    ]
+  },
+  "data-structures--11-graphs": {
+    "title": "Choose a representation for four towns",
+    "a": "A, B, C and D have just two undirected roads, A–B and A–D. A full adjacency matrix reserves 16 cells. An adjacency list stores four neighbor entries plus the four list headers.",
+    "b": "To test whether B connects to D, inspect one matrix cell or search B’s neighbors. If nearly every pair is connected and you ask about pairs constantly, a matrix can be worth its space. For a sparse graph, lists make visiting actual neighbors cheaper.",
+    "edges": [
+      "Town A → Town B · Road exists",
+      "Town A → Town D · Road exists",
+      "Town C → Empty list · No roads"
+    ]
+  },
+  "data-structures--12-graph-traversals": {
+    "title": "Distinguish a return edge from a shortcut",
+    "a": "Start depth-first search at A and follow A to B to C. Finish C and B. Now follow the direct edge from A to C. C was visited earlier, but it is no longer on the active path. This edge alone proves no cycle.",
+    "b": "Start over and add an edge from C to A. While exploring C, A is still active. That edge closes a directed cycle. A three-color array can encode unseen, active and finished states.",
+    "edges": [
+      "A → B · Begin the path",
+      "B → C · A is still active",
+      "C → A · Return to an active ancestor"
+    ]
+  },
+  "c-programming--12-file-handling": {
+    "title": "Stop on the result of the read",
+    "a": "Suppose a file contains just the letter K. The first fgetc call returns the character value. The next call returns EOF. Only after that failed read does the end-of-file indicator report that you reached the end.",
+    "b": "Keep the return value in an int so it can represent both a byte and EOF. Process the byte only after a successful read. If the call returns EOF, check ferror to distinguish a read failure from normal completion.",
+    "edges": [
+      "First call → K · Process once",
+      "Second call → EOF · Stop reading",
+      "EOF → Error check · Inspect ferror"
+    ]
+  },
+  "system-design--11-lld-design-patterns": {
+    "title": "Price delivery before choosing a pattern",
+    "a": "A shop charges ₹40 below ₹500 and offers free delivery from ₹500. A function taking the subtotal can express both cases. Check ₹499 and ₹500 before creating any new types.",
+    "b": "Now three carriers each need their own credentials, rate table and test doubles. A shared quote interface lets checkout call the chosen carrier without knowing those details. The new dependency is the reason to separate the policies.",
+    "edges": [
+      "₹499 basket → ₹40 fee · Below threshold",
+      "₹500 basket → Free delivery · Threshold reached"
+    ]
+  },
+  "computer-networks--18-modern": {
+    "title": "Investigate a latency alert",
+    "a": "A campus network usually sees 12 ms round trips at noon. Today a monitoring model flags 80 ms. Check whether the delay appears on every building’s path or only on traffic through one access point.",
+    "b": "If wired traffic stays near 12 ms while one wireless segment slows down, inspect its channel utilization and retransmissions. The anomaly identifies where to investigate. It cannot establish the cause by itself.",
+    "edges": [
+      "Latency history → Expected range · Compare similar hours",
+      "80 ms sample → Alert · Outside the usual range",
+      "Alert → Wired comparison · Narrow the search"
+    ]
+  },
+  "oop-cpp--05-polymorphism": {
+    "title": "Predict the call during construction",
+    "a": "Suppose Base defines a virtual label function returning Base. Derived overrides it to return Derived. The Base constructor calls label while building a Derived object. At that point the call uses the Base implementation.",
+    "b": "After construction, calling label through a Base reference to that same object uses Derived. The later override may depend on members that were not initialized when the base constructor ran.",
+    "edges": [
+      "Base constructor → Base label · Derived part is unfinished",
+      "Completed object → Derived label · Dispatch through a base reference"
+    ]
+  },
+  "oop-cpp--10-stl-algorithms": {
+    "title": "Jump to the middle of a container",
+    "a": "A vector iterator can jump ahead by 500 positions in constant time. A list iterator has to follow links one by one. Both containers let you visit every value, but their iterators promise different operations.",
+    "b": "std::sort requires random-access iterators. Use the list member function values.sort() on a std::list. It can reorder nodes without needing random access.",
+    "edges": [
+      "Vector → std::sort · Random access available",
+      "List → values.sort() · Follow and reorder links"
+    ]
+  },
+  "oop-cpp--16-design-patterns": {
+    "title": "Decide what varies in a document exporter",
+    "a": "A report generator delegates creation of one chart to a subclass. That is a use for Factory Method. A theme must instead supply a matching chart, legend and font together. An Abstract Factory can supply that family.",
+    "b": "If the challenge is assembling one complex report through steps such as adding sections, charts and an optional appendix, a Builder can hold the intermediate state. Ask what the caller needs to vary before naming a pattern.",
+    "edges": [
+      "One creation hook → Factory Method · Subclass chooses",
+      "Matching components → Abstract Factory · Choose a family",
+      "Assembly steps → Builder · Construct a report"
+    ]
+  },
+  "interview-preparation--04-database-sql-interview": {
+    "title": "Make the tie rule explicit",
+    "a": "Salaries are 90, 90, 90, 75 and 60. The second row in descending order still shows 90. The second distinct salary is 75. Ask the interviewer which result they expect.",
+    "b": "DENSE_RANK over descending salary assigns 1, 1, 1, 2 and 3. Filter rank 2 in an outer query to return everyone earning 75. If all salaries tie, that filter returns no rows. Clarify whether a single NULL is required instead.",
+    "edges": [
+      "Three 90s → Rank 1 · Same salary",
+      "75 → Rank 2 · Next distinct value",
+      "60 → Rank 3 · Third distinct value"
+    ]
+  },
+  "interview-preparation--08-mock-interview-scenarios": {
+    "title": "Recover with a tiny input",
+    "a": "You are solving two-sum for target 8. You forget whether to insert a value into the map before looking for its partner. Say “I want to check that I never reuse the same index. Let me try a single 4.”",
+    "b": "If you insert first, that 4 can match itself. Look for its partner first and insert only after a miss. With [4, 4], the second element can then find the first. You have explained the invariant and tested the edge case.",
+    "edges": [
+      "First 4 → No partner · Store index 0",
+      "Second 4 → Find index 0 · Return indices 0 and 1"
+    ]
   }
 }

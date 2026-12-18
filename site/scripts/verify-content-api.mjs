@@ -49,6 +49,11 @@ ok(
 const missing = [];
 const labs = JSON.parse(fs.readFileSync(new URL('./placement-labs.json', import.meta.url), 'utf8'));
 const pendingLabs = new Set(Object.keys(labs));
+const lessons = {
+  ...JSON.parse(fs.readFileSync(new URL('./learning-practice.json', import.meta.url), 'utf8')),
+  ...JSON.parse(fs.readFileSync(new URL('./core-walkthroughs.json', import.meta.url), 'utf8')),
+};
+const pendingLessons = new Set(Object.keys(lessons));
 const tooBig = [];
 for (const chapter of chapters) {
   const file = path.join(ROOT, 'ch', `${chapter.id}.json`);
@@ -57,6 +62,13 @@ for (const chapter of chapters) {
     continue;
   }
   const size = fs.statSync(file).size;
+  if (pendingLessons.has(chapter.id)) {
+    const lesson = lessons[chapter.id];
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const expected = [lesson.title, lesson.a, lesson.b, ...lesson.edges];
+    if (lesson.question) expected.push('<summary>' + lesson.question + '</summary>', lesson.answer, lesson.practice);
+    if (lesson.edges.length >= 2 && expected.every(text => markdown.includes(text))) pendingLessons.delete(chapter.id);
+  }
   const key = chapter.id.split('--').pop();
   if (chapter.courseId === 'ai-engineering-placement' && pendingLabs.has(key)) {
     const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -69,6 +81,7 @@ for (const chapter of chapters) {
 ok('every chapter has a body file', missing.length === 0, missing.slice(0, 3).join(', ') || `${chapters.length} files`);
 
 ok('placement exercises include worked solutions', !pendingLabs.size, [...pendingLabs].join(', '));
+ok('worked lessons include their diagrams and practice', !pendingLessons.size, [...pendingLessons].join(', '));
 const bodyFiles = new Set(fs.readdirSync(path.join(ROOT, 'ch')).filter((f) => f.endsWith('.json')));
 const expected = new Set(chapters.map((c) => `${c.id}.json`));
 const orphans = [...bodyFiles].filter((f) => !expected.has(f));

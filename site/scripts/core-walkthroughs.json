@@ -1,0 +1,341 @@
+{
+  "data-structures--02-arrays": {
+    "title": "Calculate the address before reading the value",
+    "a": "An array starts at byte 1000. Each element occupies four bytes. Index 0 starts at 1000, index 1 at 1004 and index 3 at 1012. To find index 3, multiply its index by the element size and add the base address.",
+    "b": "The same calculation locates index 900. No earlier element has to be read. This is the constant-time part of array access. Finding the position of an unknown value is a different operation and can still require a scan.",
+    "edges": [
+      "Index 3 → Byte offset · 3 × 4 = 12",
+      "Base address 1000 → Target address · 1000 + 12 = 1012"
+    ]
+  },
+  "data-structures--04-doubly-linked-list": {
+    "title": "Reverse the links without losing the next node",
+    "a": "Start at A in A ⇄ B ⇄ C. Save A’s original next pointer before swapping its next and previous pointers. Continue to B using the saved pointer, then do the same at C. The old tail C becomes the new head.",
+    "b": "The number of temporary pointers stays fixed. A singly linked list can also be reversed iteratively with constant extra space. The extra memory in a recursive solution comes from pending calls on the stack, not from the absence of a previous pointer.",
+    "edges": [
+      "Old head A → Save B · remember the original next node",
+      "Node B → Save C · swap B’s two links",
+      "Old tail C → New head C · follow next to B and A"
+    ]
+  },
+  "data-structures--05-stacks": {
+    "title": "Order matters when popping operands",
+    "a": "Evaluate the postfix expression 8 3 2 × −. Push 8, 3 and 2. At ×, take 2 and 3 off the stack, multiply them and push 6. The stack now holds 8 below 6.",
+    "b": "At −, the first value removed is the right operand. Compute 8 − 6 to get 2. Reversing the operands gives −2. Addition and multiplication hide this mistake, so include subtraction in a test case.",
+    "edges": [
+      "Input 8 3 2 → Stack · bottom to top is 8, 3, 2",
+      "Multiply → Stack · 8, 6",
+      "Subtract → Result · 8 − 6 = 2"
+    ]
+  },
+  "data-structures--06-queues": {
+    "title": "Distinguish full from empty after wrapping",
+    "a": "In a four-slot circular buffer, let head point to the next item to read and tail to the next free slot. Start with both at zero. After four writes, tail would wrap to zero. Now full and empty would look identical if these two indices were the only state.",
+    "b": "One design stops after three writes, when advancing tail would hit head. Another keeps an item count and can use all four slots. Reserving a slot is a choice about how to represent state.",
+    "edges": [
+      "Empty → Three writes · head 0, tail 3",
+      "Tail 3 → Next index 0 · equal to head",
+      "Reserved-slot design → Full · reject another write"
+    ]
+  },
+  "data-structures--08-binary-trees": {
+    "title": "The order comes from two rules",
+    "a": "Take a binary search tree with root 8, left child 3 and right child 10. Put 6 to the right of 3. Inorder traversal visits the left subtree, then the node, then the right subtree. The left subtree contributes 3 and 6 before the root is visited.",
+    "b": "The result is 3, 6, 8, 10. If you move 10 into the left subtree, the traversal still runs, but the result need no longer be sorted. The search-tree ordering rule is doing as much work as the traversal order.",
+    "edges": [
+      "Left subtree → Output · 3, 6",
+      "Root → Output · append 8",
+      "Right subtree → Output · append 10"
+    ]
+  },
+  "algorithms--02-searching": {
+    "title": "Find the first match by keeping the left half alive",
+    "a": "Search [2, 4, 4, 4, 9] for the first 4. Use a half-open range from 0 up to 5. The middle index 2 matches. Keep 2 as the right boundary because the first 4 could still be earlier.",
+    "b": "Index 1 also matches, so move the boundary to 1. Index 0 holds 2, so move the left boundary to 1. Both boundaries meet there. Check that the returned position is inside the array and contains 4. The same search for a missing value gives its insertion position.",
+    "edges": [
+      "Range [0, 5) → Range [0, 2) · middle value 4",
+      "Range [0, 2) → Range [0, 1) · keep searching left",
+      "Range [0, 1) → Index 1 · 2 is smaller than 4"
+    ]
+  },
+  "algorithms--03-sorting-nlogn": {
+    "title": "Merge two runs with a pair of cursors",
+    "a": "Start with [1, 4, 7] and [2, 4, 6]. Compare only the front items. Copy 1 and advance the left cursor. Copy 2 and advance the right cursor. Both fronts now show 4.",
+    "b": "Copy the left 4 first if you need equal values to keep their original order across the two runs. Every copy advances one cursor. Once one run is empty, append the rest of the other run without comparing it again.",
+    "edges": [
+      "Two sorted runs → Output 1, 2 · advance the smaller front",
+      "Equal fronts → Output 4, 4 · take the left item first",
+      "Remaining fronts → Output 6, 7 · finish the merge"
+    ]
+  },
+  "algorithms--06-greedy": {
+    "title": "A local saving can cost an extra coin",
+    "a": "For a total of 6 with denominations 1, 3 and 4, the largest usable coin is 4. It leaves 2, which needs two more coins. Starting with 3 leaves another 3. Two coins beat three.",
+    "b": "One coin cannot make 6, so two is optimal here. A counterexample like this rules out a general claim that largest-first always wins. To justify a greedy strategy, show why choosing its first step preserves an optimal solution.",
+    "edges": [
+      "Choose 4 → Remainder 2 · two more coins",
+      "Choose 3 → Remainder 3 · one more coin"
+    ]
+  },
+  "algorithms--07-dp-intro": {
+    "title": "Draw one box for each distinct subproblem",
+    "a": "With F(0) = 0 and F(1) = 1, computing F(5) needs F(4) and F(3). Computing F(4) also needs F(3). A recursive call tree draws F(3) twice, even though the inputs and result are identical.",
+    "b": "Store each finished answer under its input. The next call for F(3) can reuse 2. Working upwards gives 0, 1, 1, 2, 3, 5. If only the last value matters, each new result needs only the previous two.",
+    "edges": [
+      "F(5) → F(4) · first dependency",
+      "F(5) → F(3) · shared result",
+      "F(4) → F(3) · reuse the same box"
+    ]
+  },
+  "algorithms--08-dp-knapsack": {
+    "title": "Compare taking one item with leaving it behind",
+    "a": "A bag holds 5 kg. The items weigh 4, 3 and 2 kg and are worth 7, 6 and 4 points. The single most valuable item leaves 1 kg unused. The other two fit together and earn 10.",
+    "b": "For each item, compare the best score without it against its value plus the best score for the remaining capacity using earlier items. In a one-dimensional 0/1 knapsack table, update capacities from high to low so the same item cannot be selected twice.",
+    "edges": [
+      "Take 4 kg → Score 7 · 1 kg left",
+      "Take 3 kg → Remaining capacity 2 kg · score 6",
+      "Remaining capacity 2 kg → Score 10 · take 2 kg"
+    ]
+  },
+  "operating-systems--02-processes": {
+    "title": "Separate the process from its program",
+    "a": "A shell starts a child with process ID 814. The child calls exec to run a text editor. After a successful call, process 814 is running the editor. The old program’s instructions, stack and heap have been replaced.",
+    "b": "The parent can still wait for child 814. If exec fails, the child continues in the old program and can handle the error. Code immediately after a successful exec never runs in the old program.",
+    "edges": [
+      "Shell → Child 814 · fork creates another process",
+      "Child 814 → Editor 814 · exec replaces the program"
+    ]
+  },
+  "operating-systems--03-cpu-scheduling": {
+    "title": "Measure the delay a user actually feels",
+    "a": "Job A arrives at time 0 and needs 8 ms. Job B arrives at time 1 and needs 2 ms. Under first-come, first-served scheduling, B starts at time 8 and finishes at 10. Its response time is 7 ms and its turnaround time is 9 ms.",
+    "b": "Now use a 2 ms round-robin quantum and ignore switching costs. B gets the processor at time 2, so its first response takes 1 ms. Always subtract the arrival time before comparing policies.",
+    "edges": [
+      "B arrives at 1 → First-come start at 8 · waits 7 ms",
+      "B arrives at 1 → Round-robin start at 2 · waits 1 ms"
+    ]
+  },
+  "operating-systems--04-threads": {
+    "title": "Find the data that two workers share",
+    "a": "Two threads in one process each have a local variable called index. Each function call has its own local slot. Both threads also hold references to the same results list on the heap. Writing to that list can affect what the other thread sees.",
+    "b": "A separate stack protects the local slot from ordinary use by another call. It does not automatically make an object reached through a local reference private. Draw the references before deciding which operations need coordination.",
+    "edges": [
+      "Worker A → Shared list · through its own reference",
+      "Worker B → Shared list · through a different reference"
+    ]
+  },
+  "operating-systems--05-synchronization": {
+    "title": "Trace a lost update in three steps",
+    "a": "A counter starts at 10. Worker A reads 10. Before A writes anything, worker B also reads 10. Each adds one locally and writes 11. Both increments ran, yet the stored value rose only once.",
+    "b": "Protect the whole read, modify and write sequence with the same mutex, or use an appropriate atomic increment. Locking only the final write leaves both workers free to compute from the same old value.",
+    "edges": [
+      "Counter 10 → Worker A · reads 10",
+      "Counter 10 → Worker B · also reads 10",
+      "Worker A → Counter 11 · first write",
+      "Worker B → Counter 11 · overwrites with the same value"
+    ]
+  },
+  "operating-systems--07-deadlocks": {
+    "title": "Draw the wait before calling it a deadlock",
+    "a": "Worker A holds the printer and needs the file lock. Worker B holds the file lock and needs the printer. If each resource has one owner and neither worker can release its resource until the other request succeeds, both are stuck.",
+    "b": "Give both workers the same acquisition order, file first and printer second. A worker waiting for the file can no longer hold the printer. This removes the circular wait for these two resources. Slow progress alone would not prove deadlock.",
+    "edges": [
+      "Worker A → File lock · requested",
+      "File lock → Worker B · currently owns it",
+      "Worker B → Printer · requested",
+      "Printer → Worker A · currently owns it"
+    ]
+  },
+  "operating-systems--08-memory-management": {
+    "title": "Split an address at a page boundary",
+    "a": "With 4,096-byte pages, virtual address 4,100 lies four bytes into virtual page 1. Suppose the page table maps that page to physical frame 9. The physical address is 9 × 4,096 + 4 = 36,868.",
+    "b": "The page number changes during translation and the offset stays four. The next virtual page might map to frame 2. A loop can walk consecutive virtual addresses while the physical frames are far apart.",
+    "edges": [
+      "Virtual address 4100 → Page 1 · offset 4",
+      "Page 1 → Frame 9 · page table lookup",
+      "Frame 9 → Physical address 36868 · add the original offset"
+    ]
+  },
+  "database-management-systems--02-er-model": {
+    "title": "Identify a row that depends on another row",
+    "a": "Apartment 12 exists in both building A and building B. The apartment number alone cannot identify a home. Use the pair of building ID and apartment number. This is a useful model for a weak entity whose identity depends on its owner.",
+    "b": "When removing a building record, decide what happens to its apartments. A foreign key can block deletion or a chosen cascade can remove dependent rows. The diagram describes the dependency. The deletion rule records a separate business decision.",
+    "edges": [
+      "Building A → Apartment A12 · local number 12",
+      "Building B → Apartment B12 · the same local number"
+    ]
+  },
+  "database-management-systems--03-relational-model": {
+    "title": "Work backwards from the columns you need",
+    "a": "A course table has course ID, department and title. You want the titles of courses offered by CS. First keep only rows whose department is CS. Then keep only the title column. These operations are called selection and projection.",
+    "b": "If you project away department first, you lose the information needed for the filter. In classical relational algebra projection also removes duplicates. In SQL, use DISTINCT when identical titles should appear only once.",
+    "edges": [
+      "Course rows → CS rows · selection filters rows",
+      "CS rows → Titles · projection chooses columns"
+    ]
+  },
+  "database-management-systems--04-sql-basics": {
+    "title": "Read a filter against three actual values",
+    "a": "A results table contains scores 72, 38 and NULL. The condition score >= 40 accepts 72 and rejects 38. For the missing score the comparison is unknown. A WHERE clause keeps only rows for which the condition is true.",
+    "b": "Counting scores below 40 therefore counts one failure. It cannot tell you that a result is missing. Use IS NULL to report missing scores separately. Giving the missing score a zero would silently change the meaning of the data.",
+    "edges": [
+      "Score 72 → Included · comparison is true",
+      "Score 38 → Excluded · comparison is false",
+      "Missing score → Excluded · comparison is unknown"
+    ]
+  },
+  "database-management-systems--05-sql-joins": {
+    "title": "Count the output rows before writing SQL",
+    "a": "Asha has two orders and Dev has none. Start with one customer row for each. An inner join on customer ID produces two rows, both for Asha. A left join starting from customers adds a third row for Dev, with empty order fields represented by NULL.",
+    "b": "Group the left join by customer ID. COUNT(*) counts Dev’s placeholder row as one. COUNT(orders.id) returns zero for Dev because it ignores NULL values. Use a non-nullable order ID when you want to count actual orders.",
+    "edges": [
+      "Asha → Order 17 · first match",
+      "Asha → Order 21 · second match",
+      "Dev → NULL order · preserved by the left join"
+    ]
+  },
+  "database-management-systems--06-sql-advanced": {
+    "title": "Calculate a running total without losing rows",
+    "a": "Three transactions arrive in order for 40, 15 and 20 units. A grouped sum gives one row containing 75. A window sum ordered by transaction sequence can keep all three rows and display 40, 55 and 75 beside them.",
+    "b": "If two transactions share a timestamp, add a unique tie-breaker to the ordering. Use a ROWS frame from unbounded preceding through the current row for a per-row running total. Otherwise equal ordering values can share a total under a range-based frame.",
+    "edges": [
+      "First transaction → Total 40 · start with 40",
+      "Second transaction → Total 55 · add 15",
+      "Third transaction → Total 75 · add 20"
+    ]
+  },
+  "database-management-systems--07-normalization": {
+    "title": "Look for a fact stored in too many places",
+    "a": "An enrollment table stores student ID, course ID and course title. One thousand students take the same course, so its title appears a thousand times. A rename can leave different titles attached to the same course ID.",
+    "b": "Assuming course ID determines title, move the title to a Courses table keyed by course ID. Keep student ID and course ID together in Enrollments. The rename now changes one row. Joining on course ID reconstructs the list when it is needed.",
+    "edges": [
+      "Enrollment → Course ID · identifies the course",
+      "Course ID → Course title · one authoritative row"
+    ]
+  },
+  "computer-networks--02-physical-layer": {
+    "title": "Separate sending time from travel time",
+    "a": "A 1,500-byte frame contains 12,000 bits. On a 12 megabit-per-second link it takes 1 ms to put those bits onto the link. If the signal crosses 200 km at 200,000 km per second, propagation adds another 1 ms.",
+    "b": "Ignoring other delays, the last bit arrives after 2 ms. Doubling the bit rate cuts transmission to 0.5 ms while the travel time stays 1 ms. A faster link can help without changing the speed of the signal.",
+    "edges": [
+      "Frame → Link · 1 ms to transmit",
+      "Link → Receiver · 1 ms of propagation"
+    ]
+  },
+  "computer-networks--03-datalink-layer": {
+    "title": "Estimate how much data fits in flight",
+    "a": "At 10 megabits per second with a round trip of 40 ms, a sender can put about 400,000 bits on the path before feedback returns. Divide by eight to get 50,000 bytes. This product estimates the outstanding data needed to keep the link busy.",
+    "b": "With 1,000-byte frames that is about 50 frames in flight. This estimate ignores headers, losses and extra acknowledgement delay. A smaller window can leave the sender waiting for permission even when the link has capacity.",
+    "edges": [
+      "10 million bits per second → 400000 bits · multiply by 0.04 seconds",
+      "400000 bits → 50000 bytes · divide by eight",
+      "50000 bytes → 50 frames · 1000 bytes each"
+    ]
+  },
+  "computer-networks--05-ethernet-switching": {
+    "title": "Learn from the source address",
+    "a": "A frame from A to B arrives on port 1. The switch records that A is reachable on port 1. With no entry for B, it floods the unknown unicast to eligible forwarding ports in the same VLAN except the incoming port.",
+    "b": "When B replies on port 3, the switch learns B’s location. It already knows where A is, so it can send the reply directly to port 1. The switch learned both locations by watching senders.",
+    "edges": [
+      "First frame from A → Port 1 entry · learn A",
+      "Reply from B → Port 3 entry · learn B",
+      "Reply addressed to A → Port 1 · forward using the learned entry"
+    ]
+  },
+  "computer-networks--08-transport-layer": {
+    "title": "Distinguish a byte stream from a message",
+    "a": "A sender writes the three bytes ABC and then the two bytes DE to a TCP connection. The receiver might read AB followed by CDE, or all five bytes at once. TCP preserves the order of bytes but does not promise one read per write.",
+    "b": "If the application needs two separate messages, it can prefix each one with its length. The reader collects enough bytes to read the length and then continues until it has the full payload. A short read is normal.",
+    "edges": [
+      "Writes ABC and DE → TCP stream · ABCDE",
+      "TCP stream → Possible first read · AB",
+      "TCP stream → Possible next read · CDE"
+    ]
+  },
+  "algorithms--04-sorting-linear": {
+    "title": "Use a small range of marks as an index",
+    "a": "For marks [4, 2, 4, 0], make five counters labelled 0 through 4. After one pass the counts are [1, 0, 1, 0, 2]. Read the labels in order, repeating each label as often as its counter says. The result is [0, 2, 4, 4].",
+    "b": "The work includes both counting the n inputs and scanning the k possible values. That gives O(n + k). Allocating a billion counters for four widely separated values would waste space. The small range is what makes this method useful.",
+    "edges": [
+      "Four marks → Counters · add one at each matching index",
+      "Counters → Ordered marks · repeat each label by its frequency"
+    ]
+  },
+  "algorithms--05-divide-conquer": {
+    "title": "Add the work across one level",
+    "a": "Split eight values into two groups of four, then four groups of two, then single items. Merging pairs of single items touches eight values in total. Merging the pairs into groups of four touches eight again. The final merge touches another eight.",
+    "b": "There are three merge levels for eight items. Each level costs work proportional to the whole input even as the number of groups changes. This is the source of the n log n running time for merge sort.",
+    "edges": [
+      "Eight singletons → Four pairs · process eight items",
+      "Four pairs → Two groups · process eight items",
+      "Two groups → One sorted run · process eight items"
+    ]
+  },
+  "data-structures--03-singly-linked-list": {
+    "title": "Trace the two pointers before testing equality",
+    "a": "Take a list A → B → C → B. Start both pointers at A. Move the slow pointer once and the fast pointer twice. They land at B and C. On the next round both land at C, which reveals a cycle.",
+    "b": "Checking equality before either pointer moves would report a cycle in every nonempty list. On a one-node self-loop both pointers return to that node after moving. On a one-node list ending in null the fast pointer cannot make the required moves.",
+    "edges": [
+      "Start A → First round · slow B, fast C",
+      "First round → Second round · both at C"
+    ]
+  },
+  "data-structures--07-hash-tables": {
+    "title": "Bound the places a lookup must inspect",
+    "a": "Imagine each key has two possible slots determined by two hash functions. For key 27 those slots are 2 and 9. Checking both slots is enough to find the key or prove it absent in a basic two-choice cuckoo table with one key per slot.",
+    "b": "The fixed lookup cost moves work into insertion. If both slots are occupied, inserting a new key can displace another key and trigger a chain of moves. A cycle can force a rebuild. A chained hash table instead may need to scan a long bucket during lookup.",
+    "edges": [
+      "Key 27 → Slot 2 · first candidate",
+      "Key 27 → Slot 9 · second candidate"
+    ]
+  },
+  "operating-systems--06-semaphores-monitors": {
+    "title": "Use a permit to signal that work is ready",
+    "a": "A worker starts with a semaphore count of zero. It waits before reading a buffer. A producer fills the buffer and signals the semaphore. The waiting worker can now acquire a permit and read the completed value.",
+    "b": "The producer and consumer are different threads. This handoff is useful for signalling. With a mutex, the owner that acquired the lock is normally responsible for releasing it. A binary semaphore can limit entry to one thread, but that alone does not enforce ownership.",
+    "edges": [
+      "Worker → Empty semaphore · wait",
+      "Producer → Buffer · write value",
+      "Producer → Semaphore · release permit",
+      "Semaphore → Worker · allow read"
+    ]
+  },
+  "database-management-systems--08-higher-nf": {
+    "title": "Separate independent lists of facts",
+    "a": "A student speaks Hindi and English and plays chess and tennis. Recording every language and sport together produces four rows. Adding a third language requires two more rows even though nothing about the sports changed.",
+    "b": "If the two lists are independent, store student-language pairs and student-sport pairs separately. This is the kind of redundancy fourth normal form addresses. If each sport has a particular coaching language, splitting the relation this way could invent combinations that never existed.",
+    "edges": [
+      "One student → Languages · Hindi and English",
+      "One student → Sports · chess and tennis"
+    ]
+  },
+  "computer-networks--04-mac": {
+    "title": "Two devices hear silence together",
+    "a": "On a shared wireless channel, two stations can both observe an idle medium. If both send at the same instant their signals can overlap at the receiver. Listening alone cannot guarantee that the next transmission will succeed.",
+    "b": "In a simplified contention example one station draws a backoff of two slots and the other draws five. The first sends when its counter reaches zero. The second freezes its remaining counter while the medium is busy and resumes after the required idle period.",
+    "edges": [
+      "Idle medium → Station A · two slots",
+      "Idle medium → Station B · five slots",
+      "Station A sends → Station B waits · three slots remain"
+    ]
+  },
+  "computer-networks--06-network-layer": {
+    "title": "Read a prefix as a block of addresses",
+    "a": "An IPv4 /24 leaves eight bits for addresses inside its block. That gives 256 addresses. Extending the prefix by one bit makes two /25 blocks of 128 addresses each. In 192.0.2.0/24 the second block starts at 192.0.2.128.",
+    "b": "Subnetting divides the original block. Combining the two aligned /25 prefixes into their shared /24 reverses the operation for route aggregation. Two arbitrary blocks of the same size need not share a prefix that covers exactly those blocks.",
+    "edges": [
+      "192.0.2.0/24 → 192.0.2.0/25 · addresses 0 through 127",
+      "192.0.2.0/24 → 192.0.2.128/25 · addresses 128 through 255"
+    ]
+  },
+  "computer-networks--07-routing": {
+    "title": "Trace a stale route after a link fails",
+    "a": "Router A once reached a destination directly. Router B learned to reach it through A. The direct link fails, but B still advertises its old route. If A accepts that stale advertisement, each router can mistakenly think the other has a path.",
+    "b": "In a simple distance-vector exchange the reported distance can rise with every update. RIP treats a metric of 16 as unreachable, which bounds this counting process. The trade-off is that a route needing more than 15 hops cannot be represented as usable.",
+    "edges": [
+      "A → B · old route advertised",
+      "B → A · stale information returns",
+      "Repeated updates → Metric 16 · route becomes unreachable"
+    ]
+  }
+}

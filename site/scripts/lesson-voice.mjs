@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+const walkthroughs = JSON.parse(
+  fs.readFileSync(new URL('./core-walkthroughs.json', import.meta.url), 'utf8'),
+);
 const lessons = JSON.parse(fs.readFileSync(new URL('./course-lessons.json', import.meta.url), 'utf8'));
 
 // Only reflow overview tables with known headings. Keep data tables and code intact.
@@ -188,5 +191,21 @@ export function editLesson(md, id) {
   }
   const [question, tip] = prompts[id]?.split('\n\n') ?? [];
   if (!question) return clean;
+  if (walkthroughs[id]) {
+    const { title, a, b, edges } = walkthroughs[id];
+    return [
+      '> **' + question + '**',
+      tip,
+      '## ' + title,
+      a,
+      b,
+      '**Diagram connections**',
+      edges.map((edge) => '- ' + edge).join('\n'),
+      '---',
+      clean,
+    ]
+      .filter(Boolean)
+      .join('\n\n');
+  }
   return '> **' + question + '**\n\n' + (tip ? tip + '\n\n' : '') + clean;
 }

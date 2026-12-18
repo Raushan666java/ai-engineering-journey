@@ -26,7 +26,7 @@ Computer networking is the backbone of distributed AI systems. Understanding TCP
 
 ### OSI & TCP/IP Models
 
-Every AI system is a distributed system. Understanding the network stack means understanding where latency comes from and how to reduce it.
+A model can run entirely on one device. When a client calls a remote inference server, the network becomes part of the system. Understanding the network stack means understanding where latency comes from and how to reduce it.
 
 The OSI model has seven layers but AI engineers live in layers 3-7. Layer 3 (IP) handles routing. Layer 4 (TCP/UDP) handles transport. Layer 7 (Application) is where HTTP, gRPC, WebSocket live.
 
@@ -64,7 +64,9 @@ UDP is fire-and-forget. Use it when speed matters more than reliability and you 
 
 ### HTTP/1.1 vs HTTP/2 vs HTTP/3
 
-HTTP/1.1 serializes requests per connection — head-of-line blocking means one slow response holds up others. HTTP/2 introduces multiplexing over a single TCP stream, but TCP head-of-line persists because a lost packet blocks all streams. HTTP/3 uses QUIC over UDP, eliminating TCP-level HOL blocking entirely.
+HTTP/1.1 allows pipelined requests, but the server must send responses in request order. If the first response takes two seconds and the second needs only ten milliseconds, that second response still waits. HTTP/2 multiplexes streams over TCP, where a missing segment can delay several streams. HTTP/3 uses QUIC over UDP. QUIC delivers data in order within each stream, so loss affecting one stream need not stall unrelated streams.
+
+See [HTTP/1.1 pipelining](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3.2) and [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html#section-2).
 
 For AI serving: prefer HTTP/2 for internal services and HTTP/3 for global inference where packet loss is higher.
 
@@ -132,7 +134,7 @@ TLS 1.3 completes in one round trip (1-RTT) vs TLS 1.2's 2-RTT. The handshake in
 3. Client verifies the certificate, derives the session key, sends Finished
 4. Server verifies Finished, secure channel established
 
-For AI APIs, TLS termination at the load balancer reduces per-request latency. Session resumption (session tickets) eliminates the handshake entirely for returning clients.
+Think of two visits to the same site. If your browser still has an open connection, it may use it again. If it needs a new connection, a session ticket can let it resume a previous TLS session. Resumption still involves a handshake. See [TLS 1.3 session resumption](https://www.rfc-editor.org/rfc/rfc8446.html#section-2.2).
 
 ```mermaid
 sequenceDiagram
@@ -658,7 +660,7 @@ Client -&gt; Server: ACK</code></pre>
   </summary>
   <div class="tp-qa-answer">
     <p>The client sends <code>ClientHello</code> with supported cipher suites and its key share (ECDHE); the server responds with <code>ServerHello</code>, its certificate, and its key share. The client verifies the certificate, derives the session key, and both sides send <code>Finished</code>. TLS 1.3 completes in one RTT versus two for TLS 1.2.</p>
-    <p>Terminating TLS at the load balancer avoids paying the handshake on every backend hop, and session resumption (session tickets) eliminates the handshake entirely for returning clients. The chapter counts the TLS handshake as 1-2 RTTs of end-to-end inference latency.</p>
+    <p>A load balancer can handle the client connection and reuse separate connections to the backend. Resuming a TLS session reduces the work needed for a new handshake. Reusing an open connection can avoid a new handshake altogether. The chapter counts the TLS handshake as 1-2 RTTs of end-to-end inference latency.</p>
     <p><strong>Interview follow-up</strong>: What is the security trade-off of terminating TLS at the edge?</p>
   </div>
   <button class="tp-qa-mark-btn">📝 Mark Reviewed</button>
@@ -683,7 +685,7 @@ Client -&gt; Server: ACK</code></pre>
 
 1. What causes HTTP/1.1 head-of-line blocking?
    - A) TCP packet loss
-   - B) A single connection can only process one request at a time
+   - B) Pipelined responses must be returned in request order
    - C) DNS resolution delays
    - D) TLS handshake overhead
    // correct: B
@@ -693,7 +695,7 @@ Client -&gt; Server: ACK</code></pre>
    - B) UDP
    - C) SCTP
    - D) QUIC
-   // correct: B
+   // correct: D
 
 3. In consistent hashing, when a node is removed:
    - A) All keys are rehashed

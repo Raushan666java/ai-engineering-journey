@@ -5,7 +5,7 @@ import Layout from '@theme/Layout';
 import {courses} from '../data/courses';
 import {courseSizes, corpusSize} from '../data/chapter-counts';
 import {profile, proof} from '../data/profile';
-import {firstPythonLesson, isPythonLesson, pythonCourse, pythonResumeKey} from '../data/study';
+import {bookmarkKey, type Bookmark, firstPythonLesson, isPythonLesson, pythonCourse, pythonResumeKey} from '../data/study';
 import styles from './index.module.css';
 
 const startHere = [
@@ -70,11 +70,16 @@ const featured = [
 
 function Hero() {
   const curriculumImage = useBaseUrl('/img/visual/00-foundation-stack.svg');
+  const [bookmark, setBookmark] = React.useState<Bookmark | null>(null);
   const [savedLesson, setSavedLesson] = React.useState<string | null>(null);
   React.useEffect(() => {
     try {
       const path = window.localStorage.getItem(pythonResumeKey);
       if (path && isPythonLesson(path)) setSavedLesson(path);
+      const saved = JSON.parse(localStorage.getItem(bookmarkKey) || 'null');
+      if (typeof saved?.path === 'string' && /^\/[a-zA-Z0-9_%/-]+$/.test(saved.path)
+          && !saved.path.startsWith('//') && typeof saved.title === 'string'
+          && typeof saved.section === 'string') setBookmark(saved);
     } catch {
       // The first lesson stays available when browser storage is unavailable.
     }
@@ -91,9 +96,15 @@ function Hero() {
             to retrieval and AI agents. Follow the placement track or browse
             the catalog by topic.
           </p>
+          {bookmark && (
+            <Link className={styles.resume} to={bookmark.path + (bookmark.section ? '#' + encodeURIComponent(bookmark.section) : '')}>
+              <small>Continue reading →</small>
+              <strong>{bookmark.title}</strong>
+            </Link>
+          )}
           <div className={styles.heroActions}>
-            <Link className={styles.primaryCta} to={savedLesson ?? firstPythonLesson}>
-              {savedLesson ? 'Continue Python' : 'Start learning Python'}
+            <Link className={styles.primaryCta} to={bookmark ? firstPythonLesson : savedLesson ?? firstPythonLesson}>
+              {savedLesson && !bookmark ? 'Continue Python' : 'Start learning Python'}
             </Link>
             <Link className={styles.secondaryCta} to="/ai-engineering-placement#15-day-placement-sprint">
               15-day placement prep
@@ -103,13 +114,13 @@ function Hero() {
             </Link>
           </div>
           <div className={styles.android}>
-            <a className={styles.secondaryCta} href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.0.0-offline-preview/Journey-Studio-ARM64.apk">
+            <a className={styles.secondaryCta} href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.1.0-offline-preview/Journey-Studio-ARM64.apk">
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
               </svg>
               Download APK
             </a>
-            <small>Journey Studio · Offline preview<br />Android 7+ · ARM64 · 48.2 MB</small>
+            <small>Journey Studio · Offline preview<br />Android 7+ · ARM64 · 66.7 MB</small>
           </div>
         </div>
         <Link to="/ai-engineering-placement/00-core-computer-science/visual-notes/" className={styles.heroVisual}>

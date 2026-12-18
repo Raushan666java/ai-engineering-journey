@@ -47,6 +47,18 @@ ok(
 // Every chapter must have a body file, and no body file may be orphaned — an
 // orphan is a chapter the app will never be able to open on a clean install.
 const missing = [];
+const labs = JSON.parse(fs.readFileSync(new URL('./placement-labs.json', import.meta.url), 'utf8'));
+const pendingLabs = new Set(Object.keys(labs));
+const lessons = {
+  ...JSON.parse(fs.readFileSync(new URL('./learning-practice.json', import.meta.url), 'utf8')),
+  ...JSON.parse(fs.readFileSync(new URL('./core-walkthroughs.json', import.meta.url), 'utf8')),
+};
+const pendingLessons = new Set(Object.keys(lessons));
+const maps = JSON.parse(fs.readFileSync(new URL('./reader-maps.json', import.meta.url), 'utf8'));
+const pendingMaps = new Set(Object.keys(maps));
+const corrections = JSON.parse(fs.readFileSync(new URL('./worked-corrections.json', import.meta.url), 'utf8'));
+const pendingCorrections = new Set(Object.keys(corrections));
+const draftArtifacts = [];
 const tooBig = [];
 for (const chapter of chapters) {
   const file = path.join(ROOT, 'ch', `${chapter.id}.json`);
@@ -55,10 +67,58 @@ for (const chapter of chapters) {
     continue;
   }
   const size = fs.statSync(file).size;
+  if (pendingCorrections.has(chapter.id)) {
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const answers = corrections[chapter.id].map(entry=>entry.replacement.split('</summary>')[1].split('</details>')[0].trim());
+    if (answers.every(answer=>answer && markdown.includes(answer)) &&
+        !/let me (recheck|reconsider|adjust|recalculate|redo)|none of the options/i.test(markdown)) {
+      pendingCorrections.delete(chapter.id);
+    }
+  }
+  if (/｜｜DSML｜｜|end▁of▁thinking|xampp\\htdocs\\ai-engineering-journey/i.test(fs.readFileSync(file,'utf8').replaceAll('\\\\','\\'))) draftArtifacts.push(chapter.id);
+  if (pendingMaps.has(chapter.id)) {
+    const {title, edges} = maps[chapter.id];
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const block = ['## ' + title, '**Diagram connections**', edges.map(x => '- ' + x).join('\n')].join('\n\n');
+    if (edges.length >= 2 && edges.every(x => /^.+ → .+ · .+$/.test(x)) && markdown.includes(block)) {
+      pendingMaps.delete(chapter.id);
+    }
+  }
+  if (pendingLessons.has(chapter.id)) {
+    const lesson = lessons[chapter.id];
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const expected = [lesson.title, lesson.a, lesson.b, ...lesson.edges];
+    if (lesson.question) expected.push('<summary>' + lesson.question + '</summary>', lesson.answer, lesson.practice);
+    if (lesson.edges.length >= 2 && expected.every(text => markdown.includes(text))) pendingLessons.delete(chapter.id);
+  }
+  const key = chapter.id.split('--').pop();
+  if (chapter.courseId === 'ai-engineering-placement' && pendingLabs.has(key)) {
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (labs[key].every(text => markdown.includes(text)) && !markdown.includes('## Capstone Project Link')) {
+      pendingLabs.delete(key);
+    }
+  }
   if (size > MAX_CHAPTER) tooBig.push(`${chapter.id} ${kb(size)}`);
 }
 ok('every chapter has a body file', missing.length === 0, missing.slice(0, 3).join(', ') || `${chapters.length} files`);
 
+ok('placement exercises include worked solutions', !pendingLabs.size, [...pendingLabs].join(', '));
+ok('worked lessons include their diagrams and practice', !pendingLessons.size, [...pendingLessons].join(', '));
+ok('chapter maps retain all labeled steps', !pendingMaps.size, [...pendingMaps].join(', '));
+ok('reviewed answers remain intact', !pendingCorrections.size, [...pendingCorrections].join(', '));
+ok('no leaked tool markup in lessons', !draftArtifacts.length, draftArtifacts.join(', '));
+for (const slug of ['15-mock-test-1','21-mock-test-7']) {
+  const {markdown} = JSON.parse(fs.readFileSync(path.join(ROOT, 'ch', 'gate-cs-preparation--'+slug+'.json'), 'utf8'));
+  const answers = [...markdown.matchAll(/^\*\*Q(\d+):\*\* (.*)$/gm)];
+  ok(slug+' has 55 distinct solutions', new Set(answers.map(m => m[1])).size===55);
+  if (slug === '15-mock-test-1') {
+    ok('candidate key correction',markdown.includes('(B) {AC}, {BC}, {CD}') && markdown.includes('complete list is AC, BC and CD'));
+  } else {
+    const key = new Map([...markdown.split('## Answer Key')[1].split('## Detailed Solutions')[0].matchAll(/\| (\d+) \| ([A-D]) /g)].map(m=>[m[1],m[2]]));
+    const corrected = answers.filter(m=>Number(m[1])>=25 || ['5','9'].includes(m[1]));
+    ok('mock 7 worked answers match the key',corrected.length===33 && corrected.every(m=>m[2].startsWith(key.get(m[1])+'.')));
+  }
+}
 const bodyFiles = new Set(fs.readdirSync(path.join(ROOT, 'ch')).filter((f) => f.endsWith('.json')));
 const expected = new Set(chapters.map((c) => `${c.id}.json`));
 const orphans = [...bodyFiles].filter((f) => !expected.has(f));

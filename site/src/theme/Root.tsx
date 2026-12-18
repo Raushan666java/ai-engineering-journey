@@ -1,7 +1,67 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import { isPythonLesson, pythonResumeKey } from '../data/study';
+import { bookmarkKey, isPythonLesson, pythonResumeKey } from '../data/study';
+
+function ReadingProgress() {
+  const {pathname} = useLocation();
+  const {siteConfig: {baseUrl}} = useDocusaurusContext();
+  const bar = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Docusaurus can mount lazy routes after the location changes.
+    let article: HTMLElement | null = null;
+    let title = '';
+    let headings: HTMLElement[] = [];
+    const observer = new MutationObserver(attach);
+    function attach() {
+      if (window.location.pathname !== pathname) return;
+      article = document.querySelector<HTMLElement>('article .theme-doc-markdown');
+      if (!article) return;
+      title = article.querySelector('h1')?.textContent?.trim() || document.title.split(' | ')[0];
+      headings = Array.from(article.querySelectorAll<HTMLElement>('h2[id],h3[id]'));
+      observer.disconnect();
+      const target = headings.find(h => '#' + encodeURIComponent(h.id) === window.location.hash);
+      if (target) restore = requestAnimationFrame(() => target.scrollIntoView({behavior: 'instant'}));
+      schedule();
+    }
+    if (!pathname.startsWith(baseUrl)) return;
+    const path = pathname.slice(baseUrl.length - 1);
+
+    let last = '';
+    let frame = 0;
+    let restore = 0;
+    function update() {
+      frame = 0;
+      if (!article || !bar.current) return;
+      const bounds = article.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (innerHeight - bounds.top) / bounds.height));
+      bar.current.style.transform = 'scaleX(' + ratio + ')';
+      const section = headings.reduce((id, h) => h.getClientRects().length && h.getBoundingClientRect().top <= 130 ? h.id : id, '');
+      const value = JSON.stringify({path, title, section});
+      if (last !== value) {
+        last = value;
+        try { localStorage.setItem(bookmarkKey, value); } catch {}
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    observer.observe(document.body, {childList: true, subtree:true});
+    const mount = requestAnimationFrame(attach);
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(restore);
+      cancelAnimationFrame(mount);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (bar.current) bar.current.style.transform = 'scaleX(0)';
+    };
+  }, [pathname, baseUrl]);
+  return <div ref={bar} className="reading-progress" aria-hidden="true" />;
+}
 
 function RememberPythonLesson() {
   const { pathname } = useLocation();
@@ -142,6 +202,7 @@ export default function Root({ children }: { children: React.ReactNode }): React
       <QAWidget />
       <SidebarAccordion />
       <RememberPythonLesson />
+      <ReadingProgress />
       {children}
     </>
   );

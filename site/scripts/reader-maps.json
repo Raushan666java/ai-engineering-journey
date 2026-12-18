@@ -1,0 +1,1528 @@
+{
+  "ai-engineering-placement--00-core-computer-science--05-oop-design-patterns": {
+    "title": "Swap a model without changing checkout",
+    "edges": [
+      "Checkout → Summary strategy · Calls one stable summarize method",
+      "Summary strategy → Provider B · Chooses the configured adapter"
+    ]
+  },
+  "ai-engineering-placement--06-docker-kubernetes-cloud--13-gcp-vertex-ai": {
+    "title": "Follow a prediction request",
+    "edges": [
+      "Trained model → Model registry · Register a specific version",
+      "Model registry → Vertex AI endpoint · Deploy that version for online requests"
+    ]
+  },
+  "ai-engineering-placement--08-machine-learning--06-ensemble-methods": {
+    "title": "When a vote cannot fix a mistake",
+    "edges": [
+      "One mislabeled example → Three wrong votes · All three trees learn the same shortcut",
+      "Three wrong votes → Wrong prediction · Majority voting keeps the error"
+    ]
+  },
+  "ai-engineering-placement--12-rag-vector-databases--12-parent-child-multi-vector": {
+    "title": "Retrieve a paragraph with its context",
+    "edges": [
+      "Matching sentence → Document 17 · Read its stored parent ID",
+      "Document 17 → Full explanation · Fetch the surrounding section"
+    ]
+  },
+  "ai-engineering-placement--15-ai-evaluation-observability--04-observability-tools": {
+    "title": "Find a slow service",
+    "edges": [
+      "Latency chart → Request trace · Notice a spike at noon",
+      "Request trace → Query log · Locate the slowest database span"
+    ]
+  },
+  "ai-engineering-placement--15-ai-evaluation-observability--05-tracing-and-monitoring": {
+    "title": "Trace an answer that took two seconds",
+    "edges": [
+      "Request span → Model call · Retrieval uses 300 ms",
+      "Model call → Completed response · Generation uses the remaining 1700 ms"
+    ]
+  },
+  "ai-engineering-placement--33-campus-placement--12-logical-all-types": {
+    "title": "Test a syllogism with a counterexample",
+    "edges": [
+      "All cats are mammals → Some mammals swim · Draw cats inside mammals",
+      "Some mammals swim → No conclusion about swimming cats · Put whales outside the cat circle"
+    ]
+  },
+  "ai-engineering-placement--PLAN": {
+    "title": "Plan around one missed problem",
+    "edges": [
+      "Missed join question → Correct row count · Trace two tiny tables",
+      "Correct row count → Mock interview · Explain a different join aloud"
+    ]
+  },
+  "learning-course--03_Advanced_AI_Learning--AI_Learning_Techniques": {
+    "title": "Make a hint earn its place",
+    "edges": [
+      "Blank attempt → One hint · Ask only for the next comparison",
+      "One hint → Unaided solution · Finish independently and test a variant"
+    ]
+  },
+  "learning-course--03_Advanced_AI_Learning--Accurate_AI_Outputs": {
+    "title": "Check a confident answer",
+    "edges": [
+      "Claim that sorting is numeric → 10 appears first · Test the default JavaScript sort on 2 and 10",
+      "10 appears first → 2 appears first · Use a numeric comparator and retest"
+    ]
+  },
+  "learning-course--03_Advanced_AI_Learning--Prompt_Engineering": {
+    "title": "Make a request testable",
+    "edges": [
+      "Explain recursion → Trace factorial of 3 · Name the function and input",
+      "Trace factorial of 3 → 1, 2, 6 · Ask for each return value"
+    ]
+  },
+  "learning-course--03_Advanced_AI_Learning--Prompt_Engineering_Complete": {
+    "title": "Refine a vague prompt",
+    "edges": [
+      "Review my code → Focused review · Identify the failure on empty input",
+      "Focused review → Failing test · Request one test that reproduces it"
+    ]
+  },
+  "learning-course--04_AI_System_Mastery--Learning_Analytics": {
+    "title": "Separate speed from accuracy",
+    "edges": [
+      "Ten attempts in ten minutes → Six independent solves · Count six correct without hints",
+      "Six independent solves → Second measurement · Repeat on comparable questions tomorrow"
+    ]
+  },
+  "learning-course--04_AI_System_Mastery--Master_System": {
+    "title": "Build a study cycle",
+    "edges": [
+      "One worked example → Missed step · Hide the solution and attempt a variant",
+      "Missed step → Delayed check · Schedule a fresh question on that step"
+    ]
+  },
+  "learning-course--04_AI_System_Mastery--Scientific_Testing": {
+    "title": "Compare two study methods",
+    "edges": [
+      "Two similar topics → Next-day test · Give each the same study time",
+      "Next-day test → Evidence for the next session · Compare correct answers without notes"
+    ]
+  },
+  "learning-course--05_AI_Practice--ADVANCED_EXERCISES": {
+    "title": "Change one constraint",
+    "edges": [
+      "Sorted array → Unsorted variant · Find a pair using two pointers",
+      "Unsorted variant → Try a lookup set · Reconsider whether pointer movement is valid"
+    ]
+  },
+  "learning-course--05_AI_Practice--Daily_AI_Exercises": {
+    "title": "Ask for a daily challenge",
+    "edges": [
+      "Yesterday’s bug → New test · Ask for a different input with the same edge case",
+      "New test → Verified correction · Predict the result before running it"
+    ]
+  },
+  "learning-course--05_AI_Practice--Daily_Exercises": {
+    "title": "Practise a queue by hand",
+    "edges": [
+      "Enqueue A then B → B remains · Remove the front item",
+      "B remains → C remains · Enqueue C and remove once more"
+    ]
+  },
+  "learning-course--06_AI_Templates--AI_Prompts_Library": {
+    "title": "Choose a prompt by the obstacle",
+    "edges": [
+      "Stuck on a definition → Example in hand · Ask for a concrete example",
+      "Example in hand → Clearer boundary · Request a near miss to compare"
+    ]
+  },
+  "learning-course--06_AI_Templates--AI_Prompts_Library_Extended": {
+    "title": "Chain two prompts",
+    "edges": [
+      "Ask for a failing case → Failure trace · Run it and record the actual result",
+      "Failure trace → Revised hypothesis · Ask which assumption the trace contradicts"
+    ]
+  },
+  "learning-course--06_AI_Templates--Progress_Dashboards": {
+    "title": "Read a dashboard honestly",
+    "edges": [
+      "Eight correct answers → Five independent answers · Separate three that needed hints",
+      "Five independent answers → Three review cards · Queue the assisted items for later"
+    ]
+  },
+  "learning-course--06_Resources--BEST_RESOURCES": {
+    "title": "Evaluate a study resource",
+    "edges": [
+      "One sample lesson → Closed lesson · Work the example with the author",
+      "Closed lesson → Decision to keep or replace · Attempt an unfamiliar variant"
+    ]
+  },
+  "learning-course--06_Resources--LEARNING_TOOLS": {
+    "title": "Choose a tool for the job",
+    "edges": [
+      "Repeated mistakes → Error notebook · Record each failing input",
+      "Error notebook → Review deck · Turn recurring errors into prompts"
+    ]
+  },
+  "learning-course--06_Resources--QUICK_REFERENCE": {
+    "title": "Use a reference without copying",
+    "edges": [
+      "Missing syntax → Reference closed · Look up only the function signature",
+      "Reference closed → Working example · Write a fresh call and run it"
+    ]
+  },
+  "learning-course--AI_ENHANCED_LEARNING": {
+    "title": "Check an AI explanation",
+    "edges": [
+      "Generated solution → Edge case · Predict the result on an empty list",
+      "Edge case → Verified behavior · Run the smallest example and compare"
+    ]
+  },
+  "learning-course--COMPLETE_COURSE_GUIDE": {
+    "title": "Navigate the learning course",
+    "edges": [
+      "Choose a skill → Record the obstacle · Try one baseline problem",
+      "Record the obstacle → Targeted exercise · Pick the matching practice module"
+    ]
+  },
+  "learning-course--COURSE_INDEX": {
+    "title": "Find the right module",
+    "edges": [
+      "Remember the term but miss its use → Example practice · Choose study methods",
+      "Example practice → Transfer check · Try a new input without notes"
+    ]
+  },
+  "learning-course--COURSE_OVERVIEW": {
+    "title": "Connect practice and memory",
+    "edges": [
+      "Read a trace → Missing branch · Recreate it from memory",
+      "Missing branch → Stronger check · Retry after a delay with new values"
+    ]
+  },
+  "learning-course--IMPLEMENTATION_GUIDE": {
+    "title": "Start with a small routine",
+    "edges": [
+      "Today’s free slot → One correction · Solve a short problem",
+      "One correction → Scheduled review · Put a related question on tomorrow’s list"
+    ]
+  },
+  "learning-course--Learning_How_to_Learn_CS": {
+    "title": "Learn a data structure through a decision",
+    "edges": [
+      "Need to undo edits → Stack · Most recent edit must leave first",
+      "Stack → A remains · Push A then B and pop once"
+    ]
+  },
+  "learning-course--Modules--1_Learning_Science--DETAILED_NOTES": {
+    "title": "Move from recognition to use",
+    "edges": [
+      "See a worked example → Retrieve the method · Close the page",
+      "Retrieve the method → Independent result · Use it on a changed input"
+    ]
+  },
+  "learning-course--Modules--2_Memory_Techniques--DETAILED_NOTES": {
+    "title": "Group a long number",
+    "edges": [
+      "180020251234 → 1800, 2025, 1234 · Divide at memorable boundaries",
+      "1800, 2025, 1234 → Twelve digits · Hide the groups and reconstruct"
+    ]
+  },
+  "learning-course--Modules--3_Study_Methods--DETAILED_NOTES": {
+    "title": "Explain a tree insertion",
+    "edges": [
+      "Insert 6 at root 8 → Node 4 · Move left because 6 is smaller",
+      "Node 4 → Attach 6 if empty · Move right because 6 is larger"
+    ]
+  },
+  "learning-course--Modules--4_Time_Management--DETAILED_NOTES": {
+    "title": "Leave a restart cue",
+    "edges": [
+      "Interrupted proof → Saved checkpoint · Write down the last proven statement",
+      "Saved checkpoint → First task after the break · Write the next claim to establish"
+    ]
+  },
+  "learning-course--Modules--5_Mindset--DETAILED_NOTES": {
+    "title": "Turn a repeated failure into evidence",
+    "edges": [
+      "Same test fails twice → Same missing boundary · Compare both traces",
+      "Same missing boundary → Specific practice target · Add a one-element case"
+    ]
+  },
+  "learning-course--PROFESSIONAL_LEARNING_SYSTEM": {
+    "title": "Track growth across projects",
+    "edges": [
+      "Feature shipped → Short retrospective · Record the hardest decision",
+      "Short retrospective → Reusable skill · Apply the lesson on a different feature"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_01_What_Is_A_Pro_Developer--01_The_Myth_Of_The_10x_Developer": {
+    "title": "Compare impact with output",
+    "edges": [
+      "Request for a custom report → One metric matters · Ask who reads it and why",
+      "One metric matters → Smaller change · Add that metric to an existing view"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_01_What_Is_A_Pro_Developer--02_Solving_Unclear_Problems": {
+    "title": "Clarify a vague request",
+    "edges": [
+      "Make search faster → Slow first results · Ask where users wait",
+      "Slow first results → Acceptance test · Agree on a measurable response target"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_01_What_Is_A_Pro_Developer--03_Making_Correct_Trade_Offs": {
+    "title": "Choose a trade-off",
+    "edges": [
+      "Repeated catalog reads → Faster repeated reads · Cache product descriptions",
+      "Faster repeated reads → Bounded staleness · Define when edits invalidate the cache"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_02_Core_Problems_Most_Developers_Face--01_High_Output_Zero_Growth": {
+    "title": "Turn output into practice",
+    "edges": [
+      "Five similar tickets → One shared pattern · Identify the repeated decision",
+      "One shared pattern → Evidence of growth · Implement the next case unaided"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_02_Core_Problems_Most_Developers_Face--02_Syntax_Amnesia": {
+    "title": "Recover forgotten syntax",
+    "edges": [
+      "Remember the algorithm → One missing library call · Write pseudocode first",
+      "One missing library call → Independent implementation · Check its signature and close the docs"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_02_Core_Problems_Most_Developers_Face--03_The_Tutorial_Hell_Illusion": {
+    "title": "Leave the tutorial",
+    "edges": [
+      "Follow a sample to-do app → Blank project · Close the video",
+      "Blank project → Transfer test · Add a due date without replaying"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_03_The_Skill_Pyramid--01_The_Hierarchy_Of_Expertise": {
+    "title": "Locate a skill gap",
+    "edges": [
+      "Can write a loop → Can solve one case · Select a suitable data structure",
+      "Can solve one case → Design reasoning · Explain cost as input grows"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_03_The_Skill_Pyramid--02_Automating_The_Foundation": {
+    "title": "Automate a repeated check",
+    "edges": [
+      "Same formatting mistake → Consistent output · Run the formatter locally",
+      "Consistent output → Earlier feedback · Check formatting in CI"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_03_The_Skill_Pyramid--03_Escaping_The_Bottom_Tier": {
+    "title": "Move beyond assigned steps",
+    "edges": [
+      "Fix one null error → Missing input check · Find how the value entered",
+      "Missing input check → Prevent a repeat · Add a test at the boundary"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_04_Daily_Developer_Operating_System--01_The_DDOS_Framework": {
+    "title": "Recover an interrupted day",
+    "edges": [
+      "Production issue → Issue resolved · Pause the planned task with a note",
+      "Issue resolved → One completed practice block · Resume the smallest useful exercise"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_04_Daily_Developer_Operating_System--02_The_Four_Time_Blocks": {
+    "title": "Protect four blocks of work",
+    "edges": [
+      "Plan the day → Working change · Reserve a focused build block",
+      "Working change → Tomorrow’s starting point · Review it and record the next step"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_04_Daily_Developer_Operating_System--03_Reflection_And_Journaling": {
+    "title": "Write a useful journal entry",
+    "edges": [
+      "Unexpected duplicate row → One-to-many join · Record the input and assumption",
+      "One-to-many join → A testable lesson · Predict the next result before running"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_05_Proper_AI_Usage--01_AI_As_A_Multiplier": {
+    "title": "Multiply a skill you can check",
+    "edges": [
+      "Known sorting rule → Generated cases · Ask for tricky inputs",
+      "Generated cases → Trusted tests · Compute expected order by hand"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_05_Proper_AI_Usage--02_The_Toxic_Loop_Vs_The_Growth_Loop": {
+    "title": "Break a copy-and-retry cycle",
+    "edges": [
+      "Error message → One small experiment · Predict the failing condition",
+      "One small experiment → Better next question · Compare the prediction with the trace"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_05_Proper_AI_Usage--03_Treating_AI_As_A_Senior_Reviewer": {
+    "title": "Request a review instead of a rewrite",
+    "edges": [
+      "Your proposed patch → Review comment · Ask which invariant could break",
+      "Review comment → Tested decision · Write a regression test yourself"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_06_Prompt_Engineering_For_Learning--01_The_Senior_Architect_Prompt": {
+    "title": "Give the architect real limits",
+    "edges": [
+      "Read-heavy catalog → Two candidate designs · State the freshness requirement",
+      "Two candidate designs → Justified choice · Compare invalidation costs"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_06_Prompt_Engineering_For_Learning--02_Vibe_Coding_With_Context": {
+    "title": "Keep generated changes local",
+    "edges": [
+      "Existing form → Small proposed edit · Supply the validation contract",
+      "Small proposed edit → Checked integration · Inspect the diff and run form tests"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_06_Prompt_Engineering_For_Learning--03_The_Socratic_Dialogue_Prompting": {
+    "title": "Use a question to expose a gap",
+    "edges": [
+      "Why use a queue? → First arrival · Ask which item leaves first",
+      "First arrival → Counterexample · Test whether a stack behaves that way"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_07_Fixing_Syntax_Forgetting--01_The_15_Minute_Mental_Gym": {
+    "title": "Warm up with a tiny trace",
+    "edges": [
+      "Three-minute prediction → Check the output · Trace a loop by hand",
+      "Check the output → Second independent attempt · Spend the remaining time on a variant"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_07_Fixing_Syntax_Forgetting--02_The_Never_Copy_Law": {
+    "title": "Rebuild an example from memory",
+    "edges": [
+      "Read a short function → Recreate the behavior · Hide the original",
+      "Recreate the behavior → Specific difference · Compare on normal and empty inputs"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_07_Fixing_Syntax_Forgetting--03_Building_The_Muscle_Memory": {
+    "title": "Practise until the sequence is familiar",
+    "edges": [
+      "Blank editor → Failing case · Write a small test",
+      "Failing case → Repeatable routine · Implement the smallest passing change"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_08_Productivity_Without_Burnout--01_The_Rule_Of_3": {
+    "title": "Make room for an urgent task",
+    "edges": [
+      "Three planned tasks → Lowest priority task · Rank by consequence of delay",
+      "Lowest priority task → Three active commitments · Move it before accepting the urgent task"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_08_Productivity_Without_Burnout--02_Maximizing_Deep_Work": {
+    "title": "Defend one focus block",
+    "edges": [
+      "One failing test → Single hypothesis · Silence optional interruptions",
+      "Single hypothesis → Clear result · Run one controlled change"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_08_Productivity_Without_Burnout--03_The_Anti_Burnout_Breadcrumbs": {
+    "title": "Leave a useful stopping point",
+    "edges": [
+      "Unfinished function → Expected output · Save a failing example",
+      "Expected output → Easy restart · Write down the next small change"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_09_Debugging_Like_A_Pro--01_The_Pro_Debugging_Framework": {
+    "title": "Trace a bug from outside in",
+    "edges": [
+      "Wrong total → Reproducible failure · Capture exact input",
+      "Reproducible failure → Fault location · Find the first incorrect intermediate value"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_09_Debugging_Like_A_Pro--02_Isolate_And_Reproduce_100_Percent": {
+    "title": "Reduce a failing example",
+    "edges": [
+      "Large failing request → Two required fields · Remove unrelated fields one at a time",
+      "Two required fields → Minimal test case · Replay twice to confirm the failure"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_09_Debugging_Like_A_Pro--03_Binary_Search_The_System": {
+    "title": "Bisect a request path",
+    "edges": [
+      "Wrong page total → Correct API value · Inspect the API response",
+      "Correct API value → Narrower search · Check the client transformation"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_10_Senior_Engineer_Thinking--01_System_Design_And_Scaling": {
+    "title": "Estimate load before scaling",
+    "edges": [
+      "600 requests per minute → 10 per second on average · Divide by 60",
+      "10 per second on average → 50 per second · Test a burst at five times that rate"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_10_Senior_Engineer_Thinking--02_Pessimistic_Design": {
+    "title": "Design for a lost response",
+    "edges": [
+      "Order saved → Client retries · Reply times out",
+      "Client retries → Original order returned · Recognize the same request ID"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_10_Senior_Engineer_Thinking--03_The_Readability_Mandate": {
+    "title": "Make a condition readable",
+    "edges": [
+      "Several nested checks → Can edit this draft · Name the business rule",
+      "Can edit this draft → Readable intent · Test owner and non-owner separately"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_11_Career_Growth--01_Standing_Out_In_The_Market": {
+    "title": "Show evidence in a portfolio",
+    "edges": [
+      "Project feature → Before and after traces · Explain a performance problem",
+      "Before and after traces → Verifiable project claim · Document how to reproduce them"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_11_Career_Growth--02_Master_Technical_Communication": {
+    "title": "Explain a technical decision",
+    "edges": [
+      "Slow report → Proposed batching · Show the repeated query",
+      "Proposed batching → Decision with context · Describe the trade-off in memory usage"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_12_The_One_Rule_That_Fixes_Everything--01_Struggle_Before_Assistance": {
+    "title": "Ask for help after an attempt",
+    "edges": [
+      "Unexpected output → Small failing case · Write your prediction and actual result",
+      "Small failing case → Focused hint · Ask about the first mismatch"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--01_Agile_For_Solo_Developers": {
+    "title": "Run a one-person sprint",
+    "edges": [
+      "Pick one user outcome → Build a usable slice · Define a small acceptance test",
+      "Build a usable slice → Next iteration · Demo it and revise the backlog"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--02_The_Scope_Creep_Killer": {
+    "title": "Control feature creep",
+    "edges": [
+      "New export request → Optional enhancement · Compare with the release goal",
+      "Optional enhancement → Original deadline protected · Record it in the backlog"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--03_Breaking_Down_The_Monolith": {
+    "title": "Split a large project vertically",
+    "edges": [
+      "Task manager → First usable slice · Build create and list together",
+      "First usable slice → Second usable slice · Add moving a task between columns"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--04_Project_Planning_Pitfalls": {
+    "title": "Spot an invisible dependency",
+    "edges": [
+      "Planned login screen → Missing test identity provider · List required services",
+      "Missing test identity provider → Earlier feedback · Schedule integration before polish"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--05_Estimations_And_Deadlines": {
+    "title": "Estimate with uncertainty",
+    "edges": [
+      "Two days of known work → Short experiment · Identify an unfamiliar integration",
+      "Short experiment → Defensible estimate · Revise the range using the result"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_13_Project_Management--06_Designing_With_Project_Management": {
+    "title": "Connect design to delivery",
+    "edges": [
+      "Users need saved drafts → Two work items · Sketch storage and UI boundaries",
+      "Two work items → Working milestone · Test saving and reopening together"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_14_The_Developer_Toolkit--01_Requirements_And_Architecture_Tools": {
+    "title": "Connect a requirement to a diagram",
+    "edges": [
+      "Student submits homework → Storage boundary · Sketch the upload sequence",
+      "Storage boundary → Acceptance criterion · Record the file size constraint"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_14_The_Developer_Toolkit--02_The_Engineering_Environment": {
+    "title": "Reproduce a development setup",
+    "edges": [
+      "Fresh checkout → Known versions · Install locked dependencies",
+      "Known versions → Verified environment · Run one smoke test"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_14_The_Developer_Toolkit--03_Quality_Assurance_And_CI_CD": {
+    "title": "Follow a change through CI",
+    "edges": [
+      "Proposed change → Passing build · Run unit tests",
+      "Passing build → Release candidate · Check a real request in staging"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_15_The_Art_Of_Reusable_Components--01_Thinking_In_Components": {
+    "title": "Find a component boundary",
+    "edges": [
+      "Repeated profile cards → Card component · Identify shared layout",
+      "Card component → Reusable view · Pass different names and photos"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_15_The_Art_Of_Reusable_Components--02_Laravel_Blade_Components": {
+    "title": "Render a Blade component",
+    "edges": [
+      "Page template → Alert component · Pass a title attribute",
+      "Alert component → Finished alert · Render the message slot"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_15_The_Art_Of_Reusable_Components--03_The_Universal_Form_Engine": {
+    "title": "Trace a field through a form",
+    "edges": [
+      "Email field definition → Submitted value · Render the input",
+      "Submitted value → Value or field error · Validate on the server"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_15_The_Art_Of_Reusable_Components--04_React_And_Inertia_Translation": {
+    "title": "Follow an Inertia page update",
+    "edges": [
+      "Controller → Inertia response · Return page props",
+      "Inertia response → Updated view · Pass data into the React page"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_16_Capstone_Project_Jira_Clone--01_System_Architecture_And_Features": {
+    "title": "Trace a task move",
+    "edges": [
+      "Drag task to Done → Authorized update · Check access on the server",
+      "Authorized update → Board state · Save the new column and position"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_16_Capstone_Project_Jira_Clone--02_Database_Schema_Design": {
+    "title": "Model a board with keys",
+    "edges": [
+      "Board ID → Column ID · Groups columns",
+      "Column ID → Task records · Links tasks to their current column"
+    ]
+  },
+  "learning-course--Pro-Dev-book--Chapter_16_Capstone_Project_Jira_Clone--03_UI_UX_And_Kanban_Board_Design": {
+    "title": "Handle a failed board update",
+    "edges": [
+      "Card moves on screen → Save failed · Server rejects the change",
+      "Save failed → Consistent board · Restore the old position and show retry"
+    ]
+  },
+  "learning-course--START_HERE": {
+    "title": "Start with one visible result",
+    "edges": [
+      "Pick a topic → Run the example · Make one prediction",
+      "Run the example → First review note · Write what surprised you"
+    ]
+  },
+  "laravel--18-automation-patterns": {
+    "title": "Queue a slow notification",
+    "edges": [
+      "Order confirmed → Worker · Dispatch a queued job after commit",
+      "Worker → Receipt recorded · Send once using the order reference"
+    ]
+  },
+  "laravel--20-scaling-laravel": {
+    "title": "Scale a Laravel request path",
+    "edges": [
+      "Two application instances → Any instance can resume · Share session storage",
+      "Any instance can resume → Balanced traffic · Distribute incoming requests"
+    ]
+  },
+  "laravel--21-system-design-scale": {
+    "title": "Size a read-heavy service",
+    "edges": [
+      "1000 reads per second → 100 misses per second · Cache serves 900",
+      "100 misses per second → Backend load estimate · Measure database capacity against misses"
+    ]
+  },
+  "laravel--22-case-study-ecommerce": {
+    "title": "Protect the last item",
+    "edges": [
+      "Two carts request one item → One reservation succeeds · Reserve with a conditional update",
+      "One reservation succeeds → No negative stock · Show sold out to the other cart"
+    ]
+  },
+  "laravel--23-case-study-ai-content": {
+    "title": "Review generated content",
+    "edges": [
+      "Content brief → Draft in review · Generate a draft",
+      "Draft in review → Published article · Check claims and obtain editor approval"
+    ]
+  },
+  "laravel--24-capstone": {
+    "title": "Demo a capstone end to end",
+    "edges": [
+      "Create a test record → Updated status · Process it in a background job",
+      "Updated status → Visible result · Reload the dashboard to confirm"
+    ]
+  },
+  "laravel--25-multi-agent-systems": {
+    "title": "Coordinate two agents",
+    "edges": [
+      "Research agent → Writing agent · Returns source excerpts",
+      "Writing agent → Draft for human review · Uses the supplied excerpts"
+    ]
+  },
+  "laravel--26-business-automation-agents": {
+    "title": "Route an invoice exception",
+    "edges": [
+      "Invoice received → Mismatch found · Compare amount with purchase order",
+      "Mismatch found → Recorded decision · Pause the workflow for a reviewer"
+    ]
+  },
+  "laravel--27-healthcare": {
+    "title": "Keep appointment requests private",
+    "edges": [
+      "Appointment form → Restricted queue · Collect only scheduling fields",
+      "Restricted queue → Booking confirmation · Route to authorized scheduling staff"
+    ]
+  },
+  "laravel--28-finance": {
+    "title": "Reconcile a duplicate event",
+    "edges": [
+      "Payment event → Existing entry · Look up its unique event ID",
+      "Existing entry → No duplicate posting · Return the stored processing status"
+    ]
+  },
+  "laravel--29-education": {
+    "title": "Adapt a practice question",
+    "edges": [
+      "Student misses a join → Student retries · Show a two-row example",
+      "Student retries → Fresh understanding check · Change one matching key"
+    ]
+  },
+  "laravel--30-logistics": {
+    "title": "Handle an out-of-order scan",
+    "edges": [
+      "Parcel delivered → Compare event times · An older scan arrives late",
+      "Compare event times → Accurate tracking view · Keep the newer delivery state"
+    ]
+  },
+  "ai-agent-engineer--02-phase1-python-fastapi-async": {
+    "title": "Avoid blocking an async route",
+    "edges": [
+      "Request arrives → Event loop is free · Await a nonblocking network call",
+      "Event loop is free → Overlapping waits · Serve another ready request"
+    ]
+  },
+  "ai-agent-engineer--03-phase2-llm-rag-theory": {
+    "title": "Ground a response in a document",
+    "edges": [
+      "Student question → Passage in context · Retrieve the relevant passage",
+      "Passage in context → Supported response · Check the answer against it"
+    ]
+  },
+  "ai-agent-engineer--04-phase3-agents-langgraph-mcp": {
+    "title": "Trace a tool through a graph",
+    "edges": [
+      "Graph node → MCP client · Select an available tool",
+      "MCP client → Updated graph state · Request a result from the server"
+    ]
+  },
+  "ai-agent-engineer--05-phase4-production-hardening": {
+    "title": "Bound a failing dependency",
+    "edges": [
+      "Slow service → Timeout · Apply a request deadline",
+      "Timeout → Predictable response · Use a defined fallback"
+    ]
+  },
+  "ai-agent-engineer--06-phase5-portfolio-positioning": {
+    "title": "Build a portfolio case study",
+    "edges": [
+      "Problem statement → Measured outcome · Show a working demo",
+      "Measured outcome → Reproducible evidence · Include inputs and limitations"
+    ]
+  },
+  "ai-agent-engineer--08-job-search-playbook": {
+    "title": "Track one application",
+    "edges": [
+      "Role requirement → Tailored application · Select a matching project",
+      "Tailored application → Trackable next step · Log the next follow-up date"
+    ]
+  },
+  "ai-agent-engineer--09-ai-system-design": {
+    "title": "Design a fast FAQ path",
+    "edges": [
+      "Repeated question → Miss · Check a versioned answer cache",
+      "Miss → Grounded reply · Retrieve current documentation"
+    ]
+  },
+  "ai-agent-engineer--10-prompt-engineering-mastery": {
+    "title": "Constrain a model output",
+    "edges": [
+      "Short support ticket → Structured response · Request category and urgency only",
+      "Structured response → Checked classification · Validate both fields before routing"
+    ]
+  },
+  "ai-agent-engineer--11-ai-testing-evaluation": {
+    "title": "Compare two prompt versions",
+    "edges": [
+      "Fixed set of questions → Paired answers · Run both prompts on the same cases",
+      "Paired answers → Regression list · Grade with the same rubric"
+    ]
+  },
+  "ai-agent-engineer--12-ai-observability-debugging": {
+    "title": "Explain an expensive request",
+    "edges": [
+      "One trace ID → Repeated identical prompt · Count model calls",
+      "Repeated identical prompt → Cause of extra cost · Inspect retry conditions"
+    ]
+  },
+  "ai-agent-engineer--13-advanced-vector-search": {
+    "title": "Rerank a search result",
+    "edges": [
+      "User question → Candidate set · Fetch 20 candidate passages",
+      "Candidate set → Three passages for context · Score relevance to the full question"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--00-index": {
+    "title": "Navigate the agent course",
+    "edges": [
+      "Single model call → Tool result · Add a read-only tool",
+      "Tool result → Small agent loop · Make the next step depend on the result"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--01-what-is-agentic-ai": {
+    "title": "Distinguish a workflow from an agent",
+    "edges": [
+      "Missing order status → Order found · Choose a lookup based on the request",
+      "Order found → Answer or follow-up · Decide if more information is needed"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--02-how-llms-actually-work": {
+    "title": "Generate one token at a time",
+    "edges": [
+      "Input text → Next-token scores · Split into tokens",
+      "Next-token scores → Longer context · Select a token and append it"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--03-prompting-for-agents": {
+    "title": "Give an agent a stop rule",
+    "edges": [
+      "Search request → Two empty results · Set a two-lookup budget",
+      "Two empty results → Clarifying question · Stop and ask for a better identifier"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--04-tool-calling": {
+    "title": "Follow a function call",
+    "edges": [
+      "Model proposes a lookup → Application runs the tool · Validate the arguments",
+      "Application runs the tool → Response grounded in data · Return its result to the model"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--05-the-agent-loop-react": {
+    "title": "Close the action loop",
+    "edges": [
+      "Need a delivery date → Observation contains a date · Look up the order",
+      "Observation contains a date → Completed request · Answer and stop"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--06-memory": {
+    "title": "Choose what to remember",
+    "edges": [
+      "User prefers short answers → Future session · Keep a preference with permission",
+      "Future session → Concise response · Load that preference when relevant"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--07-langgraph-deep-dive": {
+    "title": "Route graph state",
+    "edges": [
+      "Draft answer → Missing source · Run a validation node",
+      "Missing source → Revised draft · Route back to retrieval within the step limit"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--08-agentic-rag": {
+    "title": "Recover from weak retrieval",
+    "edges": [
+      "Ambiguous query → Missing context · Search returns mismatched passages",
+      "Missing context → Narrower query · Ask which product version applies"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--09-multi-agent-systems": {
+    "title": "Check a handoff",
+    "edges": [
+      "Planner → Worker · Assign one subtask and its expected format",
+      "Worker → Coordinator checks it · Return a result for verification"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--10-model-context-protocol": {
+    "title": "Locate the protocol boundary",
+    "edges": [
+      "Host application → MCP server · Connect through an MCP client",
+      "MCP server → Tool result · Expose a permitted lookup tool"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--11-observability-debugging": {
+    "title": "Find an incorrect tool choice",
+    "edges": [
+      "Unexpected response → Wrong lookup · Inspect the recorded tool name",
+      "Wrong lookup → Routing test · Compare tool descriptions with user intent"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--12-guardrails-safety-cost": {
+    "title": "Limit a runaway loop",
+    "edges": [
+      "Three allowed calls → One call remains · Spend two calls on searches",
+      "One call remains → Bounded cost · Stop at the budget even on failure"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--13-evaluation": {
+    "title": "Score a tool-using answer",
+    "edges": [
+      "Known test request → Correct tool · Compare selected tool with expected tool",
+      "Correct tool → Action and answer scores · Check arguments and final output separately"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--14-deployment-architecture": {
+    "title": "Deploy a long-running task",
+    "edges": [
+      "API accepts job → Worker processes queue · Return a job ID",
+      "Worker processes queue → Client polls result · Save status under that ID"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--15-capstone-support-agent": {
+    "title": "Escalate a support case",
+    "edges": [
+      "Missing package → No recent scan · Check shipment history",
+      "No recent scan → Human handoff · Attach evidence to a support ticket"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--16-case-studies-failure-patterns": {
+    "title": "Diagnose a repeated action",
+    "edges": [
+      "Same tool called twice → Identical empty result · Compare inputs and outputs",
+      "Identical empty result → Avoid another duplicate · Change the query or stop"
+    ]
+  },
+  "ai-agent-engineer--agentic-ai-book--17-glossary-reference": {
+    "title": "Tell tools and memory apart",
+    "edges": [
+      "Need the latest order → Order status · Read current state with a tool",
+      "Order status → Context for follow-up · Store the result in this conversation"
+    ]
+  },
+  "gate-cs-preparation--26-gate-2022-solved": {
+    "title": "Estimate before calculating",
+    "edges": [
+      "49 times 21 → About 1000 · Round to 50 times 20",
+      "About 1000 → 1029 · Compute 980 plus 49"
+    ]
+  },
+  "gate-cs-preparation--27-gate-2021-solved": {
+    "title": "Check the units first",
+    "edges": [
+      "Eight kilobits → One kilobyte · Divide by eight bits per byte",
+      "One kilobyte → 1000 bytes · Convert using decimal units"
+    ]
+  },
+  "gate-cs-preparation--28-gate-2020-solved": {
+    "title": "Preserve a graph’s direction",
+    "edges": [
+      "A points to B → Directed edge · Record the ordered pair A,B",
+      "Directed edge → B to A remains unknown · Test the reverse separately"
+    ]
+  },
+  "gate-cs-preparation--29-gate-2019-solved": {
+    "title": "Check an off-by-one answer",
+    "edges": [
+      "Indices 3 through 7 → Four gaps · Subtract endpoints",
+      "Four gaps → Five positions · Include both ends"
+    ]
+  },
+  "gate-cs-preparation--30-gate-2018-solved": {
+    "title": "Recognize the same pattern",
+    "edges": [
+      "Prerequisite list → Dependency graph · Draw directed edges",
+      "Dependency graph → First topological choice · Select a vertex with no incoming edges"
+    ]
+  },
+  "gate-cs-preparation--31-gate-2017-solved": {
+    "title": "Shorten a long question",
+    "edges": [
+      "Read the requested output → List relevant givens · Underline the unknown",
+      "List relevant givens → Smaller calculation · Ignore unrelated values"
+    ]
+  },
+  "gate-cs-preparation--32-gate-2016-solved": {
+    "title": "Verify an older method",
+    "edges": [
+      "Old paper question → Topic name · Identify the tested concept",
+      "Topic name → Keep or defer · Compare with the current official syllabus"
+    ]
+  },
+  "vigyan-bhairav-tantra--abhyas-diary": {
+    "title": "घटना और अनुमान अलग रखें",
+    "edges": [
+      "मित्र ने उत्तर नहीं दिया → उत्तर अभी नहीं आया · जो दिखा उसे लिखें",
+      "उत्तर अभी नहीं आया → नाराज़गी केवल एक अनुमान है · अपनी व्याख्या पहचानें"
+    ]
+  },
+  "vigyan-bhairav-tantra--chapter-mindmaps": {
+    "title": "दो शाखाओं को जोड़ें",
+    "edges": [
+      "ध्वनि → घंटी की आवाज़ · किस पर ध्यान गया",
+      "घंटी की आवाज़ → एक शांत क्षण · आवाज़ थमने पर क्या दिखा"
+    ]
+  },
+  "vigyan-bhairav-tantra--common-mistakes-faq": {
+    "title": "अभ्यास की उलझन समझें",
+    "edges": [
+      "ध्यान भटका → हर विचार रोकना ज़रूरी है · पहले धारणा पहचानें",
+      "हर विचार रोकना ज़रूरी है → निर्देश और अनुमान अलग करें · मूल निर्देश दोबारा पढ़ें"
+    ]
+  },
+  "vigyan-bhairav-tantra--osho-glossary": {
+    "title": "संदर्भ से अर्थ समझें",
+    "edges": [
+      "साक्षी शब्द → घटना का गवाह · बोलचाल में उदाहरण देखें",
+      "घटना का गवाह → अनुभव को देखने का भाव · पाठ में प्रयोग से तुलना करें"
+    ]
+  },
+  "vigyan-bhairav-tantra--shloka-index": {
+    "title": "मूल और टीका अलग लिखें",
+    "edges": [
+      "श्लोक संख्या → अलग खंड में टीका · मूल पंक्ति लिखें",
+      "अलग खंड में टीका → तीन स्पष्ट स्तर · अपनी समझ को अलग चिह्नित करें"
+    ]
+  },
+  "bsnl-set-2027--00-exam-decode": {
+    "title": "Read an exam notice",
+    "edges": [
+      "Official notification → Marks and duration · Locate the paper pattern",
+      "Marks and duration → Timed section · Calculate a practice time budget"
+    ]
+  },
+  "bsnl-set-2027--01-master-syllabus": {
+    "title": "Turn a syllabus into practice",
+    "edges": [
+      "Topic list → Weak areas · Attempt one sample per topic",
+      "Weak areas → Next study session · Choose the first missed prerequisite"
+    ]
+  },
+  "bsnl-set-2027--02-study-plan-32-weeks": {
+    "title": "Review a 32-week plan",
+    "edges": [
+      "Week one baseline → Eight checkpoints · Check progress every four weeks",
+      "Eight checkpoints → Revised plan · Move unfinished topics into available slots"
+    ]
+  },
+  "bsnl-set-2027--03-revision-mocks-and-error-log": {
+    "title": "Use a mock error log",
+    "edges": [
+      "Wrong answer → Calculation slip · Classify as concept or calculation",
+      "Calculation slip → Checked correction · Repeat with new numbers"
+    ]
+  },
+  "bsnl-set-2027--04-mock-blueprint-and-tracker": {
+    "title": "Track attempts and accuracy",
+    "edges": [
+      "20 questions → 12 out of 15 correct · Attempt 15 and get 12 right",
+      "12 out of 15 correct → 80 percent accuracy · Divide correct by attempted"
+    ]
+  },
+  "bsnl-set-2027--05-sc-category-playbook": {
+    "title": "Verify category-specific details",
+    "edges": [
+      "Current official notice → Listed requirements · Find the relevant category row",
+      "Listed requirements → Personal checklist · Check document names and dates against the notice"
+    ]
+  },
+  "bsnl-set-2027--06-pro-execution-system": {
+    "title": "End a study block with evidence",
+    "edges": [
+      "Set a target of five problems → Two mistakes · Solve without notes",
+      "Two mistakes → Next review list · Record one reason for each"
+    ]
+  },
+  "bsnl-set-2027--ch09-gpon-epon-and-ftth": {
+    "title": "Follow the fiber downstream",
+    "edges": [
+      "Provider OLT → Passive splitter · Send light over feeder fiber",
+      "Passive splitter → Home ONT · Distribute the signal to subscriber fibers"
+    ]
+  },
+  "computer-networks--13-sockets": {
+    "title": "Open a TCP conversation",
+    "edges": [
+      "Listening server → Pending connection · Client connects to the bound address",
+      "Pending connection → Data exchange · Server accepts a new connected socket"
+    ]
+  },
+  "learning-how-to-learn--archive-complete-reference": {
+    "title": "Choose a study method",
+    "edges": [
+      "Can recognize a solution → Missing step · Try to reproduce it unaided",
+      "Missing step → Recall practice · Check just that step and retry"
+    ]
+  },
+  "algorithms--15-np-completeness": {
+    "title": "Check the direction of a reduction",
+    "edges": [
+      "Known NP-complete problem A → B is NP-hard · Reduce A to B in polynomial time",
+      "B is NP-hard → B is NP-complete · Also show B belongs to NP"
+    ]
+  },
+  "bhagavad-gita--03-karma-yoga": {
+    "title": "कर्म और फल का अंतर",
+    "edges": [
+      "परीक्षा की तैयारी → एक अभ्यास पत्र हल करना · आज के नियंत्रण में क्या है",
+      "एक अभ्यास पत्र हल करना → कल की तैयारी सुधारें · परिणाम से सीख चुनें"
+    ]
+  },
+  "data-structures--13-avl": {
+    "title": "Repair a left-heavy AVL tree",
+    "edges": [
+      "Insert 30 then 20 → 30 becomes unbalanced · Insert 10 on the left",
+      "30 becomes unbalanced → 20 above 10 and 30 · Rotate right at 30"
+    ]
+  },
+  "data-structures--14-red-black": {
+    "title": "Repair a red parent with a red uncle",
+    "edges": [
+      "Black 10 with red children 5 and 15 → Red parent and red uncle · Insert red 3 below 5",
+      "Red parent and red uncle → 3 stays red under black 5 · Recolor both children black and keep root black"
+    ]
+  },
+  "data-structures--15-b-trees": {
+    "title": "Split a full B-tree root",
+    "edges": [
+      "Root holds 10, 20, 30 → New root 20 · Promote the median before inserting 40",
+      "New root 20 → Children hold 10 and 30,40 · Insert 40 in the right child"
+    ]
+  },
+  "operating-systems--01-introduction": {
+    "title": "Trace one CPU while music buffers",
+    "edges": [
+      "Player runs for 2 ms → Player waits for I/O · Requests more data",
+      "Player waits for I/O → Editor gets CPU time · Scheduler selects another ready task"
+    ]
+  },
+  "interview-preparation--01-technical-interview-core-cs": {
+    "title": "Explain a process switch",
+    "edges": [
+      "Running process A → Saved state of A · Save its registers and program counter",
+      "Saved state of A → B resumes execution · Restore the saved state of B"
+    ]
+  },
+  "learning-how-to-learn-practical--certificate": {
+    "title": "Demonstrate a completed skill",
+    "edges": [
+      "Certificate → Working artifact · Choose one finished exercise",
+      "Working artifact → Evidence of learning · Explain one correction you made"
+    ]
+  },
+  "learning-how-to-learn-practical--ch-14-glossary": {
+    "title": "Make retrieval concrete",
+    "edges": [
+      "Close the textbook → Recall attempt · Draw the missing diagram",
+      "Recall attempt → Feedback · Compare the first missing connection"
+    ]
+  },
+  "government-pyqs--01-ibps-so-2024": {
+    "title": "Record a lucky guess",
+    "edges": [
+      "Chose C without a reason → Correct for scoring · Check the key",
+      "Correct for scoring → Retry without options · Mark uncertain in the study log"
+    ]
+  },
+  "government-pyqs--02-ibps-so-2023": {
+    "title": "Test a join with two rows",
+    "edges": [
+      "Two customers → One matching pair · Give only one an order",
+      "One matching pair → Two output rows · Retain the unmatched customer in a left join"
+    ]
+  },
+  "government-pyqs--03-ibps-so-2022": {
+    "title": "Eliminate a tempting option",
+    "edges": [
+      "Claim that a stack serves arrivals in order → Pop returns B · Push A then B",
+      "Pop returns B → Claim ruled out · Compare with the first arrival"
+    ]
+  },
+  "government-pyqs--04-ibps-so-2021": {
+    "title": "Solve before viewing choices",
+    "edges": [
+      "15 percent of 240 → 24 · Find 10 percent",
+      "24 → 36 · Add half of 24"
+    ]
+  },
+  "government-pyqs--05-ibps-so-2020": {
+    "title": "Separate the tool from the concept",
+    "edges": [
+      "Old database product name → Lookup by key · Identify the operation",
+      "Lookup by key → Indexing principle · Compare the same operation in a modern system"
+    ]
+  },
+  "government-pyqs--06-ibps-so-2019": {
+    "title": "Check a version-dependent answer",
+    "edges": [
+      "Old answer key → Archived manual · Identify the version tested",
+      "Archived manual → Dated comparison · Compare the matching current section"
+    ]
+  },
+  "government-pyqs--07-nic-scientist-2024": {
+    "title": "Trace two assignments",
+    "edges": [
+      "x starts at 3 → y is 5 · Set y to x plus 2",
+      "y is 5 → x is 10 · Set x to twice y"
+    ]
+  },
+  "government-pyqs--08-nic-scientist-2023": {
+    "title": "Challenge a universal claim",
+    "edges": [
+      "All sorted arrays are strictly increasing → Array 2,2,3 · Try equal neighbors",
+      "Array 2,2,3 → Counterexample · Compare the first two values"
+    ]
+  },
+  "government-pyqs--09-nic-scientist-2022": {
+    "title": "Justify a bit calculation",
+    "edges": [
+      "Binary 1010 → 8 plus 2 · Identify set bit positions 3 and 1",
+      "8 plus 2 → Decimal 10 · Add place values"
+    ]
+  },
+  "government-pyqs--10-sbi-po-2024": {
+    "title": "Budget puzzle selection time",
+    "edges": [
+      "Three candidate puzzles → One has a direct starting clue · Scan for a fixed position",
+      "One has a direct starting clue → First placement · Try that clue before branching"
+    ]
+  },
+  "government-pyqs--11-sbi-po-2023": {
+    "title": "Check a candidate backward",
+    "edges": [
+      "Price after 20 percent discount is 80 → Discount equals 20 · Try original price 100",
+      "Discount equals 20 → 80 matches · Subtract and compare"
+    ]
+  },
+  "government-pyqs--12-sbi-po-2022": {
+    "title": "Anchor a seating puzzle",
+    "edges": [
+      "Five seats → A occupies seat 3 · Place A in the middle",
+      "A occupies seat 3 → B occupies seat 4 · Place B immediately to A’s right in the diagram"
+    ]
+  },
+  "government-pyqs--13-rbi-grade-b-2024": {
+    "title": "Date a current-affairs answer",
+    "edges": [
+      "Question asks about a specific month → Historical cutoff · Find the relevant date in the question",
+      "Historical cutoff → Time-matched answer · Use a release available at that time"
+    ]
+  },
+  "government-pyqs--14-rbi-grade-b-2023": {
+    "title": "Separate announcement from effect",
+    "edges": [
+      "Announcement published → Effective date · Read the commencement clause",
+      "Effective date → Applicable period · Compare with the date in the question"
+    ]
+  },
+  "ai-powered-learning--ch04-concept-mastery": {
+    "title": "Test a new concept",
+    "edges": [
+      "Explain a queue → First person served first · Use a line at a ticket counter",
+      "First person served first → New arrival waits at the back · Predict the effect of adding a new arrival"
+    ]
+  },
+  "digital-marketing--01-marketing-foundations": {
+    "title": "Identify the real buyer",
+    "edges": [
+      "Students visit a demo → College department · Ask who approves payment",
+      "College department → Buying criteria · Interview the decision maker"
+    ]
+  },
+  "digital-marketing--02-customer-research-and-positioning": {
+    "title": "Position a study product",
+    "edges": [
+      "Interview notes → Too hard to review on the bus · Find why students stop using them",
+      "Too hard to review on the bus → Specific use case · Offer a five-minute practice session"
+    ]
+  },
+  "digital-marketing--03-offer-design-and-pricing": {
+    "title": "Calculate contribution per sale",
+    "edges": [
+      "Price ₹500 → ₹300 per sale · Subtract ₹200 variable cost",
+      "₹300 per sale → Ten sales to break even · Divide ₹3000 fixed cost by ₹300"
+    ]
+  },
+  "digital-marketing--04-messaging-and-brand": {
+    "title": "Replace a vague message",
+    "edges": [
+      "Study smarter → Trace a SQL join · Choose a concrete task",
+      "Trace a SQL join → Specific promise · Show the row-count exercise"
+    ]
+  },
+  "digital-marketing--05-distribution-channels": {
+    "title": "Compare acquisition channels",
+    "edges": [
+      "Two channels bring 100 visits each → Eight versus three · Count completed trials",
+      "Eight versus three → Channel decision · Compare cost per completed trial"
+    ]
+  },
+  "digital-marketing--06-content-engine-and-seo": {
+    "title": "Match content to search intent",
+    "edges": [
+      "Why did my join duplicate rows? → Show one-to-many matches · Build a two-table example",
+      "Show one-to-many matches → Reader can verify · Offer a row-count exercise"
+    ]
+  },
+  "digital-marketing--07-paid-ads-and-unit-economics": {
+    "title": "Check campaign economics",
+    "edges": [
+      "₹2000 ad spend → ₹100 acquisition cost · Divide by 20 new customers",
+      "₹100 acquisition cost → ₹60 after ads · Subtract from ₹160 contribution per order"
+    ]
+  },
+  "digital-marketing--08-email-lifecycle-and-crm": {
+    "title": "Trigger a useful reminder",
+    "edges": [
+      "Opted-in learner starts a course → Still incomplete · Check whether lesson one is finished",
+      "Still incomplete → Return to lesson · Offer a resume link if still subscribed"
+    ]
+  },
+  "digital-marketing--09-funnels-cro-and-analytics": {
+    "title": "Locate a funnel drop",
+    "edges": [
+      "100 visits → 40 trials · 40 start a trial",
+      "40 trials → 20 percent of trials convert · Eight become paying users"
+    ]
+  },
+  "digital-marketing--10-sales-conversations": {
+    "title": "Ask before pitching",
+    "edges": [
+      "Prospect needs faster reports → Two hours per report · Ask how long one takes",
+      "Two hours per report → Comparable result · Demonstrate the same task on sample data"
+    ]
+  },
+  "digital-marketing--11-launch-and-go-to-market": {
+    "title": "Test a small launch",
+    "edges": [
+      "Invite a pilot group → Many stop at setup · Measure first-session completions",
+      "Many stop at setup → Repeat the pilot · Simplify the first step"
+    ]
+  },
+  "digital-marketing--12-capstone": {
+    "title": "Present a campaign result",
+    "edges": [
+      "Set a signup goal → Verified signups · Record source and spending",
+      "Verified signups → Cost per signup · Divide spend by signup count"
+    ]
+  },
+  "modern-ai-engineering--06-retrieval-augmented-generation": {
+    "title": "Ground an answer in the course guide",
+    "edges": [
+      "Question about a deadline → Dated course notice · Retrieve the relevant paragraph",
+      "Dated course notice → Answer with supporting passage · Compare the proposed date against the source"
+    ]
+  },
+  "cloud-computing--04-cloud-storage": {
+    "title": "Choose storage for a photo",
+    "edges": [
+      "Uploaded image → Object store · Store the bytes under an object key",
+      "Object store → Database reference · Save the key with the user record"
+    ]
+  },
+  "cloud-computing--06-cloud-networking": {
+    "title": "Trace a private service request",
+    "edges": [
+      "Public client → Load balancer · Connect to the public load balancer",
+      "Load balancer → Private application instance · Forward only to a healthy permitted target"
+    ]
+  },
+  "cloud-computing--09-containerization": {
+    "title": "Distinguish an image from a container",
+    "edges": [
+      "Build instructions → Image · Build a versioned image",
+      "Image → Two running containers · Start two independent instances"
+    ]
+  },
+  "cloud-computing--10-architecture": {
+    "title": "Remove one failure point",
+    "edges": [
+      "Single application instance → Two healthy targets · Add an instance in a second zone",
+      "Two healthy targets → Remaining instance serves requests · Route around a failed health check"
+    ]
+  },
+  "loop-engineering--ch01-loop-foundations": {
+    "title": "Recognize a feedback loop",
+    "edges": [
+      "First attempt → Observed error · Measure the difference from the goal",
+      "Observed error → Revised action · Use the error to adjust the next attempt"
+    ]
+  },
+  "loop-engineering--ch02-agent-loop-architecture": {
+    "title": "Stop an agent deliberately",
+    "edges": [
+      "Current state → Tool result · Choose one permitted action",
+      "Tool result → Stop if complete · Evaluate the success condition before repeating"
+    ]
+  },
+  "professional-knowledge--03-operating-systems": {
+    "title": "Distinguish waiting from running",
+    "edges": [
+      "Process requests a disk read → Blocked state · No data ready",
+      "Blocked state → Ready queue · Completion makes the process eligible again"
+    ]
+  },
+  "professional-knowledge--07-web-technologies": {
+    "title": "Follow a form submission",
+    "edges": [
+      "Browser form → Server validates input · Send POST request",
+      "Server validates input → Form displays corrections · Return validation errors for invalid data"
+    ]
+  },
+  "professional-knowledge--08-cloud-computing": {
+    "title": "Scale a worker pool",
+    "edges": [
+      "Queue grows → More tasks run concurrently · Add a worker",
+      "More tasks run concurrently → Capacity decision · Watch completion rate and backlog"
+    ]
+  },
+  "professional-knowledge--10-computer-architecture": {
+    "title": "Decode a tiny address",
+    "edges": [
+      "16-byte cache block → Block 2 · Split byte address 35 by 16",
+      "Block 2 → Offset 3 · Subtract block base 32"
+    ]
+  },
+  "coding-problems--01-arrays": {
+    "title": "Avoid reusing an array index",
+    "edges": [
+      "Target 6 and first value 3 → No match yet · Search for a previous 3",
+      "No match yet → Pair indices 0 and 1 · Store index 0 and inspect a second 3"
+    ]
+  },
+  "general-awareness--06-current-affairs-2024": {
+    "title": "Check the year of an event",
+    "edges": [
+      "Question specifies 2024 → Compare with publication date · Find the actual event date",
+      "Compare with publication date → Dated answer · Keep the date asked for"
+    ]
+  },
+  "general-awareness--07-current-affairs-2025-2026": {
+    "title": "Track a changing figure",
+    "edges": [
+      "Earlier official release → Later revision · Record the reporting period",
+      "Later revision → Versioned note · Compare the same period and units"
+    ]
+  },
+  "placement-preparation--01-resume-aptitude": {
+    "title": "Write a defensible resume bullet",
+    "edges": [
+      "21 database calls → Two calls on the same input · Batch the enrollment lookup",
+      "Two calls on the same input → 19 fewer calls · Describe the measured change"
+    ]
+  },
+  "job-preparation--01-resume-cover-letter": {
+    "title": "Tailor a cover letter",
+    "edges": [
+      "Role asks for API experience → One endpoint you built · Choose a relevant project",
+      "One endpoint you built → Evidence for the role · Explain its tests and trade-offs"
+    ]
+  },
+  "job-preparation--03-aptitude-test-preparation": {
+    "title": "Break a percentage into parts",
+    "edges": [
+      "12 percent of 250 → 25 · Find ten percent",
+      "25 → 30 · Add two percent of 250"
+    ]
+  },
+  "mock-tests--01-ibps-so-it-officer-scale1": {
+    "title": "Prioritize a final review",
+    "edges": [
+      "Five minutes remain → Quick calculation · Identify a suspected arithmetic slip",
+      "Quick calculation → Verified answer · Recheck the sign and units"
+    ]
+  },
+  "mock-tests--02-nic-scientist-b": {
+    "title": "Sketch a tree before counting",
+    "edges": [
+      "One root → Three nodes · Draw two children",
+      "Three nodes → Seven nodes total · Give each child two leaves"
+    ]
+  },
+  "mock-tests--03-sbi-po-prelims": {
+    "title": "Compare the time cost of questions",
+    "edges": [
+      "Three minutes remain → Three possible short attempts · Estimate one minute per short question",
+      "Three possible short attempts → Time-aware choice · Compare with one uncertain long puzzle"
+    ]
+  },
+  "mock-tests--04-rbi-grade-b": {
+    "title": "Audit a confident answer",
+    "edges": [
+      "Remember a figure → Date uncertain · Write its date and unit",
+      "Date uncertain → Specific fact to verify · Flag it for source review after the mock"
+    ]
+  },
+  "mock-tests--05-ssc-cgl-tier1": {
+    "title": "Compare time spent with marks",
+    "edges": [
+      "Ten minutes for five marks → Two minutes per mark · Divide time by marks",
+      "Two minutes per mark → Candidate for speed practice · Compare with another section at one minute per mark"
+    ]
+  },
+  "mock-tests--06-gate-cs-mock": {
+    "title": "Check a numerical answer without choices",
+    "edges": [
+      "Compute 15 times 18 → 300 · Multiply by 20 first",
+      "300 → 270 · Subtract twice 15"
+    ]
+  },
+  "hindi-language--03-hindi-vocabulary": {
+    "title": "संदर्भ के अनुसार शब्द चुनें",
+    "edges": [
+      "बोलचाल का वाक्य → घर जा रहा हूँ · कहाँ जा रहे हो",
+      "घर जा रहा हूँ → गृह मंत्रालय · औपचारिक नाम से तुलना करें"
+    ]
+  },
+  "speed-drills--01-quant-arithmetic-drills": {
+    "title": "Calculate a discount quickly",
+    "edges": [
+      "₹800 price → ₹80 · Find ten percent",
+      "₹80 → ₹640 · Double for twenty percent and subtract"
+    ]
+  },
+  "speed-drills--02-quant-advanced-drills": {
+    "title": "Combine work rates",
+    "edges": [
+      "One job in six days → Half a job per day · Add a second worker doing one third per day",
+      "Half a job per day → Two days together · Divide one job by the combined rate"
+    ]
+  },
+  "speed-drills--03-reasoning-drills": {
+    "title": "Find a missing term",
+    "edges": [
+      "3, 7, 15 → 31 · Double and add one each time",
+      "31 → 63 · Apply the same proposed rule again"
+    ]
+  },
+  "speed-drills--04-logical-reasoning-drills": {
+    "title": "Test a converse",
+    "edges": [
+      "Every square is a rectangle → Unequal sides · Try a rectangle with sides 2 and 3",
+      "Unequal sides → Converse fails · Check the square condition"
+    ]
+  },
+  "speed-drills--05-verbal-ability-drills": {
+    "title": "Choose the verb by subject",
+    "edges": [
+      "The box of books → Box is singular · Find the head noun",
+      "Box is singular → The box of books is heavy · Choose the singular verb"
+    ]
+  },
+  "network-cloud-ai-2027--00-master-syllabus": {
+    "title": "Connect network and cloud topics",
+    "edges": [
+      "DNS returns an address → Cloud load balancer · Trace the client request",
+      "Cloud load balancer → Service instance · Check where the application runs"
+    ]
+  },
+  "network-cloud-ai-2027--01-resource-library": {
+    "title": "Choose a reliable resource",
+    "edges": [
+      "Topic from the syllabus → Example result · Find a matching worked example",
+      "Example result → Reusable study note · Verify with a second input"
+    ]
+  },
+  "network-cloud-ai-2027--02-week-by-week": {
+    "title": "Build a weekly checkpoint",
+    "edges": [
+      "Choose a networking topic → Find the uncertain hop · Draw a packet path",
+      "Find the uncertain hop → End-of-week comparison · Study that boundary and redraw"
+    ]
+  },
+  "government-exams--index": {
+    "title": "Personalize an exam plan",
+    "edges": [
+      "Short diagnostic paper → Weakest prerequisite · Compare errors by topic",
+      "Weakest prerequisite → Revised schedule · Assign one practice block and retest"
+    ]
+  }
+}

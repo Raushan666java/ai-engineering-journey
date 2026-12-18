@@ -818,7 +818,7 @@ a) 0.0
 b) -1.0
 c) 1.0
 d) Random
-<details class="tp-qa-card" data-qid="nlp03-quiz4"><summary>Show Answer</summary><div class="tp-qa-answer"><p><strong>Answer: c) 1.0</strong></p><p>Initializing forget gate bias to 1.0 biases the network to remember information, improving gradient flow at the start of training.</p></div></settings>
+<details class="tp-qa-card" data-qid="nlp03-quiz4"><summary>Show Answer</summary><div class="tp-qa-answer"><p><strong>Answer: c) 1.0</strong></p><p>Initializing forget gate bias to 1.0 biases the network to remember information, improving gradient flow at the start of training.</p></div></details>
 
 Q5: What beam size is typical for neural machine translation?
 a) 1

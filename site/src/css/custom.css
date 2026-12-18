@@ -473,3 +473,17 @@ input:focus-visible {
   vertical-align: middle;
   font-variant-numeric: tabular-nums;
 }
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 1100;
+  background: var(--brand-accent);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.markdown { overflow-wrap: anywhere; }
+.markdown pre { overflow-wrap: normal; overflow-x: auto; }
+.markdown img { max-width: 100%; height: auto; }

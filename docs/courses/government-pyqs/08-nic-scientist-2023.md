@@ -1719,6 +1719,8 @@ flowchart TD
     end
 ```
 
+</details>
+
 ---
 
 ## Section B: Programming & OOP (30 Questions)

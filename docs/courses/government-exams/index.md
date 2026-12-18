@@ -3,7 +3,7 @@ description: "Mission: Crack Indian government IT/CS officer exams with a struct
 ---
 > **Mission:** Crack Indian government IT/CS officer exams with a structured, subject-wise preparation system.
 >
-> **Primary Target:** IBPS SO IT Officer Scale I (Prelims: ~~, Mains: ~~)
+> **Primary Target:** IBPS SO IT Officer Scale I
 >
 > **Secondary Targets:** NIC Scientist-B/C, SBI IT Officer, RBI Grade B (DEPR/DSIM), NIELIT Scientist, PSU IT Officers
 
@@ -165,14 +165,11 @@ The existing [GATE CS Preparation](../gate-cs-preparation/01-general-aptitude.md
 
 ---
 
-## 📅 Important Dates
+## Exam calendar
 
-| Exam | Tentative Date | Days Remaining |
-|------|---------------|----------------|
-| IBPS SO Prelims 2026 | ~~ | ~~ |
-| IBPS SO Mains 2026 | ~~ | ~~ |
-| NIC Scientist Notification | ~~ | ~~ |
-| GATE 2027 | ~~ | ~~ |
+Use the latest notice from the recruiting body. Record the notification number, application deadline, exam date and any later correction separately. An application deadline is different from a test date.
+
+**Practice:** A sample notice sets the exam for 20 June. A correction moves it to 27 June and leaves registration unchanged. Shift the last mock by seven days and keep the original application reminder.
 
 ---
 

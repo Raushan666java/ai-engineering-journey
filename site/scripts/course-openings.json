@@ -1,0 +1,312 @@
+{
+  "ai-engineering-placement": [
+    "“The model took 700 milliseconds. Why did I wait four seconds?”",
+    "You could spend the afternoon making the model faster and still leave most of the wait untouched. Put two timestamps on a single request first. When did the phone send it? When did the first word appear?",
+    "If the first word appeared at 3.8 seconds, most of the wait happened before you saw any text. Check the server’s queue and start time alongside the network trace. The missing 3.3 seconds are a question, not yet a diagnosis."
+  ],
+  "learning-course": [
+    "You have ten minutes on the bus. What would you do with a tutor in your pocket?",
+    "Try explaining yesterday’s lesson in a voice note. Stop the moment you get stuck. That unfinished sentence is a much better question for your tutor than “Explain the whole chapter.”",
+    "On the ride home, play the recording and finish the sentence yourself. Can you do it before the bus reaches the next stop?"
+  ],
+  "java": [
+    "The request finished. Why is its shopping cart still in memory?",
+    "Imagine a support team keeps a map of recent carts so it can look up a complaint. Each new request adds a cart. Nobody decided when to take one out.",
+    "Draw a line from the map to yesterday’s cart. As long as a live part of the program can follow that line, the garbage collector has a reason to keep the cart. Where would you put an expiry rule?"
+  ],
+  "laravel": [
+    "The form says “Saved.” You refresh the page and your new task vanishes. Where did the data go?",
+    "Open the request in your browser. Did the form send a title? Did the route reach the controller? Did a row actually appear in the database?",
+    "Follow a single title, like “Return library book”, all the way through. The first place it disappears tells you which part of Laravel to read about next."
+  ],
+  "ai-agent-engineer": [
+    "A customer asks, “Where’s my order?” Your chatbot says “Delivered.” The parcel is still in the warehouse. What should it have checked?",
+    "A Laravel developer already knows where the reliable answer lives. The order service has the latest event, and it knows who may read it.",
+    "Give the assistant a narrow way to ask that service. Now unplug the service. The answer it gives when it has no evidence tells you a lot about the design."
+  ],
+  "gate-cs-preparation": [
+    "A ₹100 notebook goes up by 20%, then comes down by 20%. Back to ₹100?",
+    "The tempting answer is yes. Write the price beside each step. The rise adds ₹20. The discount applies to ₹120, so it takes away ₹24. You pay ₹96.",
+    "In a timed paper, circle the quantity that means “100%” at each step. It changed halfway through this question."
+  ],
+  "devops": [
+    "The tests passed. Five minutes after release, nobody can sign in. What would you check first?",
+    "A teammate wants to read the logs. Another wants to roll back. Can you restore the previous version while keeping the evidence you need to diagnose this one?",
+    "Before your next release, try naming the last working build and the signal that would tell you sign-in has recovered. Those two details turn “we can always roll back” into a plan you can test."
+  ],
+  "artificial-intelligence": [
+    "A delivery robot reaches a closed door. Does it need to learn anything?",
+    "If the robot already has a map, it can mark the door as blocked and search for another route. If it has to recognize a closed door from a camera image, it faces a different problem.",
+    "Separate those two decisions on paper. Which one needs a route through known choices, and which one might benefit from examples?"
+  ],
+  "vigyan-bhairav-tantra": [
+    "“ध्यान लगाते ही इतने विचार क्यों आने लगते हैं?”",
+    "कभी शांत कमरे में बैठते ही घड़ी की टिक-टिक बहुत साफ़ सुनाई देती है। क्या घड़ी अभी चलनी शुरू हुई, या आपका ध्यान अभी उस ओर गया?",
+    "इस सवाल को साथ लेकर पहला अध्याय पढ़िए। जहाँ मूल सूत्र की चर्चा हो और जहाँ उसकी व्याख्या हो, दोनों को अपनी कॉपी में अलग लिखिए।"
+  ],
+  "system-design": [
+    "The last seat on a train appears on two phones. Both passengers tap Book. Who gets the seat?",
+    "A quick page load tells us very little here. The interesting moment comes when two requests reach the booking service together. Both may have seen an empty seat.",
+    "Write down the promise first. Only one passenger gets a confirmed ticket for that seat. Now walk the two requests through your design, one operation at a time."
+  ],
+  "bsnl-set-2027": [
+    "You got 12 questions wrong. Should you spend Sunday rereading the entire unit?",
+    "Pull out the rough work first. Suppose seven answers are off by exactly a factor of eight. That pattern points to bits and bytes. One short conversion drill may be worth more than another full mock.",
+    "Try 40 megabits per second for 10 seconds. With no overhead, that gives 400 megabits, or 50 megabytes. Which unit did you write beside the answer?"
+  ],
+  "cyber-security": [
+    "Your college portal knows your name. Should it also let you change your marks?",
+    "You signed in correctly. That establishes who you are. The portal still needs to decide whether your role permits a particular change.",
+    "List three actions a student can take and one only a teacher can take. You’ve just drawn a small access-control policy."
+  ],
+  "python-programming": [
+    "You changed the backup list. Somehow the original changed too. How many lists did you create?",
+    "Start with names = ['Asha']. Set backup = names, then run backup.append('Kabir'). Before printing names, sketch how many lists you think exist.",
+    "There’s one list with two names pointing to it. Try again with backup = names.copy(). This time you can explain the different result by drawing a second box."
+  ],
+  "computer-networks": [
+    "Your laptop shows full Wi-Fi bars. The college website still won’t open. What do the bars actually tell you?",
+    "The bars tell you about the link to the access point. They say little about the trip to the college server. Try a second site. Then check whether a classmate can reach the first one.",
+    "Each result narrows the question. As you read about the layers, mark which part of that trip each observation actually tests."
+  ],
+  "database-management-systems": [
+    "Two students borrow the same copy of a book. Both screens say “Success.” How could both requests pass the availability check?",
+    "Suppose each desk reads “available” before either desk records the loan. Even correct-looking code can make two promises the library cannot keep.",
+    "Try making the change conditional on the copy still being available. What should the second desk show if its update changes zero rows?"
+  ],
+  "learning-how-to-learn": [
+    "The solution made perfect sense last night. This morning you can’t write the first line. What did you remember?",
+    "That first blank line is useful evidence. Did you forget the formula, or did you forget how to recognize when it applies? Those need different kinds of practice.",
+    "Try a problem with the formula printed beside it. If you still can’t start, spend the next five minutes comparing two questions that look alike but use different methods."
+  ],
+  "algorithms": [
+    "Your solution handles 100 records instantly. Will it finish on a million?",
+    "A loop that checks every pair makes 4,950 comparisons for 100 items. For a million items, the same plan needs nearly 500 billion. A stopwatch on the small input hides that jump.",
+    "Count how many partners each item has left. The first has n − 1, the next n − 2, and so on. That sum is where the quadratic growth comes from."
+  ],
+  "bhagavad-gita": [
+    "What changes when Arjuna recognizes the people across the field?",
+    "For a moment, leave the later teachings aside. Read the scene as a conversation between a man who asked to see the opposing army and the friend who drove him there.",
+    "Make two short lists. What can Arjuna see from the chariot? What does he imagine will happen afterward? The distance between those lists is a useful place to begin."
+  ],
+  "c-programming": [
+    "You fixed a typo in your C program. Why does it still print the old message?",
+    "Saving the source changes a text file. If the next compilation fails, an older executable may still be sitting in the same folder. Run it and yesterday’s message comes back.",
+    "Change the message to something unmistakable, build again and read the compiler output before running the file. Which step actually replaced the executable?"
+  ],
+  "data-structures": [
+    "You need the last student’s name. Is looking it up one step or a thousand?",
+    "In an array with a known length, you can calculate the last position directly. In a singly linked list with only a head pointer, you have to follow links until you reach the end.",
+    "Now keep a pointer to the tail. Which operation became cheaper? Think about what you’ll have to update when you insert a new last item."
+  ],
+  "geeta-darshan": [
+    "अर्जुन ने रथ दोनों सेनाओं के बीच रुकवाया था। वहाँ पहुँचकर क्या बदल गया?",
+    "दूर से दिखाई देने वाली सेना अब परिचित चेहरों में बदल जाती है। जब सामने अपने शिक्षक और संबंधी दिखाई दें, तब “मुझे क्या करना चाहिए?” का उत्तर कठिन हो जाता है।",
+    "पढ़ते समय एक पंक्ति चुनिए जिसमें अर्जुन अपनी बात कह रहे हैं। फिर देखिए कि उस पंक्ति का अर्थ समझाते समय व्याख्याकार क्या जोड़ते हैं।"
+  ],
+  "operating-systems": [
+    "Your music keeps playing while you type and a file downloads. Who gets the processor?",
+    "On a single core, the operating system can switch between runnable tasks. A download may spend much of its time waiting for data. During that wait, another task can run.",
+    "Sketch one second of activity. Mark the times when each task needs the CPU and when it has to wait. Does every task need an equal share to feel responsive?"
+  ],
+  "web-development": [
+    "A classmate opens your registration form and clicks the word “Email”. Nothing happens. How should the label and input be connected?",
+    "The label looks right because you placed it beside the box. The browser still needs to know that the two belong together.",
+    "Match the label’s for attribute to the input’s id. Click the word again. That small change is a good reason to learn what HTML elements mean before styling them."
+  ],
+  "interview-preparation": [
+    "“Why did you use a hash map?” You answer, “Because it’s faster.” The interviewer waits. Faster than what?",
+    "Pick a specific comparison. In a list of orders, finding one ID may require checking every row. Building a map costs time and memory up front, then makes repeated lookups cheap on average.",
+    "Would you still build it for a single lookup? That follow-up gives you a chance to show how the workload changed your decision."
+  ],
+  "oop-cpp": [
+    "Your code calculates the area of a circle. Tomorrow the drawing tool needs rectangles as well. What should the two shapes share?",
+    "One option is to add a shape check wherever you calculate an area. Count how many places you’d need to edit when a triangle arrives.",
+    "Another option is to let each shape implement area(). Sketch the call a drawing tool would make if it only held a reference to a Shape."
+  ],
+  "software-engineering": [
+    "You’ve finished building attendance reports. The teacher takes one look and asks, “Where do I correct a mistake?”",
+    "The team had checked the report totals carefully. Nobody had watched a teacher handle a student who arrived late.",
+    "When could you have discovered that missing step? Compare showing a paper sketch on day two with demonstrating the finished report after a month."
+  ],
+  "theory-of-computation": [
+    "Can you tell whether a thousand-bit message contains an even number of ones using just one bit of memory?",
+    "Start with “even”. Flip the state whenever you read a 1. Leave it alone for a 0. After 101, you’re back at even.",
+    "The machine has forgotten the exact count. Why is it still able to answer the question? Try changing the question to “exactly two ones” and see where the trick breaks."
+  ],
+  "compiler-design": [
+    "Two calculators read 2 + 3 × 4. One prints 14, the other 20. Where did their calculations diverge?",
+    "Both may have recognized every digit and operator correctly. The disagreement appears when they group the operations. One multiplies first. The other adds first.",
+    "Draw both expression trees. The operation at the root happens last. Where would you look in a compiler if the tokens were right but the grouping was wrong?"
+  ],
+  "digital-logic": [
+    "One switch turns on a light. A second switch turns it off. Which gate behaves like that?",
+    "Try all four input pairs. If the light should be on exactly when the switches differ, the outputs for 00, 01, 10 and 11 are 0, 1, 1 and 0.",
+    "That’s XOR. Compare the last row with OR. A single row is enough to tell the gates apart."
+  ],
+  "discrete-mathematics": [
+    "Twelve students joined the coding club. Nine joined robotics. Why are there only seventeen names on the combined list?",
+    "Adding 12 and 9 counts anyone in both clubs twice. The extra four entries tell you how many students joined both, assuming each club lists each member once.",
+    "Put the four shared names in the overlap first. How many belong in the coding-only and robotics-only parts of the diagram?"
+  ],
+  "learning-how-to-learn-practical": [
+    "What could you still do a week after finishing a course?",
+    "Choose a task small enough to repeat, such as explaining a piece of code or solving a percentage problem. Save your first attempt with the date and the place where you needed help.",
+    "Next week, try a different example without looking back. Keep both attempts. They’ll tell you which part of your practice made a difference."
+  ],
+  "government-pyqs": [
+    "The answer key says C. You also chose C, but you guessed. How should you count it?",
+    "Keep the mark when you calculate your score. In your revision list, put that question alongside the ones you missed.",
+    "Cover the choices and try to produce the answer. If you can rule out A, B and D for specific reasons, write those reasons in the margin."
+  ],
+  "ai-powered-learning": [
+    "“Explain recursion” gets you a page of notes. What would get you to trace a recursive call yourself?",
+    "Ask the tutor for a three-call example and tell it to stop before giving the result. Write down what each call is waiting for. Then ask it to check only the first step you got wrong.",
+    "Keep the corrected trace. Tomorrow, change the input and see whether you still need the hint."
+  ],
+  "digital-marketing": [
+    "Your ad brings twice as many visitors to the shop. The number of orders stays the same. Which step would you investigate next?",
+    "Suppose yesterday 10 out of 100 visitors bought something. Today 10 out of 200 did. The purchase rate fell from 10% to 5%.",
+    "Before changing the ad, look at the landing page. Was the product available? Did the price match the promise? Each question suggests a different measurement."
+  ],
+  "modern-ai-engineering": [
+    "A support assistant gives two different return deadlines for the same order. Which part would you fix first?",
+    "Save both replies and the passages the assistant saw. If one passage came from an outdated policy, changing the prompt might hide the symptom for a while.",
+    "Give both runs the same current policy. If the answers still differ, you’ve narrowed the problem enough to design a useful test."
+  ],
+  "blockchain": [
+    "Three classmates keep copies of a shared expense log. Someone changes last Friday’s entry. How would the others notice?",
+    "A hash of that entry gives everyone a compact way to check whether their copies match. Include the previous entry’s hash in the next record, and an old edit also breaks a later link.",
+    "Now suppose two people publish different histories. How should the group decide which to accept? That’s the separate question a consensus rule has to answer."
+  ],
+  "cloud-computing": [
+    "Your college posts results at noon. A server that usually sits idle suddenly stops responding. How would you handle that one busy hour?",
+    "Adding another web server may help if requests are waiting for CPU. If both servers are waiting on the same database query, the extra machine may add more work to the queue.",
+    "Draw the path of one result request. Which measurement would persuade you to add capacity at each step?"
+  ],
+  "engineering-mathematics": [
+    "Two notebooks and a pen cost ₹70. One notebook and a pen cost ₹40. Can you find the notebook price without finding the pen price first?",
+    "Imagine removing the smaller shopping basket from the larger one. One notebook remains, and the price difference is ₹30.",
+    "That subtraction is elimination. Write the two equations and circle the equal pen terms. What would you need to do first if one basket had two pens?"
+  ],
+  "loop-engineering": [
+    "An assistant keeps rewriting a report. Each draft is longer, and the missing date is still missing. What would make the assistant stop and check?",
+    "“Try again” gives the next attempt little information. A check that says “The date field is empty” gives it something specific to repair.",
+    "Now suppose the source itself has no date. Decide when the loop should stop and ask for help. Otherwise, the easiest way to satisfy the check may be to invent one."
+  ],
+  "machine-learning": [
+    "A model scores 99% on your test set. Then it struggles with a new customer. What did the test miss?",
+    "Look for the same customers on both sides of the train and test split. If each person appears many times, a random row split can let the model recognize familiar people.",
+    "Hold out entire customers and score again. A drop would tell you that the original test answered an easier question than the one you cared about."
+  ],
+  "professional-knowledge": [
+    "A student can join several courses, but the database rejects the second enrollment. Which constraint would you inspect?",
+    "If student ID is unique in the enrollment table, the database has been told that each student gets just one row. It’s enforcing the rule it was given.",
+    "Try making the student and course IDs unique together. Test a second course, then try the same course twice. What changes if students can repeat a course next term?"
+  ],
+  "coding-problems": [
+    "Can a single 3 make a pair that sums to 6?",
+    "If you put the current value into a set before looking for its partner, the first 3 can find itself. A test with [3, 3] won’t expose that mistake. A test with [3] will.",
+    "Look for the partner first. Then store the current value. What can you now promise about the indices of every pair you return?"
+  ],
+  "general-awareness": [
+    "A bill was introduced on Monday. A headline on Tuesday calls it a new law. What would you check?",
+    "Start by writing down the exact action the report describes. Introduction, passage, assent and commencement can happen on different dates.",
+    "When you revise an event, keep the verb beside the date and record the source. Cover the verb. Can you still say what happened that day?"
+  ],
+  "placement-preparation": [
+    "“Worked on backend APIs.” What could an interviewer ask you about that line?",
+    "Take one endpoint you actually built. Who used it? What went wrong with the first version? How did you know the second version worked?",
+    "Use those answers to write one sentence. A reproducible bug you fixed gives you more to discuss than an impressive percentage you can’t explain."
+  ],
+  "general-aptitude": [
+    "A tap fills a tank in six hours. Another does it in three. Why can’t the two together take four and a half hours?",
+    "The faster tap alone finishes in three hours, so adding help should bring the time below three. That quick check rules out the average.",
+    "In an hour the taps fill one sixth and one third of the tank. Together that’s half a tank per hour. The answer is two hours."
+  ],
+  "job-preparation": [
+    "A job post asks for debugging skills. Your résumé lists six programming languages. What is the recruiter still missing?",
+    "Pick a failure you can reproduce. Perhaps a CSV import rejected dates written as day, month, year. Explain how you isolated the format mismatch and tested the fix.",
+    "Use the cover letter to explain why that work matters for this role. Keep the language list short enough that the example is easy to find."
+  ],
+  "mock-tests": [
+    "You finish with five minutes left and six answers you’re unsure about. Which one should you revisit first?",
+    "While taking the mock, mark why you moved on. A calculation you can check in 30 seconds is a different bet from a topic you’ve never studied.",
+    "After the paper, count how many marks your second pass gained or lost. Use that result when you plan your next mock."
+  ],
+  "quantitative-aptitude": [
+    "A shop offers 25% off, then another 10% off. How much do you save on ₹800?",
+    "The first discount saves ₹200, leaving ₹600. The next 10% saves ₹60. You’ve saved ₹260 altogether.",
+    "If you added the percentages, you’d expect ₹280 off. Where did the extra ₹20 come from? It’s 10% of the ₹200 you already took away."
+  ],
+  "reasoning-ability": [
+    "Ravi lives above Meera. Does that put him on the very next floor?",
+    "Draw four floors. Put Meera on floor 2. Floors 3 and 4 both satisfy “above”. Only floor 3 satisfies “immediately above”.",
+    "Before combining clues, underline the one word that removes a possible arrangement. It’s cheaper than redrawing the whole building later."
+  ],
+  "banking-financial-awareness": [
+    "A headline says a rate rose by 25 basis points. A friend says it rose by 25%. Could those mean different things?",
+    "Start with a fictional rate of 4%. Adding 25 basis points takes it to 4.25%. Increasing it by a quarter of its original value takes it to 5%.",
+    "Write both final rates beside the headline. Which unit tells you to add directly, and which tells you to multiply?"
+  ],
+  "big-data": [
+    "Two servers report average response times of 10 ms and 100 ms. Is the overall average 55 ms?",
+    "Ask how many requests each server handled. If the first handled 99 and the second handled one, the total is 1,090 ms across 100 requests.",
+    "The mean is 10.9 ms. When you split work across machines, keep the sum and the count so you can put the results back together correctly."
+  ],
+  "computer-architecture": [
+    "The bits on the screen read 1111. One person says 15, another says −1. Who’s right?",
+    "With four unsigned bits, the weights are 8, 4, 2 and 1. With four-bit two’s complement, the leftmost weight is −8. Add the weights in both cases.",
+    "The pattern stayed the same. Before converting the next number, write down its width and how the machine is meant to interpret it."
+  ],
+  "data-analysis-interpretation": [
+    "Branch A reports 90% success. Branch B reports 50%. Can the combined result be 54%?",
+    "Give A ten cases and B ninety. Then A has nine successes and B has forty-five. Together that’s 54 successes in 100 cases.",
+    "When a chart gives only percentages, ask what each percentage is a share of. What extra number would you request from each branch?"
+  ],
+  "english-language": [
+    "“Some students stayed after class.” Does the sentence tell you that anyone left?",
+    "It’s easy to picture a few students leaving. The sentence only guarantees that at least one stayed. It never describes the others.",
+    "For each answer choice, point to the words that support it. If you have to imagine an extra event, the passage may not justify that choice."
+  ],
+  "hindi-language": [
+    "“तेज़ हवा चली” और “वह तेज़ दौड़ा” में ‘तेज़’ का काम एक ही है क्या?",
+    "पहले वाक्य में पूछिए, कैसी हवा? जवाब है, तेज़। यहाँ यह शब्द हवा की विशेषता बता रहा है। दूसरे में पूछिए, वह कैसे दौड़ा? अब वही शब्द दौड़ने का ढंग बता रहा है।",
+    "पहले वाक्य में ‘तेज़’ विशेषण है और दूसरे में क्रिया-विशेषण। अब ‘धीरे’ का प्रयोग करके अपना एक वाक्य बनाइए।"
+  ],
+  "information-security": [
+    "You download a file. The publisher lists a long string of letters and numbers beside it. What can that string tell you?",
+    "If the string is a SHA-256 digest, you can calculate the digest of your copy and compare the two. A different result is a reason to stop and check the file.",
+    "Now suppose someone could replace both the file and the published digest. What other evidence would you need to trust the publisher?"
+  ],
+  "speed-drills": [
+    "Which would you rather do in your head, 76 × 25 or 7,600 ÷ 4?",
+    "Since 25 is a quarter of 100, the two calculations give the same answer. Halve 7,600 twice. You get 3,800 and then 1,900.",
+    "Try 84 × 25 next. This time divide 84 by four before multiplying by 100. Which order felt easier?"
+  ],
+  "applied-ai": [
+    "A model flags ten support tickets as urgent. Eight really are. Can the team trust it to catch urgent cases?",
+    "We know what happened inside the flagged pile. We haven’t looked at the tickets it left behind. If eight more urgent tickets are hiding there, the model caught only half of them.",
+    "Before picking a metric, ask the team which mistake costs more time. Is it checking a false alarm or missing a genuine emergency?"
+  ],
+  "banking-technology": [
+    "A payment screen freezes after you tap Send. Did the transfer go through?",
+    "A lost reply and a failed transfer can look identical on the phone. In a system design exercise, draw the point where the bank records the transfer and the later point where the phone receives confirmation.",
+    "What happens if the connection drops between those points? Give each operation an identifier so a retry can look up the earlier outcome."
+  ],
+  "marketing-aptitude": [
+    "A café cuts prices, but the evening class still buys nothing. What would you ask the students?",
+    "One answer could change the whole plan. “Class ends at eight and you close at seven.” In that case, a bigger discount won’t give anyone time to place an order.",
+    "Test a late pickup window for a week. Count repeat orders from that class. What result would make you keep the change?"
+  ],
+  "network-cloud-ai-2027": [
+    "You have 300 milliseconds to return a prediction. The model takes 150. Is there enough time?",
+    "One trace shows 40 milliseconds on the network and 60 in a queue. If those stages happen in sequence, the three together take 250 milliseconds.",
+    "That leaves 50 milliseconds for everything else. What would you measure first if requests started timing out only during the lunch rush?"
+  ],
+  "government-exams": [
+    "Your friend’s study calendar starts with four hours of maths every morning. Should yours?",
+    "Take a short paper first. Mark each lost question as “didn’t know”, “knew but rushed” or “ran out of time”. Those three problems call for different work.",
+    "Use the current exam notice to check which sections matter. Then choose tomorrow’s first hour based on the marks you could realistically recover."
+  ]
+}

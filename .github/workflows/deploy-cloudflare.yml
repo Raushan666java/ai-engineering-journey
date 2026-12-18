@@ -33,6 +33,7 @@ jobs:
         run: npm run build
         env:
           DOCUSAURUS_SITE_URL: https://mangokite.pages.dev
+          DOCUSAURUS_BASE_URL: /
           NODE_OPTIONS: --max-old-space-size=12288
       - name: Deploy to Cloudflare Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

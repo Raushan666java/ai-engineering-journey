@@ -217,6 +217,12 @@ function decodeEntities(md) {
 function convert(md) {
   let out = md.replace(/^:::[ \t]*$/gm, '');
   out = out.replace(/^(?:[ \t]*<!--[^\n]*-->[ \t]*\n)+/, '').trimStart();
+  // Some imported fences became three slashes, with \t and \b decoded
+  // inside the language name. Repair only complete pairs before conversion.
+  out = out.replace(/^\x5c{3}(\typescript|\x08ash|\w*)\n((?:(?!^\x5c{3})[\s\S])*?)^\x5c{3}$/gm,
+    (_, lang, body) => '\x60\x60\x60' + lang.replace(/^\t/, 't').replace(/^\x08/, 'b') + '\n' + body + '\x60\x60\x60');
+  out = out.replace(/^\x60{2}mermaid\n([\s\S]*?)^\x60{2}$/gm, (_, diagram) =>
+    '\x60\x60\x60mermaid\n' + diagram.replace(/^> \*\*One-Sentence Takeaway:\*\* h\n/m, '') + '\x60\x60\x60');
   out = flattenMermaid(out);
   out = convertAdmonitions(out);
   out = defangRelativeLinks(out);

@@ -56,6 +56,8 @@ const lessons = {
 const pendingLessons = new Set(Object.keys(lessons));
 const maps = JSON.parse(fs.readFileSync(new URL('./reader-maps.json', import.meta.url), 'utf8'));
 const pendingMaps = new Set(Object.keys(maps));
+const corrections = JSON.parse(fs.readFileSync(new URL('./worked-corrections.json', import.meta.url), 'utf8'));
+const pendingCorrections = new Set(Object.keys(corrections));
 const draftArtifacts = [];
 const tooBig = [];
 for (const chapter of chapters) {
@@ -65,6 +67,14 @@ for (const chapter of chapters) {
     continue;
   }
   const size = fs.statSync(file).size;
+  if (pendingCorrections.has(chapter.id)) {
+    const {markdown} = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const answers = corrections[chapter.id].map(entry=>entry.replacement.split('</summary>')[1].split('</details>')[0].trim());
+    if (answers.every(answer=>answer && markdown.includes(answer)) &&
+        !/let me (recheck|reconsider|adjust|recalculate|redo)|none of the options/i.test(markdown)) {
+      pendingCorrections.delete(chapter.id);
+    }
+  }
   if (/｜｜DSML｜｜|end▁of▁thinking|xampp\\htdocs\\ai-engineering-journey/i.test(fs.readFileSync(file,'utf8').replaceAll('\\\\','\\'))) draftArtifacts.push(chapter.id);
   if (pendingMaps.has(chapter.id)) {
     const {title, edges} = maps[chapter.id];
@@ -95,6 +105,7 @@ ok('every chapter has a body file', missing.length === 0, missing.slice(0, 3).jo
 ok('placement exercises include worked solutions', !pendingLabs.size, [...pendingLabs].join(', '));
 ok('worked lessons include their diagrams and practice', !pendingLessons.size, [...pendingLessons].join(', '));
 ok('chapter maps retain all labeled steps', !pendingMaps.size, [...pendingMaps].join(', '));
+ok('reviewed answers remain intact', !pendingCorrections.size, [...pendingCorrections].join(', '));
 ok('no leaked tool markup in lessons', !draftArtifacts.length, draftArtifacts.join(', '));
 for (const slug of ['15-mock-test-1','21-mock-test-7']) {
   const {markdown} = JSON.parse(fs.readFileSync(path.join(ROOT, 'ch', 'gate-cs-preparation--'+slug+'.json'), 'utf8'));

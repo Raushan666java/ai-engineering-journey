@@ -1,0 +1,312 @@
+{
+  "gate-cs-preparation--24-gate-2024-solved": [
+    {
+      "start": "### Q1 [1 Mark] — Numerical Ability",
+      "lines": 50,
+      "digest": "c8c61caf8604304fef9ee0a40d3e153b9d0b296a84a84fd172eef0356c4dff1c",
+      "replacement": "### Q1 [1 Mark] — Numerical Ability\nA person buys 20 articles for ₹10 each and sells 15 of them at ₹12 each. The remaining 5 are sold at a loss of 10%. What is the overall profit percentage?\n\n(A) 5%  \n(B) 6%  \n(C) 7%  \n(D) 12.5%\n\n<details>\n<summary>Show Answer</summary>\n\n**D. 12.5%**\n\nCost is 20 × ₹10 = ₹200. The first 15 sales bring in ₹180. The other five bring in ₹9 each, or ₹45. Profit is ₹225 − ₹200 = ₹25. Divide by the cost, 25/200 = 0.125.\n\n</details>"
+    },
+    {
+      "start": "### Q9 [2 Marks] — Numerical Ability",
+      "lines": 68,
+      "digest": "14dc6c2d89accc1d0aef946c2d06727619e5bd56832f642a4b67dc1173331877",
+      "replacement": "### Q9 [2 Marks] — Numerical Ability\nTwo trains, 200 m and 300 m long, pass completely in 25 seconds. One travels at 72 km/h. The other is stationary or moving toward it. Find the second train’s speed.\n\n(A) 0 km/h\n(B) 40 km/h  \n(C) 48 km/h  \n(D) 54 km/h\n\n<details>\n<summary>Show Answer</summary>\n\n**A. The second train is stationary.**\n\nThe trains cover a combined length of 500 m in 25 s. Their relative speed is 20 m/s, which equals 72 km/h. The first train accounts for that entire speed. A second train moving toward it would make the crossing take less than 25 seconds.\n\n</details>"
+    },
+    {
+      "start": "### Q20 [1 Mark] — 📂 Engineering Mathematics | 🏷️ Medium",
+      "lines": 28,
+      "digest": "a1e988a0758598490fad9c402bafe2574f1e33e1f7d1e777ce2f3e3cfe6edf17",
+      "replacement": "### Q20 [1 Mark] — 📂 Engineering Mathematics | 🏷️ Medium\n\nThe second derivative of f(x) = x⁴ - 6x² + 5x evaluated at x = 1 is:\n\n(A) 0  \n(B) 6  \n(C) 12  \n(D) 24\n\n<details>\n<summary>Show Answer</summary>\n\n**A. Zero**\n\nDifferentiate once to get 4x³ − 12x + 5. Differentiate again to get 12x² − 12. At x = 1 the two terms cancel.\n\n</details>"
+    },
+    {
+      "start": "### Q23 [2 Marks] — 📂 Operating Systems | 🏷️ Medium",
+      "lines": 52,
+      "digest": "0851ade33a1abed4dfd7b4e9956dd4b33eed09fa62bfe5a25f5788ce50d29981",
+      "replacement": "### Q23 [2 Marks] — 📂 Operating Systems | 🏷️ Medium\n\nConsider the following processes:\nP1: Burst = 5, Arrival = 0\nP2: Burst = 3, Arrival = 1\nP3: Burst = 8, Arrival = 2\n\nUsing FCFS scheduling, what is the average waiting time?\n\n(A) 4.0  \n(B) 3.33\n(C) 5.0  \n(D) 5.33\n\n<details>\n<summary>Show Answer</summary>\n\n**B. 3.33 time units, rounded**\n\nFCFS runs P1 from 0 to 5, P2 from 5 to 8 and P3 from 8 to 16. Subtract arrival time from start time for each process. The waits are 0, 4 and 6. Their average is 10/3. Averaging the start times alone would ignore the later arrivals.\n\n</details>"
+    },
+    {
+      "start": "### Q24 [2 Marks] — 📂 Database Management Systems | 🏷️ Medium",
+      "lines": 75,
+      "digest": "fb1966bb63ad57b3fb326383ba7980b5d18bbbdacdcd43b7492d9f4d1b8e96ab",
+      "replacement": "### Q24 [2 Marks] — 📂 Database Management Systems | 🏷️ Medium\n\nConsider the relation R(A, B, C, D) with FDs: AB → C, C → D, D → A. How many candidate keys does R have?\n\n(A) 1  \n(B) 2  \n(C) 3  \n(D) 4\n\n<details>\n<summary>Show Answer</summary>\n\n**C. Three candidate keys**\n\nB never appears on a right-hand side, so it belongs in every key. AB produces C and then D. BC produces D and then A. BD produces A and then C. B alone determines nothing else, so all three pairs are minimal. Every larger set containing B includes one of these pairs.\n\n</details>"
+    },
+    {
+      "start": "### Q33 [2 Marks] — 📂 Data Structures & Algorithms | 🏷️ Hard",
+      "lines": 30,
+      "digest": "a7bbc8b5560846bdf201e1808c5b6fb2521683a79895e682457fd37bda47f240",
+      "replacement": "### Q33 [2 Marks] — 📂 Data Structures & Algorithms | 🏷️ Hard\n\nWhich input guarantees a single linear partition pass for three-way QuickSort, leaving no nonempty outer partitions?\n\n(A) Array is already sorted  \n(B) Array is reverse sorted  \n(C) Pivot always divides into two equal halves  \n(D) Array has all equal elements\n\n<details>\n<summary>Show Answer</summary>\n\n**D. All values are equal**\n\nThree-way partitioning groups values smaller than, equal to and larger than the pivot. If all values tie, one scan finishes the sort. Two equal halves of distinct values still require work at each of about log₂ n levels.\n\n</details>"
+    },
+    {
+      "start": "### Q34 [2 Marks] — 📂 Operating Systems | 🏷️ Hard",
+      "lines": 43,
+      "digest": "dc54f881ce2cdf79ed5fb78323beb1781f69b83efa73abd969b9fad0e2ce8298",
+      "replacement": "### Q34 [2 Marks] — 📂 Operating Systems | 🏷️ Hard\n\nA TLB lookup takes 20 ns and hits 90% of the time. Memory takes 100 ns per access. Assume serial lookups, a single-level page table and no page faults. What is the effective access time?\n\n(A) 110 ns  \n(B) 120 ns  \n(C) 130 ns\n(D) 138 ns\n\n<details>\n<summary>Show Answer</summary>\n\n**C. 130 ns**\n\nA hit costs 20 + 100 = 120 ns. A miss adds one 100 ns page-table lookup. The average is 0.9 × 120 + 0.1 × 220 = 130 ns. Equivalently, the extra lookup costs 10 ns on average.\n\n</details>"
+    }
+  ],
+  "computer-architecture--03-memory-hierarchy": [
+    {
+      "start": "**Q1:** A 32-bit system has a direct-mapped cache with 128 lines and 4-word blocks (16 bytes). How many tag bits?",
+      "lines": 17,
+      "digest": "bd84278142a98d6d254a997d3095c80d71a664c54888e76ca17ba40020c70ddc",
+      "replacement": "**Q1:** A 32-bit system has a direct-mapped cache with 128 lines and 4-word blocks (16 bytes). How many tag bits?\n\na) 32  b) 22  c) 25  d) 21\n\n<details>\n<summary>Show Answer</summary>\n\n**d. 21 bits**\n\nA 16-byte block needs 4 offset bits. The 128 lines need 7 index bits. The remaining 32 − 4 − 7 = 21 bits form the tag.\n\n</details>"
+    },
+    {
+      "start": "**Q10:** Given L1 hit ratio = 80%, L1 access = 1 ns, L2 hit ratio = 90%, L2 access = 10 ns, main memory = 100 ns. Calculate AMAT.",
+      "lines": 63,
+      "digest": "88975e8a1ac61dab460385c59c2a4d353af452ebb5ba472ed912c9eda3276f63",
+      "replacement": "**Q10:** Given L1 hit ratio = 80%, L1 access = 1 ns, L2 hit ratio = 90%, L2 access = 10 ns, main memory = 100 ns. Calculate AMAT.\n\na) 5 ns  b) 12.2 ns  c) 11.0 ns  d) 10.0 ns\n\n<details>\n<summary>Show Answer</summary>\n\n**a. 5 ns**\n\nEvery request pays 1 ns for L1. Only 20% reach L2, adding 0.2 × 10 = 2 ns on average. Of those requests, 10% reach memory. That adds 0.2 × 0.1 × 100 = 2 ns. Total time is 1 + 2 + 2 = 5 ns.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2019:** A direct-mapped cache has 128 lines with 4-word blocks (16 bytes) on a 32-bit byte-addressable system. How many tag bits are required?",
+      "lines": 35,
+      "digest": "608feb951a2adabcdd017942069577a2d2d914690af0ee648a71b39a3e9662bd",
+      "replacement": "> **Practice problem.** A direct-mapped cache has 128 lines with 4-word blocks (16 bytes) on a 32-bit byte-addressable system. How many tag bits are required?\n\nA) 32  B) 25  C) 23  D) 21\n\n<details>\n<summary>Show Answer</summary>\n\n**D. 21 bits**\n\nSelect one byte out of 16 with four bits and one cache line out of 128 with seven bits. Check that 21 tag bits, 7 index bits and 4 offset bits add up to 32.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2017:** A computer has a 2-level cache hierarchy. L1: hit time = 1 ns, miss rate = 10%. L2: hit time = 8 ns, local miss rate = 20%. Main memory: 100 ns. What is the AMAT?",
+      "lines": 35,
+      "digest": "d4d50f604226a62eaec1fcb8ac10fda797df533a75c009c860dfd32bbe7dcf86",
+      "replacement": "> **Practice problem.** A computer has a 2-level cache hierarchy. L1: hit time = 1 ns, miss rate = 10%. L2: hit time = 8 ns, local miss rate = 20%. Main memory: 100 ns. What is the AMAT?\n\nA) 2.6 ns  B) 3.8 ns  C) 4.6 ns  D) 5.6 ns\n\n<details>\n<summary>Show Answer</summary>\n\n**B. 3.8 ns**\n\nFor every 100 accesses, all 100 visit L1, 10 visit L2 and 2 reach memory. Total time is 100 × 1 + 10 × 8 + 2 × 100 = 380 ns. Divide by 100 to get 3.8 ns per access.\n\n</details>"
+    },
+    {
+      "start": "**Q9.** In a 32-bit system, a cache has 512 lines with 8-word blocks. How many bits are in the tag?",
+      "lines": 31,
+      "digest": "40be67821201daeadb5c4f288acb5ebc28020fab603366ea40b4cd56dd3cfd84",
+      "replacement": "**Q9.** A direct-mapped cache has 512 lines. Each block holds eight 4-byte words. With 32-bit byte addresses, how many bits form the tag?\n\nA) 15  B) 17  C) 18  D) 21\n\n<details>\n<summary>Show Answer</summary>\n\n**C. 18 bits**\n\nEight four-byte words occupy 32 bytes, so the offset takes five bits. A direct-mapped cache with 512 lines needs nine index bits. The remaining 32 − 5 − 9 = 18 bits are the tag.\n\n</details>"
+    },
+    {
+      "start": "**Q15.** A 2-way set-associative cache has 8 lines total. The access sequence is 0, 4, 0, 4, 8, 0, 4, 8. Using LRU, how many misses?",
+      "lines": 41,
+      "digest": "f9a25f647c664b89db57513992920bbd7664bb19047bc7e753f054a7f91e6376",
+      "replacement": "**Q15.** A two-way set-associative cache starts empty and has eight lines in total. For block numbers 0, 4, 0, 4, 8, 0, 4, 8, how many misses occur under LRU?\n\nA) 3  B) 4  C) 5  D) 6\n\n<details>\n<summary>Show Answer</summary>\n\n**D. Six misses**\n\nEight lines divided into two ways give four sets. Blocks 0, 4 and 8 all map to set 0. The first two accesses miss, the next two hit, and the last four miss. After block 8 evicts 0, each request needs the very block just evicted.\n\n</details>"
+    }
+  ],
+  "computer-architecture--01-number-systems": [
+    {
+      "start": "**Q16.** Simplify (A+B)(A'+B)(A+B') to a single literal.",
+      "lines": 38,
+      "digest": "5d945529a42b657f9e7028a89b3d5b99d278edb08f72fae55a754109b7226f9a",
+      "replacement": "**Q16.** Simplify the Boolean expression (A+B)(A′+B)(A+B′).\n\nA) A  \nB) B  \nC) A'  \nD) AB\n\n<details>\n<summary>Show Answer</summary>\n\n**D. AB**\n\nThe first two factors reduce to B by the identity (X + Y)(X′ + Y) = Y. Multiply B by (A + B′) to get AB + BB′. The last term is always zero.\n\n</details>"
+    },
+    {
+      "start": "**Q19.** How many 1s in the binary representation of (FACE)₁₆?",
+      "lines": 62,
+      "digest": "4b98db9f6ee0718260fc87dfe1fc82dffa3c5085af494f98e470690b22746e7c",
+      "replacement": "**Q19.** How many 1s in the binary representation of (FACE)₁₆?\n\nA) 10  \nB) 11\nC) 14  \nD) 16\n\n<details>\n<summary>Show Answer</summary>\n\n**B. Eleven set bits**\n\nWrite one four-bit group for each hex digit. F = 1111, A = 1010, C = 1100 and E = 1110. Count the ones in each group to get 4 + 2 + 2 + 3 = 11.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2013:** The minimum number of NAND gates required to implement a 2-input XOR gate is:",
+      "lines": 33,
+      "digest": "ef7ae4aa865057f67e1c01ce38ab521f8f9edd8ac6f8e1212d902d802bd64b1d",
+      "replacement": "> **Practice problem.** The minimum number of NAND gates required to implement a 2-input XOR gate is:\n\nA) 2  B) 3  C) 4  D) 5\n\n<details>\n<summary>Show Answer</summary>\n\n**C. Four two-input NAND gates**\n\nLet P = NAND(A,B). Compute Q = NAND(A,P) and R = NAND(B,P). The fourth gate returns NAND(Q,R). Try the four input pairs in order 00, 01, 10, 11. The outputs are 0, 1, 1, 0.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2011:** For the K-map F(A,B,C) = Σm(0,2,4,5,6), the minimized SOP is:",
+      "lines": 68,
+      "digest": "b879344e4a5c921318fb150b0725dc10809887f60cd898124f5b53b16a69d2c8",
+      "replacement": "> **Practice problem.** For the K-map F(A,B,C) = Σm(0,2,4,5,6), the minimized SOP is:\n\nA) B'C' + AB'  B) C' + AB'  C) A'C' + AB'  D) BC' + AB'\n\n<details>\n<summary>Show Answer</summary>\n\n**B. C′ + AB′**\n\nGroup 0, 2, 4 and 6. In all four cells C is zero, giving C′. Pair the remaining cell 5 with 4. A stays one and B stays zero, giving AB′. Overlap at 4 is allowed.\n\n</details>"
+    }
+  ],
+  "computer-architecture--02-cpu-organization": [
+    {
+      "start": "> **GATE 2019:** Consider a 3-address machine where each instruction is 32 bits long. If there are 64 opcodes, 32 registers, and the remaining bits are used for the address field, what is the maximum memory that can be addressed using direct addressing mode?",
+      "lines": 58,
+      "digest": "904fba122f8f5e70b0d167dfe670e729e7fd510d7389f98725375a58e9467ce5",
+      "replacement": "> **Practice problem.** A 32-bit instruction has an opcode, two register fields and one direct byte address. There are 64 opcodes and 32 registers. How much memory can that address field cover?\n\nA) 64 KiB  B) 128 KiB  C) 256 KiB  D) 512 KiB\n\n<details>\n<summary>Show Answer</summary>\n\n**A. 64 KiB**\n\nA choice among 64 opcodes needs 6 bits. Each of the two register fields needs 5 bits for 32 registers. The remaining 32 − 6 − 5 − 5 = 16 bits address 65,536 bytes.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2016:** A 5-stage pipelined processor has a clock rate of 2 GHz. The non-pipelined version has a clock rate of 500 MHz due to longer combinational paths. Calculate the speedup for executing 2000 instructions (ignore pipeline hazards).",
+      "lines": 34,
+      "digest": "ebc7a6e545117fcb2e7dd9955c6b2523a007fbe02bc02be20ac6d382999b0bee",
+      "replacement": "> **Practice problem.** A 5-stage pipelined processor has a clock rate of 2 GHz. The non-pipelined version has a clock rate of 500 MHz due to longer combinational paths. Calculate the speedup for executing 2000 instructions (ignore pipeline hazards).\n\nA) 2×  B) 3×  C) 4×  D) 5×\n\n<details>\n<summary>Show Answer</summary>\n\n**C. About 4×**\n\nAssume one cycle per instruction on the non-pipelined CPU. Its time is 2,000 × 2 ns = 4,000 ns. The five-stage pipeline needs 2,004 cycles of 0.5 ns, or 1,002 ns. Speedup is 4,000/1,002 ≈ 3.99.\n\n</details>"
+    },
+    {
+      "start": "**Q15.** A 32-bit instruction has 64 opcodes. A 3-address format uses 8 registers. What is the maximum size of each address field?",
+      "lines": 81,
+      "digest": "c01aae5310b5552df47c359bdad9c5151a22b5e30bad0faf6921637c2d05a9ab",
+      "replacement": "**Q15.** A 32-bit instruction supports 64 opcodes and has three equal-width direct address fields. What is the largest whole number of bits available per field?\n\nA) 6 bits  B) 8 bits  C) 10 bits  D) 14 bits\n\n<details>\n<summary>Show Answer</summary>\n\n**B. Eight bits per field**\n\nThe opcode needs 6 bits. Divide the remaining 26 bits among three equally wide fields. Eight bits fit in each, leaving two bits unused. Nine bits each would need 27 bits.\n\n</details>"
+    },
+    {
+      "start": "**Q17.** In a stack-based (0-address) machine, the expression `X = (A + B) × (C − D)` requires how many PUSH/POP operations?",
+      "lines": 56,
+      "digest": "877c98958fab1b370a1293e072ea70bbf27f406dc346c665b59b71e6b46dbd59",
+      "replacement": "**Q17.** To evaluate X = (A + B) × (C − D) on a stack machine, count only explicit PUSH and POP instructions, including the final POP into X.\n\nA) 5  B) 6  C) 7  D) 8\n\n<details>\n<summary>Show Answer</summary>\n\n**A. Five explicit stack transfers**\n\nPush A and B, then ADD. Push C and D, then SUB. MUL combines the two intermediate values. POP X writes the result. That is four PUSH instructions and one POP. The arithmetic instructions operate on the stack internally.\n\n</details>"
+    },
+    {
+      "start": "**Q19.** In a 1-address (accumulator) machine with instructions `LOAD A, ADD B, STORE C`, how many memory accesses occur during execution?",
+      "lines": 42,
+      "digest": "153b2b756813c3b862c0045f63c69d140d00c3b0f1e459491cb8ac5e880e98a7",
+      "replacement": "**Q19.** In an accumulator machine, count all instruction fetches and data accesses for LOAD A, ADD B, STORE C. Each instruction and data item fits in one word. Assume direct addressing and no cache.\n\nA) 3  B) 4  C) 5  D) 6\n\n<details>\n<summary>Show Answer</summary>\n\n**D. Six memory accesses**\n\nFetch three instructions. LOAD reads A, ADD reads B and STORE writes C. That adds three data accesses to the three fetches. If you count only data accesses, you get three.\n\n</details>"
+    }
+  ],
+  "computer-architecture--04-pipelining-hazards": [
+    {
+      "start": "**Q6:** What is the effective CPI for a pipeline with 15% branches (2-cycle penalty), 25% loads (5% cause 1-cycle stall), and ideal CPI = 1?",
+      "lines": 27,
+      "digest": "3453337940d45738cbafe17b3e59c743f89e023daa2e4577ad2f62e9b5ad9bc2",
+      "replacement": "**Q6:** What is the effective CPI for a pipeline with 15% branches (2-cycle penalty), 25% loads (5% cause 1-cycle stall), and ideal CPI = 1?\n\na) 1.15  b) 1.1625  c) 1.3125  d) 1.40\n\n<details>\n<summary>Show Answer</summary>\n\n**c. 1.3125 cycles per instruction**\n\nFor 400 instructions there are 60 branches, costing 120 extra cycles, and 100 loads, of which five add one cycle each. Total cycles are 400 + 120 + 5 = 525. Divide by 400.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2020:** A 6-stage pipeline has a clock cycle of 2 ns. A non-pipelined version has a clock cycle of 10 ns. What is the speedup for 500 instructions?",
+      "lines": 31,
+      "digest": "9327586db653c03621bda4a4ea33e472f46fbe2cdc9057bf3aab879e10da99c4",
+      "replacement": "> **Practice problem.** A 6-stage pipeline has a clock cycle of 2 ns. A non-pipelined version has a clock cycle of 10 ns. What is the speedup for 500 instructions?\n\nA) 3.5×  B) 4.0×  C) 4.5×  D) 5.0×\n\n<details>\n<summary>Show Answer</summary>\n\n**D. About 5×**\n\nThe non-pipelined processor needs 500 × 10 = 5,000 ns. The six-stage pipeline needs 500 + 5 = 505 cycles of 2 ns. Divide 5,000 by 1,010 for a speedup of about 4.95.\n\n</details>"
+    },
+    {
+      "start": "> **GATE 2018:** Consider the instruction sequence: `I1: LW R1, 0(R2); I2: ADD R3, R1, R4; I3: SW R3, 0(R5)`. How many stalls are needed in a 5-stage pipelined processor with full forwarding?",
+      "lines": 51,
+      "digest": "e65e4534aa56e1f0b36883a77e327f394cc2a1c1c37a3e935e548e77a2916305",
+      "replacement": "> **Practice problem.** Consider the instruction sequence: `I1: LW R1, 0(R2); I2: ADD R3, R1, R4; I3: SW R3, 0(R5)`. How many stalls are needed in a 5-stage pipelined processor with full forwarding?\n\nA) 0  B) 1  C) 2  D) 3\n\n<details>\n<summary>Show Answer</summary>\n\n**B. One stall**\n\nIn the classic five-stage pipeline the load produces its value at the end of MEM. The next ADD needs it at the start of EX, one cycle too soon. One bubble aligns those stages. Full forwarding supplies the ADD result to the store without another stall.\n\n</details>"
+    },
+    {
+      "start": "**Q3.** A 5-stage pipelined CPU runs at 2.5 GHz. The non-pipelined version runs at 500 MHz. What is the speedup for 500 instructions (no hazards)?",
+      "lines": 43,
+      "digest": "aca7b3854814b858afd360a78c33454da1cfa1ee10a17077b51afb52b2b4c74a",
+      "replacement": "**Q3.** A 5-stage pipelined CPU runs at 2.5 GHz. The non-pipelined version runs at 500 MHz. What is the speedup for 500 instructions (no hazards)?\n\nA) 3.5×  B) 4.0×  C) 4.5×  D) 5.0×\n\n<details>\n<summary>Show Answer</summary>\n\n**D. About 5×**\n\nThe slower processor takes 500 × 2 ns = 1,000 ns. The pipeline takes 504 × 0.4 ns = 201.6 ns including fill time. The ratio is 4.96, closest to 5.\n\n</details>"
+    },
+    {
+      "start": "**Q7.** A 2-bit saturating counter is in state \"11\" (strong taken). Branch outcomes: NT, NT, NT, T. How many mispredictions?",
+      "lines": 64,
+      "digest": "18daf9e5d9a38814695b7b9b99e421e21a1d13213447d14538de2ffad684a36e",
+      "replacement": "**Q7.** A 2-bit saturating counter is in state \"11\" (strong taken). Branch outcomes: NT, NT, NT, T. How many mispredictions?\n\nA) 0  B) 1  C) 2  D) 3\n\n<details>\n<summary>Show Answer</summary>\n\n**D. Three mispredictions**\n\nTrace the state before each outcome. From 11 a not-taken result is a miss and moves to 10. The next not-taken is another miss and moves to 01. The third is correct and moves to 00. The final taken outcome is a miss and moves to 01.\n\n</details>"
+    }
+  ],
+  "speed-drills--03-reasoning-drills": [
+    {
+      "start": "### Set 1: Letter Shifting | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 103,
+      "digest": "6249214467e08cebf8e84b25dda4ede248b227a82402620d010080d764816d36",
+      "replacement": "### Set 1: Letter Shifting | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nMove each letter one step forward. Wrap Z back to A.\n\n**1.** DOG\n\n**2.** PEN\n\n**3.** LILY\n\n**4.** READ\n\n**5.** MOON\n\n**6.** EAR\n\n**7.** FIRE\n\n**8.** GAME\n\n**9.** ROSE\n\n**10.** LIGHT\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** D → E, O → P, G → H gives EPH.\n\n**2.** P → Q, E → F, N → O gives QFO.\n\n**3.** L → M, I → J, L → M, Y → Z gives MJMZ.\n\n**4.** R → S, E → F, A → B, D → E gives SFBE.\n\n**5.** M → N, O → P, O → P, N → O gives NPPO.\n\n**6.** E → F, A → B, R → S gives FBS.\n\n**7.** F → G, I → J, R → S, E → F gives GJSF.\n\n**8.** G → H, A → B, M → N, E → F gives HBNF.\n\n**9.** R → S, O → P, S → T, E → F gives SPTF.\n\n**10.** L → M, I → J, G → H, H → I, T → U gives MJHIU.\n\n</details>"
+    },
+    {
+      "start": "### Set 3: Number Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 63,
+      "digest": "e39c79aa99f7d6e70b382927b5a32e2cbd88b8769cc202261d77e97323b067b8",
+      "replacement": "### Set 3: Number Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nUse A = 1 through Z = 26. Add the letter values for each word.\n\n**1.** MANGO\n\n**2.** BAT\n\n**3.** SUM\n\n**4.** DATA\n\n**5.** BALL\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 13 + 1 + 14 + 7 + 15 = 50\n\n**2.** 2 + 1 + 20 = 23\n\n**3.** 19 + 21 + 13 = 53\n\n**4.** 4 + 1 + 20 + 1 = 26\n\n**5.** 2 + 1 + 12 + 12 = 27\n\n</details>"
+    },
+    {
+      "start": "### Set 4: Symbol/Operation Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 92,
+      "digest": "d482341da845941a9ae6e0a9162991778427da883e0dcf2aa38322d723d55df7",
+      "replacement": "### Set 4: Symbol/Operation Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nTranslate every operator first. Apply ordinary precedence to the translated expression.\n\n**1.** If + means ×, × means −, − means ÷, ÷ means +, then 10 + 4 × 6 − 3 ÷ 2 = ?\n\n**2.** If × means +, + means ÷, ÷ means −, − means ×, then 8 × 4 + 2 − 6 ÷ 3 = ?\n\n**3.** If P means ×, Q means +, R means ÷, S means −, then 6 P 3 Q 8 R 4 S 2 = ?\n\n**4.** If A means +, B means ×, C means ÷, D means −, then 8 A 4 B 2 C 1 D 3 = ?\n\n**5.** If ↑ means +, ↓ means −, → means ×, ← means ÷, then 10 ↑ 5 → 2 ← 1 ↓ 3 = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 10 × 4 − 6 ÷ 3 + 2 = 40 − 2 + 2 = 40\n\n**2.** 8 + 4 ÷ 2 × 6 − 3 = 8 + 12 − 3 = 17\n\n**3.** 6 × 3 + 8 ÷ 4 − 2 = 18 + 2 − 2 = 18\n\n**4.** 8 + 4 × 2 ÷ 1 − 3 = 8 + 8 − 3 = 13\n\n**5.** 10 + 5 × 2 ÷ 1 − 3 = 10 + 10 − 3 = 17\n\n</details>"
+    },
+    {
+      "start": "### Set 5: Conditional Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 55,
+      "digest": "96f63568d571abfd3e1db731e47152ba0a5954ceeebc737a2c3cdf327ad206eb",
+      "replacement": "### Set 5: Conditional Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nLook for the transformation in each example. State the rule before giving your answer.\n\n**1.** If RAIN is coded as IZRM, what is SNOW coded as?\n\n**2.** WATER becomes ZDWHU by shifting each letter forward three places. Encode FIRE.\n\n**3.** If MOON is coded as LNNM, then STAR is coded as?\n\n**4.** If 1234 = 2143, then 5678 = ?\n\n**5.** If ABCDE = ZYXWV, then PQRST = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** HMLD. Pair opposite ends of the alphabet, so S becomes H and N becomes M.\n\n**2.** ILUH. Move each letter three steps ahead. F becomes I, I becomes L, R becomes U and E becomes H.\n\n**3.** RSZQ. Move back one letter and wrap A to Z.\n\n**4.** 6587. Swap 56 to 65 and 78 to 87.\n\n**5.** KJIHG. Mirror each letter across the alphabet, starting with P paired with K.\n\n</details>"
+    },
+    {
+      "start": "### Set 6: Jumbled Letter Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 38,
+      "digest": "230d4db493ffe380a979d0e2adbc32a029cff92b48709d29c4c7196cbc7042dc",
+      "replacement": "### Set 6: Jumbled Letter Coding | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nTrack positions by numbering the letters. The examples use five different permutations.\n\n**1.** NATURE becomes TANUER. Encode GARDEN.\n\n**2.** COMBAT becomes OCMBTA. Encode WINDOW.\n\n**3.** PICTURE becomes TCIP ERU when displayed in two groups of four and three. Encode FRIENDS.\n\n**4.** BOTTLE becomes OBTTEL. Encode CATTLE.\n\n**5.** PLANET becomes LANPET. Encode SYSTEM.\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** RAGDNE. Reverse the first three positions and swap the final pair.\n\n**2.** IWNDWO. Swap the first pair and the last pair.\n\n**3.** EIRFSDN. Reverse the first four letters and then the last three.\n\n**4.** ACTTEL. Swap the first two and last two letters.\n\n**5.** YSTSEM. Move the first letter into position four and shift positions two through four left.\n\n</details>"
+    },
+    {
+      "start": "### Set 1: Basic Direction | ⏱ Target: 1 min | 🎯 Accuracy Goal: 85%",
+      "lines": 77,
+      "digest": "2f8b0d53cb8cb67ae66b918192c1eeb7af9fcf837a0139130d26f0341fc327cf",
+      "replacement": "### Set 1: Basic Direction | ⏱ Target: 1 min | 🎯 Accuracy Goal: 85%\n\nTrack east and north as positive coordinates. Give straight-line distances, rounding to two decimals where needed.\n\n**1.** A person walks 5 km north, then 3 km east, then 2 km south. How far is he from the starting point?\n\n**2.** Rohan faces east. He turns 90° clockwise, then 135° anticlockwise. Which direction is he facing now?\n\n**3.** A man starts from point A, walks 10 m north to B, then 6 m east to C, then 4 m south to D. How far is D from A?\n\n**4.** Priya walks 200 m east, then turns right and walks 150 m, then turns right and walks 100 m, then turns left and walks 100 m. How far is she from start?\n\n**5.** Amit walks 30 m north, then 20 m east, then 30 m south, then 20 m west. Where is he relative to start?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 3√2 km, about 4.24 km. The net movement is 3 km east and 3 km north.\n\n**2.** Northeast. East turns clockwise to south. Turning back 135° takes you past east by 45°.\n\n**3.** 6√2 m, about 8.49 m. The net movement is 6 m north and 6 m east.\n\n**4.** 50√29 m, about 269.26 m. After the last left turn she walks south. The net movement is 100 m east and 250 m south.\n\n**5.** Back at the start. Each leg cancels the opposite leg.\n\n</details>"
+    },
+    {
+      "start": "### Set 2: Direction + Distance | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 59,
+      "digest": "164c0221642c415e04e5539e245cd333fced7d0cd640baf560d6b469ec81a765",
+      "replacement": "### Set 2: Direction + Distance | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nSketch the final position before calculating the distance.\n\n**1.** X walks 10 km towards North. From there, he walks 6 km towards South. Then he walks 3 km towards East. How far is he from the starting point?\n\n**2.** A man goes 5 m East, then 10 m North, then 5 m West, then 10 m South. Where is he relative to start?\n\n**3.** From point A, B is 10 m East. From B, C is 8 m North. From C, D is 6 m West. What is distance AD?\n\n**4.** P is 15 m West of Q. R is 8 m South of Q. S is 15 m East of R. T is 5 m North of S. How far is T from P?\n\n**5.** A sailboat sails 40 km South, then 30 km East, then 40 km North, then 20 km West. How far is it from start?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 5 km. The remaining legs measure 4 km north and 3 km east.\n\n**2.** At the start. The 5 m horizontal and 10 m vertical journeys cancel.\n\n**3.** 4√5 m, about 8.94 m. The final displacement is 4 m east and 8 m north.\n\n**4.** √909 m, about 30.15 m. With Q at the origin, P is at (−15, 0) and T is at (15, −3).\n\n**5.** 10 km. The north and south legs cancel, leaving 30 − 20 = 10 km east.\n\n</details>"
+    },
+    {
+      "start": "### Set 3: Shadow/Conditional | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%",
+      "lines": 60,
+      "digest": "2b466c8b8b0e23426eac411eced19ec1446157deaa011ef945fe8e65fcde6e9b",
+      "replacement": "### Set 3: Shadow/Conditional | ⏱ Target: 1 min | 🎯 Accuracy Goal: 80%\n\nAssume sunlight comes from due east in the morning and shadows fall due west.\n\n**1.** At sunrise, someone faces east. Where does their shadow fall relative to them?\n\n**2.** A man is facing north. He turns 90° clockwise, then 180° anticlockwise. Which direction is he facing?\n\n**3.** A compass diagram rotates until southeast points north. Where does northeast now point?\n\n**4.** A man walks north until he reaches a long east-west wall. He turns left for 5 m, then left again for 10 m. How far is he from the wall?\n\n**5.** One morning, a boy stands facing a tree. The shadow of the tree falls exactly to his right. Which direction is he facing?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** Behind him. He faces east and the shadow points west.\n\n**2.** West. The first turn takes him east. Half a turn takes him west.\n\n**3.** West. Southeast to north is 135° counterclockwise. Apply that rotation to northeast.\n\n**4.** 10 m. The westward walk is parallel to the wall. Walking south adds 10 m of separation.\n\n**5.** South. The shadow points west. When facing south, west is on your right.\n\n</details>"
+    }
+  ],
+  "speed-drills--02-quant-advanced-drills": [
+    {
+      "start": "### Set 1: Table DI | ⏱ Target: 5 min | 🎯 Accuracy Goal: 80%",
+      "lines": 54,
+      "digest": "58cb651cd5a8be30ccf29b5d729421e71f5b185fff9b6c3050e1e718407723ae",
+      "replacement": "### Set 1: Table DI | ⏱ Target: 5 min | 🎯 Accuracy Goal: 80%\n\n**Study the table and answer the 5 questions below.**\n\n**Sales Data (in thousands) for 4 companies across 5 months:**\n\n| Company | Jan | Feb | Mar | Apr | May |\n|---------|-----|-----|-----|-----|-----|\n| A | 120 | 145 | 130 | 155 | 160 |\n| B | 200 | 185 | 210 | 195 | 220 |\n| C | 80 | 95 | 110 | 105 | 100 |\n| D | 150 | 140 | 165 | 170 | 155 |\n\nKeep sales in thousands until the end.\n\n**1.** What is the total sales (in thousands) of Company A across all 5 months?\n\n**2.** In which month did Company B have the highest sales?\n\n**3.** What is the average monthly sales of Company C?\n\n**4.** By what percentage did Company D's sales increase from Feb to Apr?\n\n**5.** Which company has the largest percentage increase from January to May?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 710 thousand. Add 120 + 145 + 130 + 155 + 160.\n\n**2.** May, with 220 thousand. Compare all five entries in row B.\n\n**3.** 98 thousand. The five values total 490. Divide by five.\n\n**4.** 21.43%. The change is 30 on a February base of 140.\n\n**5.** Company A. Its growth is 40/120 = 33.33%. B grows 10%, C grows 25% and D grows 3.33%.\n\n</details>"
+    },
+    {
+      "start": "### Set 3: Bar Graph DI | ⏱ Target: 5 min | 🎯 Accuracy Goal: 80%",
+      "lines": 57,
+      "digest": "e20206a37804a8fc775cf25563767184147bcdf25b71a8ca5e00d7a4858ae977",
+      "replacement": "### Set 3: Bar Graph DI | ⏱ Target: 5 min | 🎯 Accuracy Goal: 80%\n\n**A bar graph shows the number of students (in hundreds) in 5 departments across 2 years.**\n\n```\nYear 2022:  CSE=50   ECE=45   ME=30   CE=25   EE=35\nYear 2023:  CSE=65   ECE=50   ME=40   CE=30   EE=38\n```\n\nThe chart is in hundreds. Convert totals into students when the question asks for people.\n\n**1.** What is the total number of CSE students across both years?\n\n**2.** Which department had the highest percentage increase from 2022 to 2023?\n\n**3.** What is the ratio of ME students in 2023 to ECE students in 2022?\n\n**4.** By how many students did total enrollment increase from 2022 to 2023?\n\n**5.** In 2023, what percentage of total students are in CSE?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 11,500 students. Multiply 50 + 65 by 100.\n\n**2.** ME. The increase is 10 on a base of 30, or 33.33%. CSE adds more people but grows by 30%.\n\n**3.** 8 to 9. Divide 40 and 45 by five.\n\n**4.** 3,800 students. Totals rise from 185 hundreds to 223 hundreds.\n\n**5.** About 29.15%. Divide 65 by 223 and multiply by 100.\n\n</details>"
+    },
+    {
+      "start": "### Set 10: Mixed DI — All Types | ⏱ Target: 5 min | 🎯 Accuracy Goal: 85%",
+      "lines": 55,
+      "digest": "fbcf6e83ea6d2c52729848328c5d889a1ebdf7d232ef7a49a24d23174199eff3",
+      "replacement": "### Set 10: Mixed DI — All Types | ⏱ Target: 5 min | 🎯 Accuracy Goal: 85%\n\n**Data: Marks (out of 100) of 5 students in 3 subjects:**\n\n| Student | Math | Science | English |\n|---------|------|---------|---------|\n| A | 85 | 78 | 92 |\n| B | 72 | 85 | 80 |\n| C | 90 | 88 | 76 |\n| D | 68 | 72 | 85 |\n| E | 95 | 90 | 88 |\n\nCompare row totals for students and column totals for subjects.\n\n**1.** Who has the highest total marks?\n\n**2.** What is the mean science score?\n\n**3.** Student A's Math marks are what % more than Student D's Math marks?\n\n**4.** In which subject did students perform best on average?\n\n**5.** What is the median of total marks?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** E scores 273 from 95 + 90 + 88.\n\n**2.** 82.6. The five science scores total 413.\n\n**3.** 25%. The difference is 17 and the baseline is 68.\n\n**4.** English. Totals are 410 for math, 413 for science and 421 for English. Each has five students.\n\n**5.** 254. The sorted totals are 225, 237, 254, 255 and 273.\n\n</details>"
+    },
+    {
+      "start": "### Set 5: Fraction Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%",
+      "lines": 83,
+      "digest": "68e32cd756b3c1e7d202b95feb9f9396558b1c18ea1485ed5b9e55cf9bd523f7",
+      "replacement": "### Set 5: Fraction Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%\n\nUse common denominators for sums. Multiply by the reciprocal when dividing fractions.\n\n**1.** 2/3 + 3/4 - 5/12 = ?\n\n**2.** 3/5 × 15/18 = ?\n\n**3.** 2/3 ÷ 4/5 × 6/7 = ?\n\n**4.** 1.5 ÷ 0.25 × 2 = ?\n\n**5.** 3¼ + 2⅓ - 1½ = ?\n\n**6.** 0.625 + 0.375 = ?\n\n**7.** 5/6 - 1/3 + 1/2 = ?\n\n**8.** 3.6 ÷ 0.09 × 0.5 = ?\n\n**9.** 7/8 + 3/4 - 5/16 = ?\n\n**10.** 0.2 × 0.3 ÷ 0.06 = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** (8 + 9 − 5)/12 = 1\n\n**2.** 45/90 = 1/2\n\n**3.** (2/3) × (5/4) × (6/7) = 5/7\n\n**4.** 6 × 2 = 12\n\n**5.** (39 + 28 − 18)/12 = 49/12\n\n**6.** 625 thousandths + 375 thousandths = 1\n\n**7.** (5 − 2 + 3)/6 = 1\n\n**8.** 40 × 0.5 = 20\n\n**9.** (14 + 12 − 5)/16 = 21/16\n\n**10.** 0.06 ÷ 0.06 = 1\n\n</details>"
+    },
+    {
+      "start": "### Set 7: Algebraic Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%",
+      "lines": 78,
+      "digest": "691d54086b91869500cbc700a8ac51ed4f124d28657015c6ce3ba2439abbc1b2",
+      "replacement": "### Set 7: Algebraic Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%\n\nSimplify first, then substitute the supplied values.\n\n**1.** 4a + 3b - a + 2b = ? (where a=3, b=2)\n\n**2.** (x+y)(x-y) = ? (x=8, y=3)\n\n**3.** (a+b)² - (a-b)² = ? (a=5, b=2)\n\n**4.** 3m² - 2mn + n² = ? (m=4, n=2)\n\n**5.** (p+q+r)² - (p²+q²+r²) = ? (p=2,q=3,r=4)\n\n**6.** 2x² - 3x + 1 = ? (x=5)\n\n**7.** (a+b)(b+c)(c+a) = ? (a=1,b=2,c=3)\n\n**8.** 5(x+y) - 2(x-y) = ? (x=6, y=4)\n\n**9.** a³ + b³ = ? (a=3, b=2)\n\n**10.** x² + y² + z² - xy - yz - zx = ? (x=3,y=4,z=5)\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 3a + 5b = 9 + 10 = 19\n\n**2.** 8² − 3² = 55\n\n**3.** 4ab = 4 × 5 × 2 = 40\n\n**4.** 48 − 16 + 4 = 36\n\n**5.** 2(pq + qr + rp) = 2(6 + 12 + 8) = 52\n\n**6.** 50 − 15 + 1 = 36\n\n**7.** 3 × 5 × 4 = 60\n\n**8.** 50 − 4 = 46\n\n**9.** 27 + 8 = 35\n\n**10.** 50 − 12 − 20 − 15 = 3\n\n</details>"
+    },
+    {
+      "start": "### Set 8: Compound Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%",
+      "lines": 78,
+      "digest": "331af63b200628f458ee05fcf0cbe4d6a3b07ea52014b968aff0e98576a51c97",
+      "replacement": "### Set 8: Compound Simplification | ⏱ Target: 3 min | 🎯 Accuracy Goal: 80%\n\nEvaluate powers and roots before combining terms.\n\n**1.** 25% of 240 + 12.5% of 320 = ?\n\n**2.** √225 + ³√216 - √169 = ?\n\n**3.** 0.6 ÷ 0.02 × 0.5 + 3 = ?\n\n**4.** 5² + 4³ - 3⁴ = ?\n\n**5.** (3² + 4²)² = ?\n\n**6.** 0.75 × 0.25 + 0.5 × 0.5 = ?\n\n**7.** 2/3 of 270 + 3/5 of 200 = ?\n\n**8.** (16 × 25) ÷ (8 × 5) = ?\n\n**9.** 11² - 9² + 7² = ?\n\n**10.** 3.6 × 4.5 - 2.4 × 5.5 = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 60 + 40 = 100\n\n**2.** 15 + 6 − 13 = 8\n\n**3.** 30 × 0.5 + 3 = 18\n\n**4.** 25 + 64 − 81 = 8\n\n**5.** (9 + 16)² = 625\n\n**6.** 0.1875 + 0.25 = 0.4375\n\n**7.** 180 + 120 = 300\n\n**8.** 400 ÷ 40 = 10\n\n**9.** 121 − 81 + 49 = 89\n\n**10.** 16.2 − 13.2 = 3\n\n</details>"
+    },
+    {
+      "start": "### Set 9: Speed Simplification | ⏱ Target: 2.5 min | 🎯 Accuracy Goal: 90%",
+      "lines": 87,
+      "digest": "30eb419ad249984d42cad0b01cc5d8d40f95a2c024a224b9806655e0b08038dc",
+      "replacement": "### Set 9: Speed Simplification | ⏱ Target: 2.5 min | 🎯 Accuracy Goal: 90%\n\nWork from left to right when operations have equal precedence.\n\n**1.** 36 + 64 - 100 = ?\n\n**2.** 4² + 5² - 6² = ?\n\n**3.** 5 × 6 + 7 × 8 - 9 × 10 = ?\n\n**4.** 125 ÷ 25 + 144 ÷ 12 = ?\n\n**5.** 3³ - 2³ - 1³ = ?\n\n**6.** √900 - √400 + √100 = ?\n\n**7.** 0.5 × 0.5 × 0.5 ÷ 0.125 = ?\n\n**8.** 8 ÷ 2 × 4 - 6 = ?\n\n**9.** 20% of 300 + 30% of 200 = ?\n\n**10.** 7² + 8² + 9² - 10² = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 100 − 100 = 0\n\n**2.** 16 + 25 − 36 = 5\n\n**3.** 30 + 56 − 90 = −4\n\n**4.** 5 + 12 = 17\n\n**5.** 27 − 8 − 1 = 18\n\n**6.** 30 − 20 + 10 = 20\n\n**7.** 0.125 ÷ 0.125 = 1\n\n**8.** 4 × 4 − 6 = 10\n\n**9.** 60 + 60 = 120\n\n**10.** 49 + 64 + 81 − 100 = 94\n\n</details>"
+    },
+    {
+      "start": "### Set 10: Ultimate Speed Challenge | ⏱ Target: 2 min | 🎯 Accuracy Goal: 90%",
+      "lines": 86,
+      "digest": "c1d064dfe7267d77e65fb942ddd6ec3cda77271747d1320cc6bd871c25d540ed",
+      "replacement": "### Set 10: Ultimate Speed Challenge | ⏱ Target: 2 min | 🎯 Accuracy Goal: 90%\n\nWrite one intermediate result for every answer that surprises you.\n\n**1.** 12 × 15 - 9 × 10 = ?\n\n**2.** 144 ÷ 12 + 125 ÷ 5 = ?\n\n**3.** 30% of 500 - 20% of 300 = ?\n\n**4.** 7² + 8² - 9² + 10² = ?\n\n**5.** √196 + √225 - √169 = ?\n\n**6.** 0.8 ÷ 0.2 × 0.5 + 0.5 = ?\n\n**7.** 50 + 48 ÷ 6 × 2 - 3 = ?\n\n**8.** ¼ + ⅓ + ⅙ - ½ = ?\n\n**9.** 2³ + 3³ + 4³ - 5³ = ?\n\n**10.** (0.09)² ÷ 0.0081 = ?\n\n<details>\n<summary>Check your answers</summary>\n\n**1.** 180 − 90 = 90\n\n**2.** 12 + 25 = 37\n\n**3.** 150 − 60 = 90\n\n**4.** 49 + 64 − 81 + 100 = 132\n\n**5.** 14 + 15 − 13 = 16\n\n**6.** 4 × 0.5 + 0.5 = 2.5\n\n**7.** 50 + 16 − 3 = 63\n\n**8.** (3 + 4 + 2 − 6)/12 = 1/4\n\n**9.** 8 + 27 + 64 − 125 = −26\n\n**10.** 0.0081 ÷ 0.0081 = 1\n\n</details>"
+    }
+  ],
+  "gate-cs-preparation--03-compiler-design": [
+    {
+      "start": "**Problem 14 (GATE 2025)** —” Consider the grammar `E → E + T | T` and `T → T * F | F` and `F → (E) | id`. When parsing `id + id * id` using an SLR(1) parser, how many shift operations occur before the first reduce?",
+      "lines": 9,
+      "digest": "f8bf84a43c187b4b74f432c9c5f9d152887b924e1ce4bf383f578c5c2e0aabbe",
+      "replacement": "**Problem 14 (practice)** Consider the grammar `E → E + T | T` and `T → T * F | F` and `F → (E) | id`. When parsing `id + id * id` using an SLR(1) parser, how many shift operations occur before the first reduce?\n\nA) 1   B) 2   C) 3   D) 4\n\n<details>\n<summary>Show Answer</summary>\n\n**A. One shift**\n\nShift the first id. The next token is +. The completed item F → id allows a reduction on that lookahead, so the parser reduces before shifting the plus sign.\n\n</details>"
+    },
+    {
+      "start": "**Problem 6 (GATE 2023)** —” How many three-address instructions are generated for:",
+      "lines": 65,
+      "digest": "1e077e512bf06c5a7c683e8c6f220cda90776191d9d22a62b28976fb52b20d2e",
+      "replacement": "**Problem 6 (practice)** Count three-address instructions using one conditional jump per test, a separate temporary for each arithmetic result, explicit assignments to x and one jump over the else branch. Exclude labels.\n\n```c\nif (a > b && c < d)\n    x = y + z;\nelse\n    x = y - z;\n```\n\nA) 6   B) 7   C) 8   D) 9\n\n<details>\n<summary>Show Answer</summary>\n\n**B. Seven instructions**\n\nUse two conditional jumps to the else branch. Then compute y + z into a temporary, assign it to x and jump to the end. The else branch computes y − z and assigns it to x. This gives 2 + 3 + 2 instructions. If the first comparison fails, the second one is skipped.\n\n</details>"
+    },
+    {
+      "start": "**Q63 (GATE 2012)** —” Consider the grammar:",
+      "lines": 34,
+      "digest": "412ca004642793552fdb57ab6548660e02e554c732411e2b479c15075b5344d7",
+      "replacement": "**Q63 (practice)** Consider the grammar:\n```\nS → aS | bS | ε\n```\nHow many conflicts does the LL(1) parse table have?\n\n(A) 2\n(B) 3\n(C) 1\n(D) 0\n\n<details>\n<summary>Show Answer</summary>\n\n**D. Zero conflicts**\n\nOn a, choose S → aS. On b, choose S → bS. Only the end marker belongs to FOLLOW(S), so S → ε occupies the end-marker column alone. Each lookahead selects exactly one rule.\n\n</details>"
+    },
+    {
+      "start": "**Q65 (GATE 2013)** —” Consider the grammar:",
+      "lines": 26,
+      "digest": "2bf5f8b619c50705a3b270369bfc6e7baf44326cb252548e6900e1b7cf45a116",
+      "replacement": "**Q65 (practice)** Consider the grammar:\n```\nS → AB | C\nA → aA | ε\nB → bB | ε\nC → aCb | ε\n```\nWhich of the following is TRUE?\n\n(A) FIRST(S) = {a, ε}\n(B) FOLLOW(A) = {a, b, $}\n(C) FIRST(B) = {b, ε}\n(D) FOLLOW(C) = {b}\n\n<details>\n<summary>Show Answer</summary>\n\n**C. FIRST(B) = {b, ε}**\n\nB can begin with b or disappear. Since A is nullable, FIRST(S) also includes b. FOLLOW(A) contains b and the end marker. The recursive rule C → aCb puts b in FOLLOW(C), alongside the end marker.\n\n</details>"
+    },
+    {
+      "start": "**Q72 (GATE 2017 Set 1)** —” Let G be a grammar with productions:",
+      "lines": 22,
+      "digest": "e99ca887f262ce0c2547a60bd26dc8d692f0844174de2c866c242f89aff2b0db",
+      "replacement": "**Q72 (practice)** Let G be a grammar with productions:\n```\nS → aB | bA\nA → aS | bAA | a\nB → bS | aBB | b\n```\nFor the string `aaabbabba`, what is the length of the first handle in a successful reduction to S?\n\n(A) 1\n(B) 2\n(C) 3\n(D) No such reduction exists\n\n<details>\n<summary>Show Answer</summary>\n\n**D. No reduction to S exists**\n\nEvery string from S has equally many a and b symbols. A contributes one extra a, and B one extra b. The productions preserve those differences. The proposed input contains five a symbols and four b symbols, so it cannot have a successful bottom-up parse.\n\n</details>"
+    },
+    {
+      "start": "**Q92 (GATE 2014 Set 3)** —” The DAG representation of the basic block:",
+      "lines": 31,
+      "digest": "0b1dc2a5f13a84349ab05e7168dd049c429c38f407a6fd8ff223dc8f7a236ac7",
+      "replacement": "**Q92 (practice)** The DAG representation of the basic block:\n```\na = b + c\nb = a - d\nc = b + c\nd = a - d\n```\nThe number of nodes in the DAG (excluding leaf nodes) is:\n\n(A) 3\n(B) 4\n(C) 5\n(D) 6\n\n<details>\n<summary>Show Answer</summary>\n\n**A. Three internal nodes**\n\nName the original values b₀, c₀ and d₀. The three different calculations are b₀ + c₀, a − d₀ and the updated b plus c₀. The last assignment to d repeats a − d₀ because neither operand has changed. Reuse the second node.\n\n</details>"
+    }
+  ]
+}

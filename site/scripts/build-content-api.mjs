@@ -1,4 +1,6 @@
 import {editLesson} from './lesson-voice.mjs';
+import {reviewAnswers} from './answer-review.mjs';
+import {readingLayout} from './reading-layout.mjs';
 import {guide} from './study-guide.mjs';
 /**
  * Build the content API the mobile app reads.
@@ -364,7 +366,7 @@ for (const entry of fs.readdirSync(SRC, {withFileTypes: true})) {
     // unique across nested course folders.
     const slug = rel.replace(/\.mdx?$/, '').replace(/\//g, '--');
     const id = `${courseId}--${slug}`;
-    const lesson = editLesson(removeDemoInserts(convert(body)), id);
+    const lesson = readingLayout(reviewAnswers(editLesson(removeDemoInserts(convert(body)), id), id), id);
     const words = (lesson.match(/\S+/g) || []).length;
     const quiz = supplementQuiz(source, extractQuiz(source));
 
